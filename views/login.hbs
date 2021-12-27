@@ -91,7 +91,11 @@
           <h2>Inscription</h2>
           <form auth="/auth/register" method="post">
             <div class="field-wrapper">
-              <input type="text" name="email" placeholder="email" required>
+              <input type="name" name="username" placeholder="Nom d'utilisateur" required>
+              <label>Adresse e-mail</label>
+            </div>
+            <div class="field-wrapper">
+              <input type="text" name="email" placeholder="Adresse e-mail" required>
               <label>Adresse e-mail</label>
             </div>
             <div class="field-wrapper">
@@ -99,7 +103,7 @@
               <label>Mot de passe</label>
             </div>
             <div class="field-wrapper">
-              <input type="password" name="confirmpassword" placeholder="Mot de passe" autocomplete="new-password" required>
+              <input type="password" name="passwordConfirm" placeholder="Mot de passe" autocomplete="new-password" required>
               <label>Confirmation du mot de passe</label>
             </div>
             <div class="field-wrapper">
