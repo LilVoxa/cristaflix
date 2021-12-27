@@ -239,15 +239,3 @@ small {
 		-o-transform: translate(-50%, -50%) rotate(-45deg) scale(1);
     }
 }
-@media (max-width: 1250px) {
-	.face {
-		height: 350px;
-	}
-	.face-bottom {
-		transform: rotateX(-90deg) translateZ(125px);
-		-webkit-transform: rotateX(-90deg) translateZ(125px);
-		-moz-transform: rotateX(-90deg) translateZ(125px);
-		-ms-transform: rotateX(-90deg) translateZ(125px);
-		-o-transform: rotateX(-90deg) translateZ(125px);
-}
-}
