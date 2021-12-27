@@ -13,7 +13,7 @@ const translate = require('translate-google');
 
 functions.handleDisconnect();
 
-function renameFileAnime(directory) {
+/*function renameFileAnime(directory) {
     var directoryPath = path.resolve(__dirname, '../video/premium/animes/vostfr') || path.resolve(__dirname, '../video/premium/animes/vf') || path.resolve(__dirname, '../video/free/animes/vostfr') || path.resolve(__dirname, '../video/free/animes/vf');
 
     var folders = fs.readdirSync(directoryPath);
@@ -24,7 +24,7 @@ function renameFileAnime(directory) {
     folders.forEach(folder => {
         functions.searchAnime(folder);
     });
-}
+}*/
 
 renameFileAnime();
 
