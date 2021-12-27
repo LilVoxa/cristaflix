@@ -179,12 +179,12 @@ body {
 	-o-transform: rotateY(-90deg) translateZ(125px);
 }
 .face-bottom {
-	height: 325px;
-	transform: rotateX(-90deg) translateZ(225px);
-	-webkit-transform: rotateX(-90deg) translateZ(225px);
-	-moz-transform: rotateX(-90deg) translateZ(225px);
-	-ms-transform: rotateX(-90deg) translateZ(225px);
-	-o-transform: rotateX(-90deg) translateZ(225px);
+	height: 250px;
+	transform: rotateX(-90deg) translateZ(300px);
+	-webkit-transform: rotateX(-90deg) translateZ(300px);
+	-moz-transform: rotateX(-90deg) translateZ(300px);
+	-ms-transform: rotateX(-90deg) translateZ(300px);
+	-o-transform: rotateX(-90deg) translateZ(300px);
 }
 .nav {
 	margin: 20px 0;
