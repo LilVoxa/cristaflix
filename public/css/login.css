@@ -244,10 +244,10 @@ small {
 		height: 350px;
 	}
 	.face-bottom {
-		transform: rotateX(-90deg) translateZ(225px);
-		-webkit-transform: rotateX(-90deg) translateZ(225px);
-		-moz-transform: rotateX(-90deg) translateZ(225px);
-		-ms-transform: rotateX(-90deg) translateZ(225px);
-		-o-transform: rotateX(-90deg) translateZ(225px);
-	}
+		transform: rotateX(-90deg) translateZ(125px);
+		-webkit-transform: rotateX(-90deg) translateZ(125px);
+		-moz-transform: rotateX(-90deg) translateZ(125px);
+		-ms-transform: rotateX(-90deg) translateZ(125px);
+		-o-transform: rotateX(-90deg) translateZ(125px);
+}
 }
