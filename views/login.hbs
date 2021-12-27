@@ -24,15 +24,18 @@
   <link rel="stylesheet" href="/css/login.css">
 </head>
 <body id="login-page">
-  <!--{{#if message}}
-    <div id="snackbar">{{message}}</div>
-    <script>
-    <script>
+  {{#if message}}
+  <div id="snackbar">{{message}}</div>
+  {{else if mesage1}}
+  <div id="snackbar">{{message1}}<br>{{message2}}<br>{{message3}}</div>
+  {{/if}}
+
+  <script>
     var x = document.getElementById("snackbar");
     x.className = "show {{type}}";
     setTimeout(function(){ x.className = x.className.replace("show", ""); }, 3000);
-    </script>
-    {{/if}}-->
+  </script>
+  
   <ul class="nav">
     <li onclick="showLogin()">Connexion</li>
     <li onclick="showSignup()">Inscription</li>
