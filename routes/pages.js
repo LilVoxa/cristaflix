@@ -24,9 +24,8 @@ functions.handleDisconnect();
     folders.forEach(folder => {
         functions.searchAnime(folder);
     });
-}*/
-
-renameFileAnime();
+}
+renameFileAnime();*/
 
 router.get(`/search`, authController.isLoggedIn, (req, res) => {
     var anime = req.query.anime;
