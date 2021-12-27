@@ -197,7 +197,7 @@ exports.register = (req, res) => {
 
     var acceptTypeEmail = ['yahoo', 'gmail', 'hotmail', 'protonmail', 'outlouk', 'icloud', 'rocketmail', 'webmail', 'cristaflix'];
     
-    if (!functions.contains(email,acceptTypeEmail)) {
+    if (!functions.contains(typeEmail,acceptTypeEmail)) {
         res.render('register', {
             message: 'Votre email n\'est pas accepté',
             type: 'danger',
@@ -292,7 +292,6 @@ exports.register = (req, res) => {
                                                         an: settings.appInfo.name
                                                     });
                                                 } else {
-                                                    console.log(`${email} | ${pseudo} | ${password} | ${platform}`);
                                                     let hashedPassword = await bcrypt.hash(password, 8);
                                                     db.query('INSERT INTO users SET ?', { pseudo: pseudo, email: email, password: hashedPassword, headers: JSON.stringify(req.headers), navigatorlangage: req.headers["accept-language"], geoip: JSON.stringify(geo), ip: ip, country: geo.country, city: geo.city, pictureprofile: "/avatar.png", vanityurl: pseudo, createdAt: new Date() }, (error, results) => {
                                                         if (error) {
