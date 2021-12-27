@@ -9,7 +9,7 @@ body {
 }
 .wrapper {
 	width: 250px;
-	height: 350px;
+	height: 425px;
 	margin: 60px auto;
 	perspective: 600px;
 	text-align: left;
@@ -22,7 +22,6 @@ body {
 	transform: translateZ(-100px);
 	transition: transform 0.5s ease-in;
 }
-
 .face {
 	position: absolute;
 	width: 250px;
