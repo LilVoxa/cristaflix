@@ -1,0 +1,13 @@
+{
+  "name": "cristaflix",
+  "version": "0.3.8",
+  "description": "netflix alternative project",
+  "main": "app.js",
+  "scripts": {
+    "start": "node app.js",
+    "test": "sggdgd"
+  },
+  "keywords": [],
+  "author": "cpasneedles",
+  "license": "MIT"
+}
