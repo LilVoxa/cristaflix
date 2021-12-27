@@ -182,7 +182,7 @@ exports.login = async (req, res) => {
 }
 
 exports.register = (req, res) => {
-    var { name, firstname, pseudo, email, password, passwordConfirm } = req.body;
+    var { pseudo, email, password, passwordConfirm } = req.body;
     var ip = req.headers['x-forwarded-for'] || req.connection.remoteAddress;
     var geo = geoip.lookup(ip);
     var typePlat = req.headers['sec-ch-ua-mobile'];
@@ -198,7 +198,7 @@ exports.register = (req, res) => {
     var acceptTypeEmail = ['yahoo', 'gmail', 'hotmail', 'protonmail', 'outlouk', 'icloud', 'rocketmail', 'webmail', 'cristaflix'];
     
     if (!functions.contains(typeEmail,acceptTypeEmail)) {
-        res.render('register', {
+        res.render('login', {
             message: 'Votre email n\'est pas accepté',
             type: 'danger',
             an: settings.appInfo.name
@@ -206,14 +206,14 @@ exports.register = (req, res) => {
     } else {
         db.query('SELECT * FROM users WHERE ip = ?', [ip], async (error, results) => {
             if (error) {
-                res.render('register', {
+                res.render('login', {
                     message: 'Une erreur est survenue',
                     type: 'danger',
                     an: settings.appInfo.name
                 });
                 console.log(error);
             } else if (results.length > 0) {
-                return res.render('register', {
+                return res.render('login', {
                     message1: 'Vous avez été bloqué par notre système de sécurité',
                     message2: 'Double compte potentiel détecté',
                     message3: 'Si le problème persiste contactez contact@cristaflix.com',
@@ -223,14 +223,14 @@ exports.register = (req, res) => {
             } else {
                 db.query('SELECT * FROM users WHERE headers = ?', [JSON.stringify(req.headers)], async (error, results) => {
                     if (error) {
-                        res.render('register', {
+                        res.render('login', {
                             message: 'Une erreur est survenue',
                             type: 'danger',
                             an: settings.appInfo.name
                         });
                         console.log(error);
                     } else if (results.length > 0) {
-                        return res.render('register', {
+                        return res.render('login', {
                             message1: 'Vous avez été bloqué par notre système de sécurité',
                             message2: 'Double compte potentiel détecté',
                             message3: 'Si le problème persiste contactez contact@cristaflix.com',
@@ -240,14 +240,14 @@ exports.register = (req, res) => {
                     } else {
                         db.query('SELECT * FROM users WHERE geoip = ?', [JSON.stringify(geo)], async (error, results) => {
                             if (error) {
-                                res.render('register', {
+                                res.render('login', {
                                     message: 'Une erreur est survenue',
                                     type: 'danger',
                                     an: settings.appInfo.name
                                 });
                                 console.log(error);
                             } else if (results.length > 0) {
-                                return res.render('register', {
+                                return res.render('login', {
                                     message1: 'Vous avez été bloqué par notre système de sécurité',
                                     message2: 'Double compte potentiel détecté',
                                     message3: 'Si le problème persiste contactez contact@cristaflix.com',
@@ -257,14 +257,14 @@ exports.register = (req, res) => {
                             } else {
                                 db.query('SELECT * FROM users WHERE pseudo = ?', [pseudo], async (error, results) => {
                                     if (error) {
-                                        res.render('register', {
+                                        res.render('login', {
                                             message: 'Une erreur est survenue',
                                             type: 'danger',
                                             an: settings.appInfo.name
                                         });
                                         console.log(error);
                                     } else if (results.length > 0) {
-                                        return res.render('register', {
+                                        return res.render('login', {
                                             message: 'Pseudo déjà utilisé',
                                             type: 'danger',
                                             an: settings.appInfo.name
@@ -272,7 +272,7 @@ exports.register = (req, res) => {
                                     } else {
                                         db.query('SELECT * FROM users WHERE email = ?', [email], async (error, results) => {
                                             if (error) {
-                                                res.render('register', {
+                                                res.render('login', {
                                                     message: 'Une erreur est survenue',
                                                     type: 'danger',
                                                     an: settings.appInfo.name
@@ -280,13 +280,13 @@ exports.register = (req, res) => {
                                                 console.log(error);
                                             } else {
                                                 if (results.length > 0) {
-                                                    return res.render('register', {
+                                                    return res.render('login', {
                                                         message: 'E-mail déjà utilisé',
                                                         type: 'danger',
                                                         an: settings.appInfo.name
                                                     });
                                                 } else if (password !== passwordConfirm) {
-                                                    return res.render('register', {
+                                                    return res.render('login', {
                                                         message: 'Les mots de passe ne correspondent pas',
                                                         type: 'danger',
                                                         an: settings.appInfo.name
@@ -295,7 +295,7 @@ exports.register = (req, res) => {
                                                     let hashedPassword = await bcrypt.hash(password, 8);
                                                     db.query('INSERT INTO users SET ?', { pseudo: pseudo, email: email, password: hashedPassword, headers: JSON.stringify(req.headers), navigatorlangage: req.headers["accept-language"], geoip: JSON.stringify(geo), ip: ip, country: geo.country, city: geo.city, pictureprofile: "/avatar.png", vanityurl: pseudo, createdAt: new Date() }, (error, results) => {
                                                         if (error) {
-                                                            res.render('register', {
+                                                            res.render('login', {
                                                                 message: 'Une erreur est survenue',
                                                                 type: 'danger',
                                                                 an: settings.appInfo.name
