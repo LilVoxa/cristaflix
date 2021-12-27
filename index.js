@@ -1,1 +1,1 @@
-'test'
+console.log('je suce une queue');
