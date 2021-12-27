@@ -29,7 +29,7 @@ module.exports = {
         db.connect(function (err) {
             if (err) {
                 console.log('error when connecting to db:', err);
-                setTimeout(handleDisconnect(), 2000);
+                setTimeout(functions.handleDisconnect(), 2000);
             } else {
                 console.log(`MYSQL Connected... ${settings.appInfo.name} Database`);
             }
@@ -37,7 +37,7 @@ module.exports = {
         db.on('error', function (err) {
             console.log('db error', err);
             if (err.code === 'PROTOCOL_CONNECTION_LOST') {
-                handleDisconnect();
+                functions.handleDisconnect();
             } else {
                 throw err;
             }
