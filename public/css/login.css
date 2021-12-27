@@ -32,11 +32,6 @@ body {
 	border: 3px solid #07ad90;
 	border-radius: 3px;
 }
-@media (max-width: 1250px) {
-	.face {
-		height: 350px;
-	}
-}
 .face .content {
 	color: #666;
 }
@@ -243,4 +238,16 @@ small {
 		-ms-transform: translate(-50%, -50%) rotate(-45deg) scale(1);
 		-o-transform: translate(-50%, -50%) rotate(-45deg) scale(1);
     }
+}
+@media (max-width: 1250px) {
+	.face {
+		height: 350px;
+	}
+	.face-bottom {
+		transform: rotateX(-90deg) translateZ(225px);
+		-webkit-transform: rotateX(-90deg) translateZ(225px);
+		-moz-transform: rotateX(-90deg) translateZ(225px);
+		-ms-transform: rotateX(-90deg) translateZ(225px);
+		-o-transform: rotateX(-90deg) translateZ(225px);
+	}
 }
