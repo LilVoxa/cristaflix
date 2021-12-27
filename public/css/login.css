@@ -22,6 +22,11 @@ body {
 	transform: translateZ(-100px);
 	transition: transform 0.5s ease-in;
 }
+@media (max-width: 1250px) {
+	.face {
+		height: 350px;
+	}
+}
 .face {
 	position: absolute;
 	width: 250px;
