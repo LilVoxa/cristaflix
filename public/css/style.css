@@ -6,6 +6,8 @@ body{
     font-family: 'Open Sans', sans-serif;
     margin: 0;
     background-color: #141414;
+    padding: 20px;
+    height: 100vh;
 }
 nav {
     background-color: transparent;
