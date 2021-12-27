@@ -1,1 +1,1 @@
-console.log('je suce une queue');
+console.log('je suce');
