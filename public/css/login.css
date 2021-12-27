@@ -179,7 +179,7 @@ body {
 	-o-transform: rotateY(-90deg) translateZ(125px);
 }
 .face-bottom {
-	height: 250px;
+	height: 325px;
 	transform: rotateX(-90deg) translateZ(225px);
 	-webkit-transform: rotateX(-90deg) translateZ(225px);
 	-moz-transform: rotateX(-90deg) translateZ(225px);
