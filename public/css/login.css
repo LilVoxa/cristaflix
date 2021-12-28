@@ -4,7 +4,7 @@
 body {
 	font-family: 'Open Sans', sans-serif;
 	font-size: 14px;
-	background: #f6fffd;
+	background-color: #141414; /* background: #f6fffd; */ 
 	text-align: center;
 	height: 100%
 }
