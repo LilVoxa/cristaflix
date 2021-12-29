@@ -64,7 +64,6 @@ exports.updatepassword = async (req, res, next) => {
             console.log(error);
         } else {
             req.user = results[0];
-            
             if(password !== passwordConfirm) {
                 return res.render('updatepassword', {
                     message: 'Les mots de passe ne correspondent pas',
@@ -89,16 +88,6 @@ exports.updatepassword = async (req, res, next) => {
                             dcB: "block"
                         });
                     } else {
-                        /*res.render('updatepassword', {
-                            message1: 'Le mot de passe a été modifié !',
-                            message2: 'Vous allez être redirigé...',
-                            type: 'success',
-                            an: settings.appInfo.name,
-                            db: "none",
-                            dn: "none",
-                            dcB: "none"
-                        });*/
-                        
                         res.render('login', {
                             message: 'Vous pouvez vous connecter !',
                             type: 'success',
@@ -110,7 +99,6 @@ exports.updatepassword = async (req, res, next) => {
         }
     });
 }
-
 exports.login = async (req, res) => {
     try {
         const {email, password } = req.body;
@@ -151,7 +139,6 @@ exports.login = async (req, res) => {
         console.log(error);
     }
 }
-
 exports.register = (req, res) => {
     var { pseudo, email, password, passwordConfirm } = req.body;
     var ip = req.headers['x-forwarded-for'] || req.connection.remoteAddress;
