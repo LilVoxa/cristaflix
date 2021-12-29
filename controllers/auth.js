@@ -56,9 +56,8 @@ exports.code = async (req, res) => {
     });
 }
 
-exports.updatepassword = async (req, res, next) => {
+exports.updatepassword = async (req, res) => {
     const {email, password, passwordConfirm} = req.body;
-    
     db.query("SELECT * FROM users WHERE email = ?", [email], async (error, results) => {
         if (error) {
             console.log(error);
@@ -104,7 +103,7 @@ exports.login = async (req, res) => {
         const {email, password } = req.body;
         if(!email || !password) {
             return res.status(400).render('login', {
-                message: 'Veuillez fournir un e-mail et un mot de passe',
+                message: 'Veuillez fournir une adresse e-mail et un mot de passe',
                 type: 'danger',
                 an: settings.appInfo.name
             });
@@ -112,7 +111,7 @@ exports.login = async (req, res) => {
         db.query('SELECT * FROM users WHERE email = ?', [email], async (error, results) => {
             if(!results.length > 0 || !(await bcrypt.compare(password, results[0].password)) ) {
                 return res.status(401).render('login', {
-                    message: 'E-mail ou mot de passe incorrect',
+                    message: 'Adresse e-mail ou mot de passe incorrect',
                     type: 'danger',
                     an: settings.appInfo.name
                 });
@@ -132,7 +131,7 @@ exports.login = async (req, res) => {
         });
     } catch (error) {
         res.status(404).render('login', {
-            message: 'Une erreur est survenue dans nos serveurs',
+            message: 'Une erreur est survenue',
             type: 'danger',
             an: settings.appInfo.name
         }); 
