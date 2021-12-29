@@ -8,8 +8,8 @@ body {
 	text-align: center;
 }
 .wrapper {
-	width: auto;
-	height: auto;
+	width: 250px;
+	height: 425px;
 	margin: 60px auto;
 	perspective: 600px;
 	text-align: left;
