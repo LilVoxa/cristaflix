@@ -13,8 +13,6 @@ router.post('/updatepassword', authController.updatepassword);
 
 router.post('/verification_code', authController.code);
 
-router.get('/theme', authController.color);
-
 router.get('/logout', authController.logout);
 
 module.exports = router;
