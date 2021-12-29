@@ -17,7 +17,7 @@ var t1 = 1;
 var t2 = t1*60000;
 
 exports.code = async (req, res) => {
-    const code = req.body.code;
+    const code = req.query.code;
     
     db.query('SELECT * FROM users WHERE verification_code = ?', [code], async (error, results) => {
         if(error) { 

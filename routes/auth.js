@@ -11,7 +11,7 @@ router.post('/forgotpassword', authController.forgotpassword);
 
 router.post('/updatepassword', authController.updatepassword);
 
-router.post('/verification_code', authController.code);
+router.post('/verificationcode', authController.code);
 
 router.get('/logout', authController.logout);
 

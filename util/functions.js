@@ -78,9 +78,9 @@ module.exports = {
             }).catch((err) => console.log(err));
         }
     },
-    randomCode: function (size, time) {
-        if (util.isNumber(size) && util.isNumber(time)) {
-            return Math.floor(Math.random() * size);
+    randomCode: function (size) {
+        if (util.isNumber(size)) {
+            return Math.floor((Math.random() * 1000) + Math.random() * ((9 * size) - size) + size);
         } else {
             return Math.floor(Math.random() * 1e6);
         }
