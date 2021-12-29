@@ -25,9 +25,10 @@
 </head>
 <body id="login-page">
   {{#if message}}
-  <div id="snackbar">{{message}}</div>
+  <div id="snackbar">
+    {{message}}</div>
   {{else if message1}}
-  <div id="snackbar">{{message1}}<br>{{message2}}<br>{{message3}}</div>
+  <div id="snackbar">{{message1}}<br>{{message2}}<br><span class="psw" onclick="showContactUs()">Si le problème persiste contactez nous</span></div>
   {{/if}}
 
   <script>
