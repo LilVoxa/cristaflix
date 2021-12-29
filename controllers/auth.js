@@ -111,35 +111,6 @@ exports.updatepassword = async (req, res, next) => {
     });
 }
 
-exports.color = async (req, res) => {
-    if(req.cookies.jwt) {
-        try {
-            const decoded = await promisify(jwt.verify)(req.cookies.jwt,process.env.JWT_SECRET);
-            db.query('SELECT * FROM users WHERE id = ?', [decoded.id], async (error, result) => {
-                if(!result) {
-                    return next();
-                }
-                req.user = result[0];
-                if (req.user.adjust_dlm === 0) {
-                    db.query('UPDATE users SET adjust_dlm = 1 WHERE id = ?', [req.user.id], async (error, results) => {
-                        res.redirect('back')
-                    });
-                } else if (req.user.adjust_dlm === 1) {
-                    db.query('UPDATE users SET adjust_dlm = 0 WHERE id = ?', [req.user.id], async (error, results) => {
-                        res.redirect('back')
-                    });
-                }
-                return next();
-            });
-        } catch (error) {
-            console.log(error);
-            return next();
-        }
-    } else {
-        next();
-    }
-}
-
 exports.login = async (req, res) => {
     try {
         const {email, password } = req.body;
@@ -427,7 +398,6 @@ exports.isLoggedIn = async (req, res, next) => {
         next();
     }
 }
-
 exports.logout = async (req, res) => {
   res.cookie('jwt', 'logout', {
     expires: new Date(Date.now() + 2*1000),
