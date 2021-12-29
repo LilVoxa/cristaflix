@@ -1,7 +1,7 @@
 {
   "name": "cristaflix",
-  "version": "0.3.6",
-  "description": "",
+  "version": "0.8.2",
+  "description": "netflix alternative project",
   "main": "app.js",
   "scripts": {
     "handbrake": "npm install -g handbrake-js",
@@ -34,30 +34,18 @@
   "author": "cpasneedles",
   "license": "MIT",
   "dependencies": {
-    "@ffmpeg-installer/ffmpeg": "^1.1.0",
-    "asuna-anime-api": "^1.1.1",
     "bcryptjs": "^2.4.3",
-    "compression": "^1.7.4",
     "cookie-parser": "^1.4.5",
     "dotenv": "^8.6.0",
-    "edit-json-file": "^1.6.2",
     "ejs": "^3.1.6",
     "express": "^4.17.1",
-    "express-jwt": "^6.1.0",
-    "ffmpeg": "0.0.4",
-    "fluent-ffmpeg": "^2.1.2",
     "fs": "0.0.1-security",
     "geoip-lite": "^1.4.2",
-    "google-translate-open-api": "^1.3.7",
     "hbs": "^4.1.2",
     "jsonwebtoken": "^8.5.1",
-    "koa": "^2.13.4",
-    "koa-jwt": "^4.0.3",
     "mal-scraper": "^2.11.3",
     "mysql": "^2.18.1",
     "nodemailer": "^6.6.3",
-    "nodemon": "^2.0.12",
-    "snekfetch": "^4.0.4",
     "translate-google": "^1.5.0"
   }
 }
