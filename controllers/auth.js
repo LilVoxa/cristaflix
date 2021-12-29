@@ -187,7 +187,6 @@ exports.register = (req, res) => {
                 return res.render('login', {
                     message1: 'Vous avez été bloqué par notre système de sécurité',
                     message2: 'Double compte potentiel détecté',
-                    message3: 'Si le problème persiste contactez contact@cristaflix.com',
                     type: 'danger',
                     an: settings.appInfo.name
                 });
@@ -204,7 +203,6 @@ exports.register = (req, res) => {
                         return res.render('login', {
                             message1: 'Vous avez été bloqué par notre système de sécurité',
                             message2: 'Double compte potentiel détecté',
-                            message3: 'Si le problème persiste contactez contact@cristaflix.com',
                             type: 'danger',
                             an: settings.appInfo.name
                         });
@@ -221,7 +219,6 @@ exports.register = (req, res) => {
                                 return res.render('login', {
                                     message1: 'Vous avez été bloqué par notre système de sécurité',
                                     message2: 'Double compte potentiel détecté',
-                                    message3: 'Si le problème persiste contactez contact@cristaflix.com',
                                     type: 'danger',
                                     an: settings.appInfo.name
                                 });
