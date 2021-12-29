@@ -85,7 +85,7 @@ body {
 }
 .face .content .field-wrapper input[type="text"]:focus + label, .face .content .field-wrapper input[type="email"]:focus + label, .face .content .field-wrapper input[type="password"]:focus + label, .face .content .field-wrapper textarea:focus + label, .face .content .field-wrapper input[type="text"]:not(:placeholder-shown) + label, .face .content .field-wrapper input[type="email"]:not(:placeholder-shown) + label, .face .content .field-wrapper input[type="password"]:not(:placeholder-shown) + label, .face .content .field-wrapper textarea:not(:placeholder-shown) + label {
 	top: -35%;
-	color: black; /* 42509e */
+	color: #42509e;
 }
 .face .content .field-wrapper input[type="submit"] {
 	-webkit-appearance: none;
