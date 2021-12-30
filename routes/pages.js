@@ -32,12 +32,12 @@ router.get(`/search`, authController.isLoggedIn, (req, res) => {
     var anime = req.query.anime;
     var movie = req.query.movie;
     var series = req.query.series;
-    
+
     if (anime) {
         db.query('SELECT * FROM animes WHERE titleCristaflix = ?', [anime], (error, results) => {
             if (error) {
                 console.log(error);
-            } else if (!results.length > 0) { 
+            } else if (!results.length > 0) {
                 res.redirect('/');
             } else {
                 req.anime = results[0];
@@ -50,7 +50,7 @@ router.get(`/search`, authController.isLoggedIn, (req, res) => {
     } else {
         res.redirect('/');
     }
-    
+
     /*var directoryPath;
     if (req.user.type !== 0) {
         directoryPath = path.resolve(__dirname, `../video/premium/animes/vostfr`);
@@ -87,7 +87,7 @@ router.get(`/search`, authController.isLoggedIn, (req, res) => {
 
 router.get('/video', authController.isLoggedIn, (req, res) => {
     let video = req.query.path;
-    
+
     /*if (!req.user) {
         return res.redirect('/auth/login');
     } else if (!video) {
@@ -103,18 +103,18 @@ router.get('/video', authController.isLoggedIn, (req, res) => {
     } else {
         video = path.join('./video/free/', video);
     }*/
-    
+
     let vid = path.join('./video/free/', video);
-    
+
     if (!fs.existsSync(vid)) {
         res.sendStatus(404);
         console.log('fichier introuvable');
     }
-    
+
     const stat = fs.statSync(vid);
     const videoSize = stat.size;
     const range = req.headers.range;
-    if (!range) { 
+    if (!range) {
         res.sendStatus(416);
         console.log('no range');
     } else {
@@ -136,7 +136,7 @@ router.get('/video', authController.isLoggedIn, (req, res) => {
 });
 
 router.get('/', authController.isLoggedIn, (req, res) => {
-    if(req.user) {
+    if (req.user) {
         var modeAdjust;
         var fr;
         var cC;
@@ -147,12 +147,12 @@ router.get('/', authController.isLoggedIn, (req, res) => {
             back = "#212529";
             cC = "white";
         } else if (req.user.adjust_dlm === 1) {
-            modeAdjust  = "light";
+            modeAdjust = "light";
             fr = "Clair";
             back = "#f8f9fa";
             cC = "black";
         }
-        
+
         db.query('SELECT * FROM animes', (error, results) => {
             if (error) {
                 console.log(error);
@@ -177,20 +177,20 @@ router.get('/', authController.isLoggedIn, (req, res) => {
     }
 });
 
-    /*db.query('SELECT password FROM users WHERE email = ?', ['cpasneedles@gmail.com']), async (error, results) => {
-        if (error) {
-            console.log(error);
-        } else if (!results.length > 0) {
-            console.log("PAS DE RESULTAT");
-        } else {
-            request.user = results[0];
-            console.log(request.user[0].password);
-            response.body = "test";
-        }
-    }*/
+/*db.query('SELECT password FROM users WHERE email = ?', ['cpasneedles@gmail.com']), async (error, results) => {
+    if (error) {
+        console.log(error);
+    } else if (!results.length > 0) {
+        console.log("PAS DE RESULTAT");
+    } else {
+        request.user = results[0];
+        console.log(request.user[0].password);
+        response.body = "test";
+    }
+}*/
 
 router.get('/auth/login', authController.isLoggedIn, (req, res) => {
-    if(req.user) {
+    if (req.user) {
         res.redirect('/');
     } else {
         res.render('login', {
@@ -201,31 +201,22 @@ router.get('/auth/login', authController.isLoggedIn, (req, res) => {
 
 router.get('/auth/updatepassword', authController.isLoggedIn, (req, res) => {
     var code = req.query.code;
-
     if (code) {
-        if(req.user) {
-            res.render('updatepassword', {
-                an: settings.appInfo.name,
-                user: req.user
-            });
-        } else {
-            db.query("SELECT * FROM users WHERE verification_code = ?", [code], async (error, results) => {
-                if (error) {
-                    res.render('updatepassword',{
-                        an: settings.appInfo.name,
-                        message: 'Le code est invalide ou a expiré',
-                        messageType: 'danger'
-                    });
-                } else if (results.length > 0) {
-                    req.user = results[0];
-                    res.render('updatepassword', {
-                        an: settings.appInfo.name,
-                        user: req.user
-                    });
-                }
-            });
- 
-        }
+        db.query("SELECT * FROM users WHERE verification_code = ?", [code], async (error, results) => {
+            if (error) {
+                res.render('updatepassword', {
+                    an: settings.appInfo.name,
+                    message: 'Le code est invalide ou a expiré',
+                    messageType: 'danger'
+                });
+            } else if (results.length > 0) {
+                req.user = results[0];
+                res.render('updatepassword', {
+                    an: settings.appInfo.name,
+                    user: req.user
+                });
+            }
+        });
     } else {
         res.redirect('/');
     }
