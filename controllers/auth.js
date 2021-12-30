@@ -267,7 +267,7 @@ exports.forgotpassword = async (req, res, next) => {
                 to: `${req.user.email}`,
                 subject: `${rdmCode} – Votre code de vérification ${settings.appInfo.name}`,
                 text: `Voici votre code de vérification ${settings.appInfo.name}. Il s'agit d'un e-mail automatique.`,
-                html: `<h1>Votre code est <strong>${rdmCode}<strong>. Il expire dans ${t1} ${t1 > 1 ? "minutes" : "minute"}.<h1><br> <a href="https://www.${settings.appInfo.name.toLowerCase()}.com/auth/updatepassword?code=${rdmCode}" style="text-decoration: none;">Cliquez ici</a>`
+                html: `<h1>Votre code est <strong>${rdmCode}<strong>. Il expire dans ${t1} ${t1 > 1 ? "minutes" : "minute"}.<h1><br> <a href="https://www.${settings.appInfo.name.toLowerCase()}.com/auth/newpassword?code=${rdmCode}" style="text-decoration: none;">Cliquez ici</a>`
             }
 
             if (req.user.cooldown_email === 0) {
