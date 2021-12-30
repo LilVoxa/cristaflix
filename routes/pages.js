@@ -10,6 +10,7 @@ const fs = require('fs');
 const path = require('path');
 const util = require('util');
 const translate = require('translate-google');
+const { createSecretKey } = require('crypto');
 
 functions.handleDisconnect();
 
@@ -210,7 +211,11 @@ router.get('/auth/updatepassword', authController.isLoggedIn, (req, res) => {
         } else {
             db.query("SELECT * FROM users WHERE verification_code = ?", [code], async (error, results) => {
                 if (error) {
-                    console.log(error)
+                    res.render('updatepassword',{
+                        an: settings.appInfo.name,
+                        message: 'Le code est invalide ou a expiré',
+                        messageType: 'danger'
+                    });
                 } else if (results.length > 0) {
                     req.user = results[0];
                     res.render('updatepassword', {
