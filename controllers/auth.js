@@ -1,8 +1,6 @@
 const functions = require('../util/functions.js');
 const settings = require('../util/settings.js');
 var { db } = require('../util/variables.js');
-
-
 const jwt = require('jsonwebtoken');
 const bcrypt = require('bcryptjs');
 const nodemailer = require('nodemailer');
@@ -11,97 +9,66 @@ const geoip = require('geoip-lite');
 
 functions.handleDisconnect();
 
-var random = Math.floor((Math.random() * 1000) + Math.random() * (999999 - 100000) + 100000);
-                        
-var t1 = 1;
-var t2 = t1*60000;
-
-exports.code = async (req, res) => {
-    const code = req.query.code;
-    
-    db.query('SELECT * FROM users WHERE verification_code = ?', [code], async (error, results) => {
-        if(error) { 
-            console.log(error); 
-            res.render('updatepassword', {
-                db: "block",
-                dn: "none",
-                dcB: "block",
-                an: settings.appInfo.name,
-                message: "Le code est invalide !",
-                type: "danger"
-            });
-        } else if (!results.length > 0) {            
-            res.render('updatepassword', {
-                db: "block",
-                dn: "none",
-                dcB: "block",
-                an: settings.appInfo.name,
-                message: "Le code est invalide !", 
-                type: "danger"
-            });
-        } else {            
-            req.user = results[0];
-            
-            res.render('updatepassword', {
-                user: req.user,
-                db: "none",
-                dn: "block",
-                dcB: "block",
-                an: settings.appInfo.name,
-                message: "Le code est valide !",
-                type: "success"
-            });
-
-        }
-    });
-}
-
 exports.updatepassword = async (req, res) => {
-    const {email, password, passwordConfirm} = req.body;
-    db.query("SELECT * FROM users WHERE email = ?", [email], async (error, results) => {
-        if (error) {
-            console.log(error);
-        } else {
-            req.user = results[0];
-            if(password !== passwordConfirm) {
-                return res.render('updatepassword', {
-                    message: 'Les mots de passe ne correspondent pas',
-                    type: 'danger',
+    var { password, passwordConfirm } = req.body;
+    var code = req.query.code;
+
+    if (code) {
+        db.query("SELECT * FROM users WHERE code = ?", [code], async (error, results) => {
+            if (error) {
+                console.log(error);
+                res.render('updatepassword', {
                     an: settings.appInfo.name,
-                    db: "none",
-                    dn: "block",
-                    dcB: "block",
-                    user: req.user
+                    displayType: 'none',
+                    message: 'Une erreur est survenue',
+                    messageType: 'danger'
                 });
             } else {
-                let hashedPassword = await bcrypt.hash(password, 8);
-                db.query(`UPDATE users SET password = "${hashedPassword}" WHERE id = ?`, [req.user.id], async (error, results) => {
-                    if (error) {
-                        console.log(error);
-                        res.render('updatepassword', {
-                            message: 'Une erreur est survenue !',
-                            type: 'danger',
-                            an: settings.appInfo.name,
-                            db: "block",
-                            dn: "none",
-                            dcB: "block"
-                        });
-                    } else {
-                        res.render('login', {
-                            message: 'Vous pouvez vous connecter !',
-                            type: 'success',
-                            an: settings.appInfo.name
-                        })
-                    }
-                });
+                req.user = results[0];
+                if (password !== passwordConfirm) {
+                    return res.render('updatepassword', {
+                        message: 'Les mots de passe ne correspondent pas',
+                        messageType: 'danger',
+                        displayType: 'block',
+                        an: settings.appInfo.name,
+                        user: req.user
+                    });
+                } else {
+                    let hashedPassword = await bcrypt.hash(password, 8);
+                    db.query(`UPDATE users SET password = "${hashedPassword}" WHERE id = ?`, [req.user.id], async (error) => {
+                        if (error) {
+                            console.log(error);
+                            res.render('updatepassword', {
+                                message: 'Une erreur est survenue',
+                                messageType: 'danger',
+                                displayType: 'block',
+                                an: settings.appInfo.name,
+                                user: req.user,
+                            });
+                        } else {
+                            res.render('login', {
+                                message: 'Vous pouvez vous connecter !',
+                                messageType: 'success',
+                                an: settings.appInfo.name
+                            });
+                        }
+                    });
+                }
             }
-        }
-    });
+        });
+    } else {
+        res.render('updatepassword', {
+            an: settings.appInfo.name,
+            displayType: 'none',
+            message: 'Aucun code n\'a été trouvé',
+            messageType: 'danger'
+        });
+    }
 }
 exports.login = async (req, res) => {
     try {
-        const {email, password } = req.body;
-        if(!email || !password) {
+        const { email, password } = req.body;
+        if (!email || !password) {
             return res.status(400).render('login', {
                 message: 'Veuillez fournir une adresse e-mail et un mot de passe',
                 type: 'danger',
@@ -109,7 +76,7 @@ exports.login = async (req, res) => {
             });
         }
         db.query('SELECT * FROM users WHERE email = ?', [email], async (error, results) => {
-            if(!results.length > 0 || !(await bcrypt.compare(password, results[0].password)) ) {
+            if (!results.length > 0 || !(await bcrypt.compare(password, results[0].password))) {
                 return res.status(401).render('login', {
                     message: 'Adresse e-mail ou mot de passe incorrect',
                     type: 'danger',
@@ -122,7 +89,7 @@ exports.login = async (req, res) => {
                 });
                 //console.log("The token is: " + token);
                 const cookieOptions = {
-                    expires: new Date(Date.now() + process.env.JWT_COOKIE_EXPIRES * 24 * 60 * 60 * 1000), 
+                    expires: new Date(Date.now() + process.env.JWT_COOKIE_EXPIRES * 24 * 60 * 60 * 1000),
                     httpOnly: true
                 }
                 res.cookie('jwt', token, cookieOptions);
@@ -134,7 +101,7 @@ exports.login = async (req, res) => {
             message: 'Une erreur est survenue',
             type: 'danger',
             an: settings.appInfo.name
-        }); 
+        });
         console.log(error);
     }
 }
@@ -145,7 +112,7 @@ exports.register = (req, res) => {
     var typePlat = req.headers['sec-ch-ua-mobile'];
     var typeEmail = email.split('@')[1];
     var platform;
-    
+
     if (typePlat === "?0") {
         platform = "pc";
     } else if (typePlat != "?0") {
@@ -153,8 +120,8 @@ exports.register = (req, res) => {
     }
 
     var acceptTypeEmail = ['yahoo', 'gmail', 'hotmail', 'protonmail', 'outlouk', 'icloud', 'rocketmail', 'webmail', 'cristaflix'];
-    
-    if (!functions.contains(typeEmail,acceptTypeEmail)) {
+
+    if (!functions.contains(typeEmail, acceptTypeEmail)) {
         res.render('login', {
             message: 'Votre email n\'est pas accepté',
             type: 'danger',
@@ -274,20 +241,23 @@ exports.register = (req, res) => {
 }
 
 exports.forgotpassword = async (req, res, next) => {
-    const {email} = req.body;
-    
+    const { email } = req.body;
+
     db.query('SELECT * FROM users WHERE email = ?', [email], async (error, results) => {
         if (!results.length > 0) {
             return res.render('forgotpassword', {
                 message: 'E-mail lié à aucun compte !',
-                type: 'danger', 
+                type: 'danger',
                 dn: 'none',
                 db: 'block',
                 an: settings.appInfo.name
             });
         } else {
             req.user = results[0];
-            
+
+            var rdmCode = functions.randomCode(1e6);
+            var t1 = 1;
+
             let transporter = nodemailer.createTransport({
                 host: "gout.o2switch.net",
                 port: 465,
@@ -297,23 +267,23 @@ exports.forgotpassword = async (req, res, next) => {
                     pass: 'Atsuki@4sh/'
                 }
             });
-        
+
             let mailOptions = {
                 from: `"${settings.appInfo.name}" no-reply@cristaflix.com`,
                 to: `${req.user.email}`,
-                subject: `${random} – Votre code de vérification ${settings.appInfo.name}`,
+                subject: `${rdmCode} – Votre code de vérification ${settings.appInfo.name}`,
                 text: `Voici votre code de vérification ${settings.appInfo.name}. Il s'agit d'un e-mail automatique.`,
-                html: `<h1>Votre code est <strong>${random}<strong>. Il expire dans ${t1} ${t1 > 1 ? "minutes" : "minute"}.<h1>`
-            }//<br> <a href="https://www.orion-shop.xyz/auth/verification_code?text=${random}" style="text-decoration: none;">Cliquez ici</a>
-            
+                html: `<h1>Votre code est <strong>${rdmCode}<strong>. Il expire dans ${t1} ${t1 > 1 ? "minutes" : "minute"}.<h1><br> <a href="https://www.${settings.appInfo.name.toLowerCase()}.com/auth/updatepassword?code=${rdmCode}" style="text-decoration: none;">Cliquez ici</a>`
+            }
+
             if (req.user.cooldown_email === 0) {
-                transporter.sendMail(mailOptions, function(error, info) {
-                    if(error) {
+                transporter.sendMail(mailOptions, function (error, info) {
+                    if (error) {
                         console.log(error);
                         res.render("forgotpassword", {
                             user: req.user,
                             message: 'Une erreur est survenue !',
-                            type: 'danger', 
+                            type: 'danger',
                             dn: 'none',
                             db: 'block',
                             an: settings.appInfo.name
@@ -323,30 +293,31 @@ exports.forgotpassword = async (req, res, next) => {
                             res.render("forgotpassword", {
                                 user: req.user,
                                 message: 'E-mail envoyé !',
-                                type: 'success', 
+                                type: 'success',
                                 dn: 'none',
                                 db: 'block',
                                 an: settings.appInfo.name
                             });
                         });
-                        db.query(`UPDATE users SET verification_code = ${random} where id = ?`, [req.user.id], async(error, result) => {
-                            if(error) return console.log(error)
+                        db.query(`UPDATE users SET verification_code = ${rdmCode} where id = ?`, [req.user.id], async (error, result) => {
+                            if (error) return console.log(error)
                         });
+
                         /*db.query("UPDATE users SET cooldown_email = 0 WHERE id = ?", [req.user.id], async (error, result) => {
                             if(error) return console.log(error);
                         });*/
-                        
-                        res.render("updatepassword", {
+
+                        res.render("login", {
                             user: req.user,
                             message: 'E-mail envoyé !',
-                            type: 'success', 
+                            type: 'success',
                             dn: 'none',
                             db: 'block',
                             an: settings.appInfo.name
                         });
                     }
                 });
-            } else if (req.user.cooldown_email === 1)  {
+            } else if (req.user.cooldown_email === 1) {
                 res.render("forgotpassword", {
                     user: req.user,
                     message: `Réessayer dans ${t1} ${t1 > 1 ? "minutes" : "minute"} !`,
@@ -361,12 +332,12 @@ exports.forgotpassword = async (req, res, next) => {
 }
 
 exports.isLoggedIn = async (req, res, next) => {
-  // console.log(req.cookies);
-    if(req.cookies.jwt) {
+    // console.log(req.cookies);
+    if (req.cookies.jwt) {
         try {
-            const decoded = await promisify(jwt.verify)(req.cookies.jwt,process.env.JWT_SECRET);
+            const decoded = await promisify(jwt.verify)(req.cookies.jwt, process.env.JWT_SECRET);
             db.query('SELECT * FROM users WHERE id = ?', [decoded.id], async (error, result) => {
-                if(!result) {
+                if (!result) {
                     return next();
                 }
                 req.user = result[0];
@@ -382,9 +353,9 @@ exports.isLoggedIn = async (req, res, next) => {
     }
 }
 exports.logout = async (req, res) => {
-  res.cookie('jwt', 'logout', {
-    expires: new Date(Date.now() + 2*1000),
-    httpOnly: true
-  });
-  res.status(200).redirect('/');
+    res.cookie('jwt', 'logout', {
+        expires: new Date(Date.now() + 2 * 1000),
+        httpOnly: true
+    });
+    res.status(200).redirect('/');
 }
