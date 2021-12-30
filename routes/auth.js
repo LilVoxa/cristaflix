@@ -8,7 +8,7 @@ router.post('/login', authController.login);
 
 router.post('/forgotpassword', authController.forgotpassword);
 
-router.get('/updatepassword', authController.updatepassword);
+router.post('/updatepassword', authController.updatepassword);
 
 router.get('/logout', authController.logout);
 

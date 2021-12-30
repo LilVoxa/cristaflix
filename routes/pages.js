@@ -187,39 +187,42 @@ router.get('/', authController.isLoggedIn, (req, res) => {
             response.body = "test";
         }
     }*/
-router.get('/auth/inscription', authController.isLoggedIn, (req, res) => {
-    if(req.user) {
-        res.redirect('/');
-    } else {
-        res.render('register', {
-            dn: 'none',
-            db: 'block',
-            an: settings.appInfo.name
-        });
-    }
-});
 
 router.get('/auth/login', authController.isLoggedIn, (req, res) => {
     if(req.user) {
         res.redirect('/');
     } else {
         res.render('login', {
-            dn: 'none',
-            db: 'block',
             an: settings.appInfo.name
         });
     }
 });
 
-router.get('/auth/mot-de-passe-perdu', authController.isLoggedIn, (req, res) => {
-    if(req.user) {
-        res.redirect('/');
+router.get('/auth/updatepassword', authController.isLoggedIn, (req, res) => {
+    var code = req.query.code;
+
+    if (code) {
+        if(req.user) {
+            res.render('updatepassword', {
+                an: settings.appInfo.name,
+                user: req.user
+            });
+        } else {
+            db.query("SELECT * FROM users WHERE verification_code = ?", [code], async (error, results) => {
+                if (error) {
+                    console.log(error)
+                } else if (results.length > 0) {
+                    req.user = results[0];
+                    res.render('updatepassword', {
+                        an: settings.appInfo.name,
+                        user: req.user
+                    });
+                }
+            });
+ 
+        }
     } else {
-        res.render('forgotpassword', {
-            dn: 'none',
-            db: 'block',
-            an: settings.appInfo.name
-        });
+        res.redirect('/');
     }
 });
 

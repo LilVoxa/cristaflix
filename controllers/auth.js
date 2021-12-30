@@ -37,8 +37,7 @@ exports.updatepassword = async (req, res) => {
                     let hashedPassword = await bcrypt.hash(password, 8);
                     db.query(`UPDATE users SET password = "${hashedPassword}" WHERE id = ?`, [req.user.id], async (error) => {
                         if (error) {
-                            console.log(error);
-                            res.render('updatepassword', {
+                            return res.render('updatepassword', {
                                 message: 'Une erreur est survenue',
                                 messageType: 'danger',
                                 displayType: 'block',
@@ -46,11 +45,11 @@ exports.updatepassword = async (req, res) => {
                                 user: req.user,
                             });
                         } else {
-                            db.query("UPDATE users SET verification_code = '' WHERE id = ?", [req.user.id], async (error) => {
+                            db.query("UPDATE users SET verification_code = 'nocode' WHERE id = ?", [req.user.id], async (error) => {
                                 if(error) return console.log(error);
                             });
 
-                            res.render('login', {
+                            return res.render('login', {
                                 message: 'Vous pouvez vous connecter !',
                                 messageType: 'success',
                                 an: settings.appInfo.name
@@ -259,6 +258,7 @@ exports.forgotpassword = async (req, res, next) => {
             req.user = results[0];
 
             var rdmCode = functions.randomCode(1e6);
+
             var t1 = 1;
 
             let transporter = nodemailer.createTransport({
@@ -282,36 +282,25 @@ exports.forgotpassword = async (req, res, next) => {
             if (req.user.cooldown_email === 0) {
                 transporter.sendMail(mailOptions, function (error, info) {
                     if (error) {
-                        console.log(error);
-                        res.render("login", {
+                        return res.render("login", {
                             user: req.user,
                             message: 'Une erreur est survenue !',
                             messageType: 'danger',
                             an: settings.appInfo.name
                         });
                     } else {
-                        db.query("UPDATE users SET cooldown_email = 0 WHERE id = ?", [req.user.id], async (error, result) => {
-                            res.render("login", {
+                        db.query("UPDATE users SET cooldown_email = 1 WHERE id = ?", [req.user.id], async (error, result) => {
+                            db.query(`UPDATE users SET verification_code = ${rdmCode} where id = ?`, [req.user.id], async (error, result) => {
+                                if (error) return console.log(error)
+                            });
+                            return res.render("login", {
                                 user: req.user,
                                 message: 'E-mail envoyé !',
                                 messageType: 'success',
                                 an: settings.appInfo.name
                             });
                         });
-                        db.query(`UPDATE users SET verification_code = ${rdmCode} where id = ?`, [req.user.id], async (error, result) => {
-                            if (error) return console.log(error)
-                        });
 
-                        /*db.query("UPDATE users SET cooldown_email = 0 WHERE id = ?", [req.user.id], async (error, result) => {
-                            if(error) return console.log(error);
-                        });*/
-
-                        res.render("login", {
-                            user: req.user,
-                            message: 'E-mail envoyé !',
-                            messageType: 'success',
-                            an: settings.appInfo.name
-                        });
                     }
                 });
             } else if (req.user.cooldown_email === 1) {
