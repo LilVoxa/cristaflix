@@ -88,7 +88,7 @@ body {
 	color: #42509e;
 }
 .face .content .field-wrapper #usermail + label {
-	top: 0%;
+	top: 40%;
 	color: #666;
 }
 .face .content .field-wrapper input[type="submit"] {
