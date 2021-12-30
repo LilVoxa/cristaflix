@@ -34,7 +34,7 @@
     var x = document.getElementById("snackbar");
     x.className = "show {{messageType}}";
     setTimeout(() => { 
-      x.className = x.className.replace("show", ""); 
+      x.className = x.className = "show none"; 
     }, 3000);
   </script>
 
@@ -45,21 +45,6 @@
     <li onclick="redirectDiscord()">Discord</li>
     <li onclick="showContactUs()">Nous contacter</li>
   </ul>
-
-  {{#if onlyForgotPasword}}
-  <script>
-    var w = document.getElementById('forgotpassword');
-    var x = document.getElementById('login');
-    var y = document.getElementById('navfp');
-    var z = document.getElementById('navlogin');
-
-
-    w.className = 'face face-front';
-    x.className = 'face face-back'
-    y.innerHTML = 'Connexion';
-    z.style.display = 'none';
-  </script>
-  {{/if}}
 
   <div class="wrapper">
     <div class="rec-prism">
