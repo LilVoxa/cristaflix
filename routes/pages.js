@@ -204,10 +204,11 @@ router.get('/auth/updatepassword', authController.isLoggedIn, (req, res) => {
     if (code) {
         db.query("SELECT * FROM users WHERE verification_code = ?", [code], async (error, results) => {
             if (error) {
-                res.render('updatepassword', {
+                res.render('login', {
                     an: settings.appInfo.name,
                     message: 'Le code est invalide ou a expiré',
-                    messageType: 'danger'
+                    messageType: 'danger',
+                    onlyForgotPassword: true
                 });
             } else if (results.length > 0) {
                 req.user = results[0];
@@ -216,10 +217,11 @@ router.get('/auth/updatepassword', authController.isLoggedIn, (req, res) => {
                     user: req.user
                 });
             } else {
-                res.render('updatepassword', {
+                res.render('login', {
                     an: settings.appInfo.name,
                     message: 'Le code est invalide ou a expiré',
-                    messageType: 'danger'
+                    messageType: 'danger',
+                    onlyForgotPassword: true
                 });
             }
         });
