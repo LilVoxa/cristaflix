@@ -215,6 +215,12 @@ router.get('/auth/updatepassword', authController.isLoggedIn, (req, res) => {
                     an: settings.appInfo.name,
                     user: req.user
                 });
+            } else {
+                res.render('updatepassword', {
+                    an: settings.appInfo.name,
+                    message: 'Le code est invalide ou a expiré',
+                    messageType: 'danger'
+                });
             }
         });
     } else {
