@@ -245,11 +245,10 @@ exports.forgotpassword = async (req, res, next) => {
 
     db.query('SELECT * FROM users WHERE email = ?', [email], async (error, results) => {
         if (!results.length > 0) {
-            return res.render('forgotpassword', {
+            return res.render('login', {
                 message: 'E-mail lié à aucun compte !',
-                type: 'danger',
-                dn: 'none',
-                db: 'block',
+                messageType: 'danger',
+                onlyForgotpassword: true,
                 an: settings.appInfo.name
             });
         } else {
@@ -280,22 +279,18 @@ exports.forgotpassword = async (req, res, next) => {
                 transporter.sendMail(mailOptions, function (error, info) {
                     if (error) {
                         console.log(error);
-                        res.render("forgotpassword", {
+                        res.render("login", {
                             user: req.user,
                             message: 'Une erreur est survenue !',
-                            type: 'danger',
-                            dn: 'none',
-                            db: 'block',
+                            messageType: 'danger',
                             an: settings.appInfo.name
                         });
                     } else {
                         db.query("UPDATE users SET cooldown_email = 0 WHERE id = ?", [req.user.id], async (error, result) => {
-                            res.render("forgotpassword", {
+                            res.render("login", {
                                 user: req.user,
                                 message: 'E-mail envoyé !',
-                                type: 'success',
-                                dn: 'none',
-                                db: 'block',
+                                messageType: 'success',
                                 an: settings.appInfo.name
                             });
                         });
@@ -310,9 +305,7 @@ exports.forgotpassword = async (req, res, next) => {
                         res.render("login", {
                             user: req.user,
                             message: 'E-mail envoyé !',
-                            type: 'success',
-                            dn: 'none',
-                            db: 'block',
+                            messageType: 'success',
                             an: settings.appInfo.name
                         });
                     }

@@ -28,22 +28,36 @@
   <div id="snackbar">
     {{message}}</div>
   {{else if message1}}
-  <div id="snackbar">{{message1}}<br>{{message2}}<br><span class="psw" onclick="showContactUs()">Si le problème persiste contactez nous</span></div>
+  <div id="snackbar">{{message1}}<br>{{message2}}<br><span class="psw" onclick="showContactUs()">Si le problème persiste contactez nous</span></div> 
   {{/if}}
-
   <script>
     var x = document.getElementById("snackbar");
-    x.className = "show {{type}}";
+    x.className = "show {{messageType}}";
     setTimeout(function(){ x.className = x.className.replace("show", ""); }, 3000);
   </script>
-  
   <ul class="nav">
-    <li onclick="showLogin()">Connexion</li>
+    <li onclick="showLogin()" id="navlogin">Connexion</li>
     <li onclick="showSignup()">Inscription</li>
-    <li onclick="showForgotPassword()">Mot de passe oublié</li>
+    <li onclick="showForgotPassword()" id="navfp">Mot de passe oublié</li>
     <li onclick="redirectDiscord()">Discord</li>
     <li onclick="showContactUs()">Nous contacter</li>
   </ul>
+
+  {{#if onlyForgotPasword}}
+  <script>
+    var w = document.getElementById('forgotpassword');
+    var x = document.getElementById('login');
+    var y = document.getElementById('navfp');
+    var z = document.getElementById('navlogin');
+
+
+    w.className = 'face face-front';
+    x.className = 'face face-back'
+    y.innerHTML = 'Connexion';
+    z.style.display = 'none';
+  </script>
+  {{/if}}
+
   <div class="wrapper">
     <div class="rec-prism">
       <div class="face face-top">
@@ -73,7 +87,7 @@
           </form>
         </div>
       </div>
-      <div class="face face-back">
+      <div class="face face-back" id="forgotpassword">
         <div class="content">
           <h2>Mot de passe oublié ?</h2>
           <small>Entrez votre email afin que nous puissions vous envoyer un lien de réinitialisation de votre mot de
