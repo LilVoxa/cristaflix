@@ -311,13 +311,12 @@ exports.forgotpassword = async (req, res, next) => {
                     }
                 });
             } else if (req.user.cooldown_email === 1) {
-                res.render("forgotpassword", {
+                res.render("login", {
                     user: req.user,
                     message: `Réessayer dans ${t1} ${t1 > 1 ? "minutes" : "minute"} !`,
-                    type: 'danger',
-                    dn: 'none',
-                    db: 'block',
-                    an: 'settings.appInfo.name'
+                    messageType: 'danger',
+                    an: settings.appInfo.name,
+                    onlyForgotpassword: true
                 });
             }
         }
