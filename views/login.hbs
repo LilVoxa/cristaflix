@@ -33,8 +33,11 @@
   <script>
     var x = document.getElementById("snackbar");
     x.className = "show {{messageType}}";
-    setTimeout(function(){ x.className = x.className.replace("show", ""); }, 3000);
+    setTimeout(() => { 
+      x.className = x.className.replace("show", ""); 
+    }, 3000);
   </script>
+
   <ul class="nav">
     <li onclick="showLogin()" id="navlogin">Connexion</li>
     <li onclick="showSignup()">Inscription</li>

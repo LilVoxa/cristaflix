@@ -14,7 +14,7 @@ exports.updatepassword = async (req, res) => {
     var code = req.query.code;
 
     if (code) {
-        db.query("SELECT * FROM users WHERE code = ?", [code], async (error, results) => {
+        db.query("SELECT * FROM users WHERE verification_code = ?", [code], async (error, results) => {
             if (error) {
                 console.log(error);
                 res.render('updatepassword', {
@@ -46,6 +46,10 @@ exports.updatepassword = async (req, res) => {
                                 user: req.user,
                             });
                         } else {
+                            db.query("UPDATE users SET verification_code = '' WHERE id = ?", [req.user.id], async (error) => {
+                                if(error) return console.log(error);
+                            });
+
                             res.render('login', {
                                 message: 'Vous pouvez vous connecter !',
                                 messageType: 'success',
