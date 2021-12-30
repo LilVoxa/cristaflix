@@ -10,63 +10,54 @@ const geoip = require('geoip-lite');
 functions.handleDisconnect();
 
 exports.updatepassword = async (req, res) => {
-    var { password, passwordConfirm } = req.body;
-    var code = req.query.code;
+    var { email, password, passwordConfirm } = req.body;
 
-    if (code) {
-        db.query("SELECT * FROM users WHERE verification_code = ?", [code], async (error, results) => {
-            if (error) {
-                console.log(error);
-                res.render('updatepassword', {
+    db.query("SELECT * FROM users WHERE email = ?", [email], async (error, results) => {
+        if (error) {
+            res.render('updatepassword', {
+                an: settings.appInfo.name,
+                displayType: 'none',
+                message: 'Le code est invalide ou a expiré',
+                messageType: 'danger'
+            });
+        } else if (results.length > 0) {
+            req.user = results[0];
+            if (password !== passwordConfirm) {
+                return res.render('updatepassword', {
+                    message: 'Les mots de passe ne correspondent pas',
+                    messageType: 'danger',
+                    displayType: 'block',
                     an: settings.appInfo.name,
-                    displayType: 'none',
-                    message: 'Une erreur est survenue',
-                    messageType: 'danger'
+                    user: req.user
                 });
             } else {
-                req.user = results[0];
-                if (password !== passwordConfirm) {
-                    return res.render('updatepassword', {
-                        message: 'Les mots de passe ne correspondent pas',
-                        messageType: 'danger',
-                        displayType: 'block',
-                        an: settings.appInfo.name,
-                        user: req.user
-                    });
-                } else {
-                    let hashedPassword = await bcrypt.hash(password, 8);
-                    db.query(`UPDATE users SET password = "${hashedPassword}" WHERE id = ?`, [req.user.id], async (error) => {
-                        if (error) {
-                            return res.render('updatepassword', {
-                                message: 'Une erreur est survenue',
-                                messageType: 'danger',
-                                displayType: 'block',
-                                an: settings.appInfo.name,
-                                user: req.user,
-                            });
-                        } else {
-                            db.query("UPDATE users SET verification_code = 'nocode' WHERE id = ?", [req.user.id], async (error) => {
-                                if(error) return console.log(error);
-                            });
+                let hashedPassword = await bcrypt.hash(password, 8);
+                db.query(`UPDATE users SET password = "${hashedPassword}" WHERE id = ?`, [req.user.id], async (error) => {
+                    if (error) {
+                        return res.render('updatepassword', {
+                            message: 'Une erreur est survenue',
+                            messageType: 'danger',
+                            displayType: 'block',
+                            an: settings.appInfo.name,
+                            user: req.user,
+                        });
+                    } else {
+                        db.query("UPDATE users SET verification_code = 'nocode' WHERE id = ?", [req.user.id], async (error) => {
+                            if (error) return console.log(error);
+                        });
 
-                            return res.render('login', {
-                                message: 'Vous pouvez vous connecter !',
-                                messageType: 'success',
-                                an: settings.appInfo.name
-                            });
-                        }
-                    });
-                }
+                        return res.render('login', {
+                            message: 'Vous pouvez vous connecter !',
+                            messageType: 'success',
+                            an: settings.appInfo.name
+                        });
+                    }
+                });
             }
-        });
-    } else {
-        res.render('updatepassword', {
-            an: settings.appInfo.name,
-            displayType: 'none',
-            message: 'Aucun code n\'a été trouvé',
-            messageType: 'danger'
-        });
-    }
+        } else {
+            res.redirect('/');
+        }
+    });
 }
 exports.login = async (req, res) => {
     try {
