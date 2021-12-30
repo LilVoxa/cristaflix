@@ -87,6 +87,10 @@ body {
 	top: -35%;
 	color: #42509e;
 }
+.face .content .field-wrapper #usermail + label {
+	top: 0%;
+	color: #666;
+}
 .face .content .field-wrapper input[type="submit"] {
 	-webkit-appearance: none;
 	appearance: none;
