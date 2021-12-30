@@ -78,7 +78,7 @@
           <h2>Mot de passe oublié ?</h2>
           <small>Entrez votre email afin que nous puissions vous envoyer un lien de réinitialisation de votre mot de
             passe</small>
-          <form onsubmit="event.preventDefault()">
+          <form action="/auth/forgotpassword" method="post">
             <div class="field-wrapper">
               <input type="email" name="email" placeholder="email" required>
               <label>Adresse e-mail</label>
