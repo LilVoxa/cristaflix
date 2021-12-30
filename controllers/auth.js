@@ -55,7 +55,7 @@ exports.updatepassword = async (req, res) => {
                 });
             }
         } else {
-            res.redirect('/');
+            res.redirect('/testmabite');
         }
     });
 }
