@@ -53,12 +53,12 @@ function showPassword() {
       confirmPassword.type = "text";
     }
     password.type = "text";
-    showpassword.className = "fas fa-eye-slash show";
+    showpassword.className = "far fa-eye-slash show";
   } else {
     if (confirmPassword) {
       confirmPassword.type = "password";
     }
     password.type = "password";
-    showpassword.className = "fas fa-eye";
+    showpassword.className = "far fa-eye";
   }
 }
