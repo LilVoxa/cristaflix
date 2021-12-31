@@ -161,17 +161,17 @@
   let prism = document.querySelector(".rec-prism");
   
   {{#if onlyForgotPassword}}
-    function showForgotPassword(){
+    function showLogin(){
       prism.style.transform = "translateZ(-100px)";
     }
-    function showLogin(){
+    function showForgotPassword(){
       prism.style.transform = "translateZ(-100px) rotateY( -180deg)";
     }
   {{else}}
-    function showLogin(){
+    function showForgotPassword(){
       prism.style.transform = "translateZ(-100px)";
     }
-    function showForgotPassword(){
+    function showLogin(){
       prism.style.transform = "translateZ(-100px) rotateY( -180deg)";
     }
   {{/if}}
