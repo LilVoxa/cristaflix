@@ -38,13 +38,23 @@
     }, 3000);
   </script>
 
+  {{#if onlyForgotPassword}}
   <ul class="nav">
-    <li onclick="showLogin()" id="navlogin">Connexion</li>
+    <li onclick="showForgotPassword()">Connexion</li>
     <li onclick="showSignup()">Inscription</li>
-    <li onclick="showForgotPassword()" id="navfp">Mot de passe oublié</li>
+    <li onclick="showLogin()">Mot de passe oublié</li>
     <li onclick="redirectDiscord()">Discord</li>
     <li onclick="showContactUs()">Nous contacter</li>
   </ul>
+  {{else}}
+  <ul class="nav">
+    <li onclick="showLogin()">Connexion</li>
+    <li onclick="showSignup()">Inscription</li>
+    <li onclick="showForgotPassword()">Mot de passe oublié</li>
+    <li onclick="redirectDiscord()">Discord</li>
+    <li onclick="showContactUs()">Nous contacter</li>
+  </ul>
+  {{/if}}
 
   <div class="wrapper">
     <div class="rec-prism">
