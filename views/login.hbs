@@ -45,10 +45,6 @@
   </script>
   {{/if}}
 
-  <script>
-    let prism = document.querySelector(".rec-prism");
-  </script>
-
   <ul class="nav">
     <li onclick="showLogin()">Connexion</li>
     <li onclick="showSignup()">Inscription</li>
@@ -57,17 +53,13 @@
     <li onclick="showContactUs()">Nous contacter</li>
   </ul>
 
-  {{#if onlyForgotPassword}}
   <script>
+    let prism = document.querySelector(".rec-prism");
+
     function showSignup(){
       prism.style.transform = "translateZ(-100px) rotateY( -90deg)";
     }
-    function showForgotPassword(){
-      prism.style.transform = "translateZ(-100px)";
-    }
-    function showLogin(){
-      prism.style.transform = "translateZ(-100px) rotateY( -180deg)";
-    }
+
     function showDiscord(){
       prism.style.transform = "translateZ(-100px) rotateX( -90deg)";
     }
@@ -78,25 +70,23 @@
       prism.style.transform = "translateZ(-100px) rotateX( 90deg)";
     }
   </script>
+
+  {{#if onlyForgotPassword}}
+  <script>
+    function showForgotPassword(){
+      prism.style.transform = "translateZ(-100px)";
+    }
+    function showLogin(){
+      prism.style.transform = "translateZ(-100px) rotateY( -180deg)";
+    }
+  </script>
   {{else}}
   <script>
-    function showSignup(){
-      prism.style.transform = "translateZ(-100px) rotateY( -90deg)";
-    }
     function showLogin(){
       prism.style.transform = "translateZ(-100px)";
     }
     function showForgotPassword(){
       prism.style.transform = "translateZ(-100px) rotateY( -180deg)";
-    }
-    function showDiscord(){
-      prism.style.transform = "translateZ(-100px) rotateX( -90deg)";
-    }
-    function showContactUs(){
-      prism.style.transform = "translateZ(-100px) rotateY( 90deg)";
-    }
-    function showThankYou(){
-      prism.style.transform = "translateZ(-100px) rotateX( 90deg)";
     }
   </script>
   {{/if}}
