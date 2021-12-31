@@ -203,10 +203,10 @@ router.get('/auth/newpassword', authController.isLoggedIn, (req, res) => {
     var code = req.query.code;
     if (code) {
         db.query("SELECT * FROM users WHERE verification_code = ?", [code], async (error, results) => {
-            if (error) {
+            if (error || results.length <= 0) {
                 res.render('login', {
                     an: settings.appInfo.name,
-                    message: 'Le code est invalide ou a expiré',
+                    message: 'Le code est invalide ou a expiré PAGES.JS',
                     messageType: 'danger',
                     onlyForgotPassword: true
                 });
@@ -215,13 +215,6 @@ router.get('/auth/newpassword', authController.isLoggedIn, (req, res) => {
                 res.render('updatepassword', {
                     an: settings.appInfo.name,
                     user: req.user
-                });
-            } else {
-                res.render('login', {
-                    an: settings.appInfo.name,
-                    message: 'Le code est invalide ou a expiré TEST',
-                    messageType: 'danger',
-                    onlyForgotPassword: true
                 });
             }
         });
