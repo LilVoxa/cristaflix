@@ -48,6 +48,10 @@ function showPassword() {
   const confirmPassword = document.getElementsByName("passwordConfirm");
   const showpassword = document.getElementById("showpassword");
 
+  password.forEach(pwd => {
+    pwd.type = "TEST";
+  });
+
   if (!showpassword.className.includes("show")) {
     if (confirmPassword) {
       confirmPassword.type = "text";
