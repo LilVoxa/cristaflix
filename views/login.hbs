@@ -4,7 +4,8 @@
   <meta charset="UTF-8">
   <meta http-equiv="X-UA-Compatible" content="ie=edge">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="keywords" content="mha, my hero academia, streaming, cpasneedles, needstream, tags, burgerstreaming, gratuit, free, stream, netflex, cpasneedles, molo, cdouze, needles, anime, hentai, ecchi, 1080p, site de streaming" />
+  <meta name="keywords"
+    content="mha, my hero academia, streaming, cpasneedles, needstream, tags, burgerstreaming, gratuit, free, stream, netflex, cpasneedles, molo, cdouze, needles, anime, hentai, ecchi, 1080p, site de streaming" />
   <meta name="language" content="fr">
   <meta name="author" content="Cpasneedles">
   <meta name="owner" content="Cpasneedles">
@@ -25,18 +26,24 @@
 </head>
 <body id="login-page">
   {{#if message}}
-  <div id="snackbar">
-    {{message}}</div>
-  {{else if message1}}
-  <div id="snackbar">{{message1}}<br>{{message2}}<br><span class="psw" onclick="showContactUs()">Si le problème persiste contactez nous</span></div> 
-  {{/if}}
+  <div id="snackbar">{{message}}</div>
   <script>
     var x = document.getElementById("snackbar");
     x.className = "show {{messageType}}";
     setTimeout(() => { 
-      x.className = x.className = "show"; 
+      x.className = "show"; 
     }, 3000);
   </script>
+  {{else if message1}}
+  <div id="snackbar">{{message1}}<br>{{message2}}<br><span class="psw" onclick="showContactUs()">Si le problème persiste contactez nous</span></div>
+  <script>
+    var x = document.getElementById("snackbar");
+    x.className = "show {{messageType}}";
+    setTimeout(() => { 
+      x.className = "show"; 
+    }, 3000);
+  </script>
+  {{/if}}
 
   {{#if onlyForgotPassword}}
   <ul class="nav">
@@ -118,7 +125,8 @@
               <label>Mot de passe</label>
             </div>
             <div class="field-wrapper">
-              <input type="password" name="passwordConfirm" placeholder="Mot de passe" autocomplete="new-password" required>
+              <input type="password" name="passwordConfirm" placeholder="Mot de passe" autocomplete="new-password"
+                required>
               <label>Confirmation du mot de passe</label>
             </div>
             <div class="field-wrapper">
