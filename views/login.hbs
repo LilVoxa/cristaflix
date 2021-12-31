@@ -47,9 +47,9 @@
 
   {{#if onlyForgotPassword}}
   <ul class="nav">
-    <li onclick="showForgotPassword()">Connexion</li>
+    <li onclick="showLogin()">Connexion</li>
     <li onclick="showSignup()">Inscription</li>
-    <li onclick="showLogin()">Mot de passe oublié</li>
+    <li onclick="showForgotPassword()">Mot de passe oublié</li>
     <li onclick="redirectDiscord()">Discord</li>
     <li onclick="showContactUs()">Nous contacter</li>
   </ul>
@@ -72,7 +72,7 @@
           <span class="signup" onclick="redirectDiscord()">cliquez ici</span>
         </div>
       </div>
-      <div class="face face-front">
+      <div class="face face-back">
         <div class="content">
           <h2>Connexion</h2>
           <form action="/auth/login" method="post">
@@ -92,7 +92,7 @@
           </form>
         </div>
       </div>
-      <div class="face face-back" id="forgotpassword">
+      <div class="face face-front" id="forgotpassword">
         <div class="content">
           <h2>Mot de passe oublié ?</h2>
           <small>Entrez votre email afin que nous puissions vous envoyer un lien de réinitialisation de votre mot de
