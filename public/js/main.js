@@ -44,8 +44,8 @@
 })(jQuery);
 
 function showPassword() {
-  const password = document.getElementById("password");
-  const confirmPassword = document.getElementById("passwordConfirm");
+  const password = document.getElementsByName("password");
+  const confirmPassword = document.getElementsByName("passwordConfirm");
   const showpassword = document.getElementById("showpassword");
 
   if (!showpassword.className.includes("show")) {
