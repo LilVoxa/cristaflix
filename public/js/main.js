@@ -48,21 +48,25 @@ function showPassword() {
   const confirmPassword = document.getElementsByName("passwordConfirm");
   const showpassword = document.getElementById("showpassword");
 
-  password.forEach(pwd => {
-    pwd.type = "TEST";
-  });
-
   if (!showpassword.className.includes("show")) {
     if (confirmPassword) {
-      confirmPassword.type = "text";
+      confirmPassword.forEach(confPwd => {
+        confPwd.type = "text";
+      });
     }
-    password.type = "text";
+    password.forEach(pwd => {
+      pwd.type = "text";
+    });
     showpassword.className = "far fa-eye-slash show";
   } else {
     if (confirmPassword) {
-      confirmPassword.type = "password";
+      confirmPassword.forEach(confPwd => {
+        confPwd.type = "password";
+      });
     }
-    password.type = "password";
+    password.forEach(pwd => {
+      pwd.type = "password";
+    });
     showpassword.className = "far fa-eye";
   }
 }
