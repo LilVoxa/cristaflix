@@ -31,7 +31,7 @@
     var alertbar = document.getElementById("alertbar");
     {{#if message}}
     alertbar.style.display = "block";
-    alertbar.innerHTML = "{{message}}";
+    alertbar.innerHTML = "{{message}}<br>{{message}}<br><span class="psw" onclick="showContactUs()">Si le problème persiste contactez nous</span>";
     /*alertbar.className = "show {{messageType}}";
     setTimeout(() => { 
       alertbar.className = "show"; 
