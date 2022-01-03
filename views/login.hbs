@@ -140,11 +140,11 @@
               <label>Adresse e-mail</label>
             </div>
             <div class="field-wrapper">
-              <textarea placeholder="Votre message" required></textarea>
+              <textarea id="contentMsg" placeholder="Votre message" required></textarea>
               <label>Votre message</label>
             </div>
             <div class="field-wrapper">
-              <input type="submit">
+              <input onclick="sendMail(); return false" type="submit">
             </div>
           </form>
         </div>
@@ -158,21 +158,6 @@
       </div>
     </div>
   </div>
-
-<textarea id="myText">
-    Lorem ipsum...
-</textarea>
-<button onclick="sendMail(); return false">Send</button>
-<script>
-function sendMail() {
-  var link = "mailto:me@example.com"
-             + "?cc=myCCaddress@example.com"
-             + "&subject=" + encodeURIComponent("This is my subject")
-             + "&body=" + encodeURIComponent(document.getElementById('myText').value)
-  ;
-  window.location.href = link;
-}
-</script>
 
   <script>
   let prism = document.querySelector(".rec-prism");

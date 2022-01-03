@@ -70,3 +70,11 @@ function showPassword() {
     showpassword.className = "far fa-eye";
   }
 }
+function sendMail() {
+  var link = "mailto:contact@cristaflix.com"
+             + "?cc=contact@cristaflix.com"
+             + "&subject=" + encodeURIComponent("Message for Cristaflix")
+             + "&body=" + encodeURIComponent(document.getElementById('contentMsg').value)
+  ;
+  window.location.href = link;
+}
