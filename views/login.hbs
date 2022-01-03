@@ -161,16 +161,6 @@
   let x = document.getElementById("fpwface");
   let y = document.getElementById("logface");
   
-  {{#if onlyForgotPassword}}
-  x.className += " face-front";
-  y.className += " face-back";
-  function showForgotPassword(){
-    prism.style.transform = "translateZ(-100px)";
-  }
-  function showLogin(){
-    prism.style.transform = "translateZ(-100px) rotateY( -180deg)";
-  }
-  {{else}}
   x.className += " face-back";
   y.className += " face-front";
   function showLogin(){
@@ -179,7 +169,6 @@
   function showForgotPassword(){
     prism.style.transform = "translateZ(-100px) rotateY( -180deg)";
   }
-  {{/if}}
   function showSignup(){
     prism.style.transform = "translateZ(-100px) rotateY( -90deg)";
   }

@@ -65,8 +65,6 @@ exports.login = async (req, res) => {
 
         if (email && password) {
             db.query('SELECT * FROM users WHERE email = ?', [email], async (error, results) => {
-                
-
                 if (!results.length > 0 || !(await bcrypt.compare(password, results[0].password))) {
                     return res.status(401).render('login', {
                         message: 'Adresse e-mail ou mot de passe incorrect',
