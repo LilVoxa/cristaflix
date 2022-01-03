@@ -162,13 +162,13 @@
   let y = document.getElementById("logface");
 
   {{#if onlyForgotPassword}}
-  x.className += " face-back";
-  y.className += " face-front";
+  x.className += " face-front";
+  y.className += " face-back";
   function showLogin(){
-    prism.style.transform = "translateZ(-100px)";
+    prism.style.transform = "translateZ(-100px) rotateY( -180deg)";
   }
   function showForgotPassword(){
-    prism.style.transform = "translateZ(-100px) rotateY( -180deg)";
+    prism.style.transform = "translateZ(-100px)";
   }
   {{else}}
   x.className += " face-back";
