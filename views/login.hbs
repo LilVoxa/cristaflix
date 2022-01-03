@@ -158,6 +158,22 @@
       </div>
     </div>
   </div>
+
+<textarea id="myText">
+    Lorem ipsum...
+</textarea>
+<button onclick="sendMail(); return false">Send</button>
+<script>
+function sendMail() {
+  var link = "mailto:me@example.com"
+             + "?cc=myCCaddress@example.com"
+             + "&subject=" + encodeURIComponent("This is my subject")
+             + "&body=" + encodeURIComponent(document.getElementById('myText').value)
+  ;
+  window.location.href = link;
+}
+</script>
+
   <script>
   let prism = document.querySelector(".rec-prism");
   let x = document.getElementById("fpwface");

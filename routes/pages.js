@@ -192,6 +192,8 @@ router.get('/auth/forgotpassword', authController.isLoggedIn, (req, res) => {
                 });
             }
         });
+    } else if (req.url.includes('/auth/updatepassword')) {
+        return;
     } else {
         res.redirect('/');
     }
