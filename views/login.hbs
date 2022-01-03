@@ -36,17 +36,17 @@
     {{#if message}}
     alertbar.style.display = "block";
     alertbar.innerHTML = `{{message}}<br>{{message}}<br><span class="psw" onclick="showContactUs()">Si le problème persiste contactez nous</span>`;
-    /*alertbar.className = "show {{messageType}}";
+    alertbar.className = "show {{messageType}}";
     setTimeout(() => { 
       alertbar.className = "show"; 
-    }, 3000);*/
+    }, 3000);
     {{else if message1}}
     alertbar.style.display = "block";
     alertbar.innerHTML = `{{message1}}<br>{{message2}}<br><span class="psw" onclick="showContactUs()">Si le problème persiste contactez nous</span>`;
-    /*alertbar.className = "show {{messageType}}";
+    alertbar.className = "show {{messageType}}";
     setTimeout(() => { 
       alertbar.className = "show"; 
-    }, 3000);*/
+    }, 3000);
     {{/if}}
   </script>
 
