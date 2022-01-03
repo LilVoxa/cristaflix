@@ -199,7 +199,7 @@ router.get('/auth/login', authController.isLoggedIn, (req, res) => {
     }
 });
 
-router.get('/auth/newpassword', authController.isLoggedIn, (req, res) => {
+router.get('/auth/forgotpassword', authController.isLoggedIn, (req, res) => {
     var code = req.query.code;
     if (code) {
         db.query("SELECT * FROM users WHERE verification_code = ?", [code], async (error, results) => {

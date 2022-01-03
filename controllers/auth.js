@@ -14,7 +14,7 @@ exports.updatepassword = async (req, res) => {
 
     db.query("SELECT * FROM users WHERE email = ?", [email], async (error, results) => {
         if (error) {
-            res.render('updatepassword', {
+            return res.render('updatepassword', {
                 an: settings.appInfo.name,
                 displayType: 'none',
                 message: 'Le code est invalide ou a expiré',
