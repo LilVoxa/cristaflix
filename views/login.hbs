@@ -25,25 +25,26 @@
   <link rel="stylesheet" href="/css/login.css">
 </head>
 <body id="login-page">
-  {{#if message}}
-  <div id="snackbar">{{message}}</div>
+  <div id="alertbar" style="display: none;"></div>
+  <!-- {{message}} <div id="snackbar">{{message1}}<br>{{message2}}<br><span class="psw" onclick="showContactUs()">Si le problème persiste contactez nous</span></div> -->
   <script>
-    var x = document.getElementById("snackbar");
-    x.className = "show {{messageType}}";
+    var alertbar = document.getElementById("alertbar");
+    {{#if message}}
+    alertbar.style.display = "block";
+    alertbar.innerHTML = "{{message}}";
+    /*alertbar.className = "show {{messageType}}";
     setTimeout(() => { 
-      x.className = "show"; 
-    }, 3000);
-  </script>
-  {{else if message1}}
-  <div id="snackbar">{{message1}}<br>{{message2}}<br><span class="psw" onclick="showContactUs()">Si le problème persiste contactez nous</span></div>
-  <script>
-    var x = document.getElementById("snackbar");
-    x.className = "show {{messageType}}";
+      alertbar.className = "show"; 
+    }, 3000);*/
+    {{else if message1}}
+    alertbar.style.display = "block";
+    alertbar.innerHTML = "{{message1}}<br>{{message2}}<br><span class="psw" onclick="showContactUs()">Si le problème persiste contactez nous</span>";
+    /*alertbar.className = "show {{messageType}}";
     setTimeout(() => { 
-      x.className = "show"; 
-    }, 3000);
+      alertbar.className = "show"; 
+    }, 3000);*/
+    {{/if}}
   </script>
-  {{/if}}
 
   <ul class="nav">
     <li onclick="showLogin()">Connexion</li>
