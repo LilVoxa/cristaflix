@@ -31,6 +31,7 @@
 <body id="login-page">
   <div id="alertbar" style="display: none;"></div>
   <script>
+    console.log(alertbar);
     var alertbar = document.getElementById("alertbar");
     alertbar.style.display = "block";
     {{#if messageType}}
@@ -40,9 +41,13 @@
     }, 3000);
     {{/if}}
     {{#if message}}
-    alertbar.innerHTML = `{{message}}<br>{{message}}<br><span class="psw" onclick="showContactUs()">Si le problème persiste contactez nous</span>`;
+    alertbar.innerHTML = `{{message}}
+{{message}}
+<span class="psw" onclick="showContactUs()">Si le problème persiste contactez nous</span>`;
     {{else if message1}}
-    alertbar.innerHTML = `{{message1}}<br>{{message2}}<br><span class="psw" onclick="showContactUs()">Si le problème persiste contactez nous</span>`;
+    alertbar.innerHTML = `{{message1}}
+{{message2}}
+<span class="psw" onclick="showContactUs()">Si le problème persiste contactez nous</span>`;
     {{/if}}
   </script>
 
