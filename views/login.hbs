@@ -164,7 +164,7 @@
   let x = document.getElementById("fpwface");
   let y = document.getElementById("logface");
 
-  {{#if onlyForgotPassword}}
+  /*{{#if onlyForgotPassword}}
   x.className += " face-front";
   y.className += " face-back";
   function showLogin(){
@@ -186,7 +186,32 @@
     document.title = "Mot de passe oublié - {{an}}";
     prism.style.transform = "translateZ(-100px) rotateY( -180deg)";
   }
-  {{/if}}
+  {{/if}}*/
+
+  if (location.includes("#forgotpassword")) {
+    x.className += " face-front";
+    y.className += " face-back";
+    function showLogin(){
+      document.title = "Connexion - {{an}}";
+      prism.style.transform = "translateZ(-100px) rotateY( -180deg)";
+    }
+    function showForgotPassword(){
+      document.title = "Mot de passe oublié - {{an}}";
+      prism.style.transform = "translateZ(-100px)";
+    }
+  } else {
+    x.className += " face-back";
+    y.className += " face-front";
+    function showLogin(){
+      document.title = "Connexion - {{an}}";
+      prism.style.transform = "translateZ(-100px)";
+    }
+    function showForgotPassword(){
+      document.title = "Mot de passe oublié - {{an}}";
+      prism.style.transform = "translateZ(-100px) rotateY( -180deg)";
+    }
+  }
+
   function showSignup(){
     document.title = "Inscription - {{an}}";
     prism.style.transform = "translateZ(-100px) rotateY( -90deg)";
