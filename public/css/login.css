@@ -236,6 +236,10 @@ i#showpassword {
 	color: #42509e;
 	cursor: pointer;
 }
+#msgErSucc {
+	margin: 0;
+    font-size: 14px;
+}
 small {
 	font-size: 0.7em;
 }
