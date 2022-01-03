@@ -30,23 +30,19 @@
 </head>
 <body id="login-page">
   <div id="alertbar" style="display: none;"></div>
-  <!-- {{message}} <div id="snackbar">{{message1}}<br>{{message2}}<br><span class="psw" onclick="showContactUs()">Si le problème persiste contactez nous</span></div> -->
   <script>
     var alertbar = document.getElementById("alertbar");
+    alertbar.style.display = "block";
+    {{#if messageType}}
+    alertbar.className = "show {{messageType}}";
+    setTimeout(() => { 
+      alertbar.className = "show"; 
+    }, 3000);
+    {{/if}}
     {{#if message}}
-    alertbar.style.display = "block";
     alertbar.innerHTML = `{{message}}<br>{{message}}<br><span class="psw" onclick="showContactUs()">Si le problème persiste contactez nous</span>`;
-    alertbar.className = "show {{messageType}}";
-    setTimeout(() => { 
-      alertbar.className = "show"; 
-    }, 3000);
     {{else if message1}}
-    alertbar.style.display = "block";
     alertbar.innerHTML = `{{message1}}<br>{{message2}}<br><span class="psw" onclick="showContactUs()">Si le problème persiste contactez nous</span>`;
-    alertbar.className = "show {{messageType}}";
-    setTimeout(() => { 
-      alertbar.className = "show"; 
-    }, 3000);
     {{/if}}
   </script>
 
