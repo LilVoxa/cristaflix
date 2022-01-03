@@ -200,6 +200,22 @@
       document.title = "Inscription - {{an}}";
       prism.style.transform = "translateZ(-100px)";
     }
+    function showForgotPassword(){
+      document.title = "Mot de passe oublié - {{an}}";
+      prism.style.transform = "translateZ(-100px) rotateY( -180deg)";
+    }
+    function showDiscord(){
+      document.title = "Discord - {{an}}";
+      prism.style.transform = "translateZ(-100px) rotateX( -90deg)";
+    }
+    function showContactUs(){
+      document.title = "Nous contacter - {{an}}";
+      prism.style.transform = "translateZ(-100px) rotateY( 90deg)";
+    }
+    function showThankYou(){
+      document.title = "Merci - {{an}}";
+      prism.style.transform = "translateZ(-100px) rotateX( 90deg)";
+    }
   } else if (window.location.toString().includes("#forgotpassword")) {
     x = document.getElementById("fpwface");
     x.className = "face face-front";
@@ -211,6 +227,22 @@
     function showForgotPassword(){
       document.title = "Mot de passe oublié - {{an}}";
       prism.style.transform = "translateZ(-100px)";
+    }
+    function showSignup(){
+      document.title = "Inscription - {{an}}";
+      prism.style.transform = "translateZ(-100px) rotateY( -90deg)";
+    }
+    function showDiscord(){
+      document.title = "Discord - {{an}}";
+      prism.style.transform = "translateZ(-100px) rotateX( -90deg)";
+    }
+    function showContactUs(){
+      document.title = "Nous contacter - {{an}}";
+      prism.style.transform = "translateZ(-100px) rotateY( 90deg)";
+    }
+    function showThankYou(){
+      document.title = "Merci - {{an}}";
+      prism.style.transform = "translateZ(-100px) rotateX( 90deg)";
     }
   } else {
     function showLogin(){
@@ -237,9 +269,9 @@
       document.title = "Merci - {{an}}";
       prism.style.transform = "translateZ(-100px) rotateX( 90deg)";
     }
-    function redirectDiscord() {
-      window.open("https://discord.gg/C8C7RFRswf");
-    }
+  }    
+  function redirectDiscord() {
+    window.open("https://discord.gg/C8C7RFRswf");
   }
   </script>
   <script src="/js/main.js"></script>
