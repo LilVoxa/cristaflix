@@ -64,7 +64,7 @@
           <span class="signup" onclick="redirectDiscord()">cliquez ici</span>
         </div>
       </div>
-      <div class="face" id="logface">
+      <div class="face face-front" id="logface">
         <div class="content">
           <h2>Connexion</h2>
           <form action="/auth/login" method="post">
@@ -85,7 +85,7 @@
           </form>
         </div>
       </div>
-      <div class="face" id="fpwface">
+      <div class="face face-back" id="fpwface">
         <div class="content">
           <h2>Mot de passe oublié ?</h2>
           <small>Entrez votre email afin que nous puissions vous envoyer un lien de réinitialisation de votre mot de passe</small>
@@ -190,8 +190,8 @@
 
   if (window.location.toString().includes("#signup")) {
     x = document.getElementById("signupface");
-    x.className += " face-front";
-    y.className += " face-back";
+    x.className = "face face-front";
+    y.className = "face face-back";
     function showLogin(){
       document.title = "Connexion - {{an}}";
       prism.style.transform = "translateZ(-100px) rotateY( -90deg)";
@@ -202,8 +202,8 @@
     }
   } else if (window.location.toString().includes("#forgotpassword")) {
     x = document.getElementById("fpwface");
-    x.className += " face-front";
-    y.className += " face-back";
+    x.className = "face face-front";
+    y.className = "face face-back";
     function showLogin(){
       document.title = "Connexion - {{an}}";
       prism.style.transform = "translateZ(-100px) rotateY( -180deg)";
