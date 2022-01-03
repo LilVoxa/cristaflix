@@ -10,23 +10,8 @@ const fs = require('fs');
 const path = require('path');
 const util = require('util');
 const translate = require('translate-google');
-const { createSecretKey } = require('crypto');
 
 functions.handleDisconnect();
-
-/*function renameFileAnime(directory) {
-    var directoryPath = path.resolve(__dirname, '../video/premium/animes/vostfr') || path.resolve(__dirname, '../video/premium/animes/vf') || path.resolve(__dirname, '../video/free/animes/vostfr') || path.resolve(__dirname, '../video/free/animes/vf');
-
-    var folders = fs.readdirSync(directoryPath);
-    var oldPath;
-    var newPath;
-    var i = 0;
-    
-    folders.forEach(folder => {
-        functions.searchAnime(folder);
-    });
-}
-renameFileAnime();*/
 
 router.get(`/search`, authController.isLoggedIn, (req, res) => {
     var anime = req.query.anime;
@@ -177,18 +162,6 @@ router.get('/', authController.isLoggedIn, (req, res) => {
     }
 });
 
-/*db.query('SELECT password FROM users WHERE email = ?', ['cpasneedles@gmail.com']), async (error, results) => {
-    if (error) {
-        console.log(error);
-    } else if (!results.length > 0) {
-        console.log("PAS DE RESULTAT");
-    } else {
-        request.user = results[0];
-        console.log(request.user[0].password);
-        response.body = "test";
-    }
-}*/
-
 router.get('/auth/login', authController.isLoggedIn, (req, res) => {
     if (req.user) {
         res.redirect('/');
@@ -206,11 +179,11 @@ router.get('/auth/forgotpassword', authController.isLoggedIn, (req, res) => {
             if (error || results.length <= 0) {
                 res.render('login', {
                     an: settings.appInfo.name,
-                    message: 'Le code est invalide ou a expiré PAGES.JS',
+                    message: 'Le code est invalide ou a expiré routes/pages.js',
                     messageType: 'danger',
                     onlyForgotPassword: true
                 });
-            } else if (results.length > 0) {
+            } else {
                 req.user = results[0];
                 res.render('updatepassword', {
                     an: settings.appInfo.name,
@@ -225,105 +198,4 @@ router.get('/auth/forgotpassword', authController.isLoggedIn, (req, res) => {
     }
 });
 
-/*router.get('/account', authController.isLoggedIn, (req, res) => {
-    if(req.user) {
-        var modeAdjust,
-        fr,
-        cC,
-        back;
-        
-        var prem,
-        verif,
-        msg,
-        t;
-        
-        if (req.user.premium === 0) {
-            prem = "Pas d'abonnement premium";
-        } else if (req.user.premium === 1) {
-            prem = "Abonnement premium actif";
-        }
-        if (req.user.verification === 0) {
-            verif = "E-mail non vérifié";
-        } else if (req.user.verification === 1) {
-            verif = "E-mail vérifié";
-        }
-        if(req.user.verification === 0 & req.user.premium === 0) {
-            msg = "Tu es certif fake !";
-            t = "danger";
-        } else if (req.user.verification === 1 && req.user.premium === 1) {
-            msg = "Tu es certif no fake !";
-            t = "success";
-        }
-        
-        if (req.user.adjust_dlm === 0) {
-            modeAdjust = "dark";
-            fr = "Sombre";
-            back = "#212529";
-            cC = "white";
-        } else if (req.user.adjust_dlm === 1) {
-            modeAdjust  = "light";
-            fr = "Clair";
-            back = "#f8f9fa";
-            cC = "black";
-        }
-        res.render('settings', {
-            user: req.user,
-            an: settings.appInfo.name,
-            
-            mode: modeAdjust,
-            m2: fr,
-            csC: cC,
-            bg: back,
-            
-            premium: prem,
-            verification: verif,
-            type: t,
-            message: msg,
-            date: req.user.createdAt.toLocaleDateString(undefined, { weekday: 'long', year: 'numeric', month: 'long', day: 'numeric' }),
-        });
-    } else {
-        res.redirect('/login');
-    }
-});
-
-/*db.query('SELECT * FROM users', async (error, results) => {
-    if(!results.length > 0) {
-        router.get('/', authController.isLoggedIn, (req, res) => {
-            res.redirect('/');
-        });
-        console.log(error);
-    } else {
-        const user = results;
-        user.forEach(u => {
-            router.get('/profil/'+u.vanityurl, authController.isLoggedIn, (req, res) => {
-                if(u) {
-                    var prem;
-                    var verif;
-                    
-                    if (u.premium === 0) {
-                        prem = "Pas d'abonnement premium";
-                    } else if (req.user.premium === 1) {
-                        prem = "Abonnement premium actif";
-                    } 
-                    if (u.verification === 0) {
-                        verif = "E-mail non vérifié";
-                    } else if (req.user.verification === 1) {
-                        verif = "E-mail vérifié";
-                    }
-                    
-                    res.render('publicprofil', {
-                        user: u,
-                        premium: prem,
-                        verification: verif,
-                        date: u.createdAt.toLocaleDateString(undefined, { weekday: 'long', year: 'numeric', month: 'long', day: 'numeric' }),
-                        an: settings.appInfo.name
-                    });
-                } else {
-                    res.redirect('/login');
-                }
-
-            });
-        });
-    };
-});*/
 module.exports = router;
