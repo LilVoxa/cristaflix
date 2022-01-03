@@ -177,7 +177,7 @@ router.get('/auth/forgotpassword', authController.isLoggedIn, (req, res) => {
 
     if (code) {
         db.query("SELECT * FROM users WHERE verification_code = ?", [code], async (error, results) => {
-            if (error || results.length <= 0 || !util.isNumber(code)) {
+            if (error || results.length <= 0) {
                 res.render('login', {
                     an: settings.appInfo.name,
                     message: 'Le code est invalide ou a expiré routes/pages.js',
