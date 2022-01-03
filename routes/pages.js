@@ -174,23 +174,28 @@ router.get('/auth/login', authController.isLoggedIn, (req, res) => {
 
 router.get('/auth/forgotpassword', authController.isLoggedIn, (req, res) => {
     var code = req.query.code;
+
     if (code) {
-        db.query("SELECT * FROM users WHERE verification_code = ?", [code], async (error, results) => {
-            if (error || results.length <= 0) {
-                res.render('login', {
-                    an: settings.appInfo.name,
-                    message: 'Le code est invalide ou a expiré routes/pages.js',
-                    messageType: 'danger',
-                    onlyForgotPassword: true
-                });
-            } else {
-                req.user = results[0];
-                res.render('updatepassword', {
-                    an: settings.appInfo.name,
-                    user: req.user
-                });
-            }
-        });
+        if (util.isNumber(code)) {
+            db.query("SELECT * FROM users WHERE verification_code = ?", [code], async (error, results) => {
+                if (error || results.length <= 0 || !util.isNumber(code)) {
+                    res.render('login', {
+                        an: settings.appInfo.name,
+                        message: 'Le code est invalide ou a expiré routes/pages.js',
+                        messageType: 'danger',
+                        onlyForgotPassword: true
+                    });
+                } else {
+                    req.user = results[0];
+                    res.render('updatepassword', {
+                        an: settings.appInfo.name,
+                        user: req.user
+                    });
+                }
+            });
+        } else {
+            res.redirect('/');
+        }
     } else if (req.url.includes('/auth/updatepassword')) {
         return;
     } else {
