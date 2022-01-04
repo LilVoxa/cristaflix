@@ -6,16 +6,28 @@ const bcrypt = require('bcryptjs');
 const nodemailer = require('nodemailer');
 const { promisify } = require('util');
 const geoip = require('geoip-lite');
+const util = require('util');
 
 functions.handleDisconnect();
 
 exports.updatepassword = async (req, res) => {
     var { password, passwordConfirm } = req.body;
+    var code = req.url.split()[1].replace("code=");
 
-    var code = req.query.code;
-    console.log(JSON.parse(req.data));
+    console.log(code, true);
 
-    db.query("SELECT * FROM users WHERE verification_code = ?", [code], async (error, results) => {
+    return res.render('updatepassword', {
+        an: settings.appInfo.name,
+        displayType: 'none',
+        message: 'Une erreur est survenue',
+        messageType: 'danger'
+    });
+
+    setTimeout(() => {
+        res.redirect("//cristaflix.com/auth#forgotpassword");
+    }, 3000);
+
+    /*db.query("SELECT * FROM users WHERE verification_code = ?", [code], async (error, results) => {
         if (error || results.length <= 0) {
             return res.render('updatepassword', {
                 an: settings.appInfo.name,
@@ -62,7 +74,7 @@ exports.updatepassword = async (req, res) => {
                 });
             }
         }
-    });
+    });*/
 }
 exports.login = async (req, res) => {
     try {
