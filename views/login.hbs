@@ -192,6 +192,9 @@
     x = document.getElementById("signupface");
     x.className = "face face-front";
     y.className = "face face-back";
+
+    document.title = "Inscription - {{an}}";
+
     function showLogin(){
       document.title = "Connexion - {{an}}";
       prism.style.transform = "translateZ(-100px) rotateY( -90deg)";
@@ -220,6 +223,9 @@
     x = document.getElementById("fpwface");
     x.className = "face face-front";
     y.className = "face face-back";
+
+    document.title = "Mot de passe oublié - {{an}}";
+
     function showLogin(){
       document.title = "Connexion - {{an}}";
       prism.style.transform = "translateZ(-100px) rotateY( -180deg)";
