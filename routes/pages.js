@@ -162,7 +162,7 @@ router.get('/', authController.isLoggedIn, (req, res) => {
     }
 });
 
-router.get('/auth/login', authController.isLoggedIn, (req, res) => {
+router.get('/auth', authController.isLoggedIn, (req, res) => {
     if (req.user) {
         res.redirect('/');
     } else {
