@@ -13,7 +13,7 @@ exports.updatepassword = async (req, res) => {
     var { password, passwordConfirm } = req.body;
 
     var code = req.query.code;
-    console.log(code);
+    console.log(JSON.parse(req.data));
 
     db.query("SELECT * FROM users WHERE verification_code = ?", [code], async (error, results) => {
         if (error || results.length <= 0) {
