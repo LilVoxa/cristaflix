@@ -13,15 +13,20 @@ exports.updatepassword = async (req, res) => {
     var { password, passwordConfirm } = req.body;
 
     var code = req.query.code;
+    console.log(code);
 
     db.query("SELECT * FROM users WHERE verification_code = ?", [code], async (error, results) => {
         if (error || results.length <= 0) {
             return res.render('updatepassword', {
                 an: settings.appInfo.name,
                 displayType: 'none',
-                message: 'Le code est invalide ou a expiré',
+                message: 'Une erreur est survenue',
                 messageType: 'danger'
             });
+
+            setTimeout(() => {
+                res.redirect("//cristaflix.com/auth#forgotpassword");
+            }, 3000);
         } else {
             req.user = results[0];
             if (password !== passwordConfirm) {
