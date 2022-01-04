@@ -11,23 +11,9 @@ const util = require('util');
 functions.handleDisconnect();
 
 exports.updatepassword = async (req, res) => {
-    var { password, passwordConfirm } = req.body;
-    var code = req.headers.host + req.originalUrl;
+    var { email, password, passwordConfirm } = req.body;
 
-    console.log(code);
-
-    return res.render('updatepassword', {
-        an: settings.appInfo.name,
-        displayType: 'none',
-        message: 'Une erreur est survenue',
-        messageType: 'danger'
-    });
-
-    setTimeout(() => {
-        res.redirect("//www.cristaflix.com/auth#forgotpassword");
-    }, 3000);
-
-    /*db.query("SELECT * FROM users WHERE verification_code = ?", [code], async (error, results) => {
+    db.query("SELECT * FROM users WHERE email = ?", [email], async (error, results) => {
         if (error || results.length <= 0) {
             return res.render('updatepassword', {
                 an: settings.appInfo.name,
@@ -74,7 +60,7 @@ exports.updatepassword = async (req, res) => {
                 });
             }
         }
-    });*/
+    });
 }
 exports.login = async (req, res) => {
     try {
