@@ -10,17 +10,19 @@ const geoip = require('geoip-lite');
 functions.handleDisconnect();
 
 exports.updatepassword = async (req, res) => {
-    var { email, password, passwordConfirm } = req.body;
+    var { password, passwordConfirm } = req.body;
 
-    db.query("SELECT * FROM users WHERE email = ?", [email], async (error, results) => {
-        if (error) {
+    var code = req.query.code;
+
+    db.query("SELECT * FROM users WHERE verification_code = ?", [code], async (error, results) => {
+        if (error || results.length <= 0) {
             return res.render('updatepassword', {
                 an: settings.appInfo.name,
                 displayType: 'none',
                 message: 'Le code est invalide ou a expiré',
                 messageType: 'danger'
             });
-        } else if (results.length > 0) {
+        } else {
             req.user = results[0];
             if (password !== passwordConfirm) {
                 return res.render('updatepassword', {
@@ -54,12 +56,6 @@ exports.updatepassword = async (req, res) => {
                     }
                 });
             }
-        } else {
-            res.render('login', {
-                message: 'Une erreur est survenue',
-                messageType: 'danger',
-                an: settings.appInfo.name,
-            });
         }
     });
 }
