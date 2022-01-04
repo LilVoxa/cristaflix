@@ -12,7 +12,7 @@ functions.handleDisconnect();
 
 exports.updatepassword = async (req, res) => {
     var { password, passwordConfirm } = req.body;
-    var code = req.headers.host + req.url.split("?")[1].replace("code=", "");
+    var code = req.headers.host + req.url;
 
     console.log(code);
 
