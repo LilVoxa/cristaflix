@@ -191,25 +191,26 @@
   if (window.location.toString().includes("#signup")) {
     x = document.getElementById("signupface");
     x.className = "face face-front";
-    y.className = "face face-back";
+    y.className = "face face-right";
 
     document.title = "Inscription - {{an}}";
 
-    function showSignup(){
-      window.location.href = "#signup";
-      document.title = "Inscription - {{an}}";
-      prism.style.transform = "translateZ(-100px)";
-    }
+    function showLogin(){
+      window.location.href = "#login";
+      document.title = "Connexion - {{an}}";
+      prism.style.transform = "translateZ(-100px) rotateY( -90deg)";
+    }   
     function showForgotPassword(){
       window.location.href = "#forgotpassword";
       document.title = "Mot de passe oublié - {{an}}";
       prism.style.transform = "translateZ(-100px) rotateY( -180deg)";
     }
-    function showLogin(){
-      window.location.href = "#login";
-      document.title = "Connexion - {{an}}";
-      prism.style.transform = "translateZ(-100px) rotateY( -90deg)";
+    function showSignup(){
+      window.location.href = "#signup";
+      document.title = "Inscription - {{an}}";
+      prism.style.transform = "translateZ(-100px)";
     }
+
     function showDiscord(){
       window.location.href = "#discord";
       document.title = "Discord - {{an}}";
@@ -243,7 +244,7 @@
       prism.style.transform = "translateZ(-100px)";
     }
     function showSignup(){
-      window.location = "#inscription";
+      window.location = "#signup";
       document.title = "Inscription - {{an}}";
       prism.style.transform = "translateZ(-100px) rotateY( -90deg)";
     }
