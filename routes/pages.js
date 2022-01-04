@@ -158,7 +158,7 @@ router.get('/', authController.isLoggedIn, (req, res) => {
             }
         });
     } else {
-        res.redirect('/auth/login');
+        res.redirect('/auth#login');
     }
 });
 
@@ -178,6 +178,7 @@ router.get('/auth/forgotpassword', authController.isLoggedIn, (req, res) => {
     if (code) {
         db.query("SELECT * FROM users WHERE verification_code = ?", [code], async (error, results) => {
             if (error || results.length <= 0) {
+                req.
                 res.render('login', {
                     an: settings.appInfo.name,
                     message: 'Le code est invalide ou a expiré routes/pages.js',
