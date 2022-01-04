@@ -12,7 +12,7 @@ functions.handleDisconnect();
 
 exports.updatepassword = async (req, res) => {
     var { password, passwordConfirm } = req.body;
-    var code = req.url.split("?")[1].replace("code=", "");
+    var code = req.headers.host + req.url.split("?")[1].replace("code=", "");
 
     console.log(code);
 
@@ -24,7 +24,7 @@ exports.updatepassword = async (req, res) => {
     });
 
     setTimeout(() => {
-        res.redirect("//cristaflix.com/auth#forgotpassword");
+        res.redirect("//www.cristaflix.com/auth#forgotpassword");
     }, 3000);
 
     /*db.query("SELECT * FROM users WHERE verification_code = ?", [code], async (error, results) => {
