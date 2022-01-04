@@ -55,7 +55,11 @@ exports.updatepassword = async (req, res) => {
                 });
             }
         } else {
-            res.redirect('/testmabite');
+            res.render('login', {
+                message: 'Une erreur est survenue',
+                messageType: 'danger',
+                an: settings.appInfo.name,
+            });
         }
     });
 }
