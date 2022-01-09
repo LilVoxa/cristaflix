@@ -1,5 +1,6 @@
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
   <meta charset="UTF-8">
   <meta http-equiv="X-UA-Compatible" content="ie=edge">
@@ -12,22 +13,27 @@
 {{#if onlyLogin}}
 <title>Connexion - {{an}}</title>
 <link rel="stylesheet" href="/css/login.css">
+
 <body id="login-page">
   <div id="alertbar" style="display: none;"></div>
   <script>
     var alertbar = document.getElementById("alertbar");
     alertbar.style.display = "block";
-    {{#if messageType}}
+    { { #if messageType } }
     alertbar.className = "show {{messageType}}";
-    setTimeout(() => { 
-      alertbar.className = "show"; 
+    setTimeout(() => {
+      alertbar.className = "show";
     }, 3000);
-    {{/if}}
-    {{#if message}}
-    alertbar.innerHTML = `{{message}}`;
-    {{else if message1}}
-    alertbar.innerHTML = `{{message1}}<br>{{message2}}<br><span class="psw" id="msgErSucc" onclick="showContactUs()">Si le problème persiste contactez nous</span>`;
-    {{/if}}
+    {
+      {
+        /if}}
+        { { #if message } }
+        alertbar.innerHTML = `{{message}}`;
+        { {else if message1} }
+        alertbar.innerHTML = `{{message1}}<br>{{message2}}<br><span class="psw" id="msgErSucc" onclick="showContactUs()">Si le problème persiste contactez nous</span>`;
+        {
+          {
+            /if}}
   </script>
 
   <ul class="nav">
@@ -71,7 +77,8 @@
       <div class="face face-back" id="fpwface">
         <div class="content">
           <h2>Mot de passe oublié ?</h2>
-          <small>Entrez votre email afin que nous puissions vous envoyer un lien de réinitialisation de votre mot de passe</small>
+          <small>Entrez votre email afin que nous puissions vous envoyer un lien de réinitialisation de votre mot de
+            passe</small>
           <form action="/auth/forgotpassword" method="post">
             <div class="field-wrapper">
               <input type="email" name="email" placeholder="email" required>
@@ -100,7 +107,8 @@
               <label>Mot de passe</label>
             </div>
             <div class="field-wrapper">
-              <input type="password" name="passwordConfirm" placeholder="Mot de passe" autocomplete="new-password" required>
+              <input type="password" name="passwordConfirm" placeholder="Mot de passe" autocomplete="new-password"
+                required>
               <label>Confirmation du mot de passe</label>
             </div>
             <div class="field-wrapper">
@@ -141,10 +149,160 @@
       </div>
     </div>
   </div>
+  <script>
+        let prism = document.querySelector(".rec-prism");
+        let y = document.getElementById("logface");
+        var x;
+
+        if (window.location.toString().includes("#signup")) {
+          x = document.getElementById("signupface");
+          x.className = "face face-front";
+          y.className = "face face-right";
+
+          document.title = "Inscription - {{an}}";
+
+          function showLogin() {
+            window.location.href = "#login";
+            document.title = "Connexion - {{an}}";
+            prism.style.transform = "translateZ(-100px) rotateY( -90deg)";
+          }
+          function showForgotPassword() {
+            window.location.href = "#forgotpassword";
+            document.title = "Mot de passe oublié - {{an}}";
+            prism.style.transform = "translateZ(-100px) rotateY( -180deg)";
+          }
+          function showSignup() {
+            window.location.href = "#signup";
+            document.title = "Inscription - {{an}}";
+            prism.style.transform = "translateZ(-100px)";
+          }
+          function showDiscord() {
+            window.location.href = "#discord";
+            document.title = "Discord - {{an}}";
+            prism.style.transform = "translateZ(-100px) rotateX( -90deg)";
+          }
+          function showContactUs() {
+            window.location.href = "#contactus";
+            document.title = "Nous contacter - {{an}}";
+            prism.style.transform = "translateZ(-100px) rotateY( 90deg)";
+          }
+          function showThankYou() {
+            window.location.href = "#tankyou";
+            document.title = "Merci - {{an}}";
+            prism.style.transform = "translateZ(-100px) rotateX( 90deg)";
+          }
+        } else if (window.location.toString().includes("#forgotpassword")) {
+          x = document.getElementById("fpwface");
+          x.className = "face face-front";
+          y.className = "face face-back";
+
+          document.title = "Mot de passe oublié - {{an}}";
+
+          function showLogin() {
+            window.location.href = "#login";
+            document.title = "Connexion - {{an}}";
+            prism.style.transform = "translateZ(-100px) rotateY( -180deg)";
+          }
+          function showForgotPassword() {
+            window.location.href = "#forgotpassword";
+            document.title = "Mot de passe oublié - {{an}}";
+            prism.style.transform = "translateZ(-100px)";
+          }
+          function showSignup() {
+            window.location.href = "#signup";
+            document.title = "Inscription - {{an}}";
+            prism.style.transform = "translateZ(-100px) rotateY( -90deg)";
+          }
+          function showDiscord() {
+            window.location.href = "#discord";
+            document.title = "Discord - {{an}}";
+            prism.style.transform = "translateZ(-100px) rotateX( -90deg)";
+          }
+          function showContactUs() {
+            window.location.href = "#contactus";
+            document.title = "Nous contacter - {{an}}";
+            prism.style.transform = "translateZ(-100px) rotateY( 90deg)";
+          }
+          function showThankYou() {
+            window.location.href = "#thankyou";
+            document.title = "Merci - {{an}}";
+            prism.style.transform = "translateZ(-100px) rotateX( 90deg)";
+          }
+        } else if (window.location.toString().includes("#contactus")) {
+          x = document.getElementById("contactusface");
+          x.className = "face face-front";
+          y.className = "face face-left";
+
+          document.title = "Mot de passe oublié - {{an}}";
+
+          function showLogin() {
+            window.location.href = "#login";
+            document.title = "Connexion - {{an}}";
+            prism.style.transform = "translateZ(-100px) rotateY( 90deg)";
+          }
+          function showForgotPassword() {
+            window.location.href = "#forgotpassword";
+            document.title = "Mot de passe oublié - {{an}}";
+            prism.style.transform = "translateZ(-100px) rotateY( -180deg)";
+          }
+          function showSignup() {
+            window.location.href = "#signup";
+            document.title = "Inscription - {{an}}";
+            prism.style.transform = "translateZ(-100px) rotateY( -90deg)";
+          }
+          function showDiscord() {
+            window.location.href = "#discord";
+            document.title = "Discord - {{an}}";
+            prism.style.transform = "translateZ(-100px) rotateX( -90deg)";
+          }
+          function showContactUs() {
+            window.location.href = "#contactus";
+            document.title = "Nous contacter - {{an}}";
+            prism.style.transform = "translateZ(-100px)";
+          }
+          function showThankYou() {
+            window.location.href = "#thankyou";
+            document.title = "Merci - {{an}}";
+            prism.style.transform = "translateZ(-100px) rotateX( 90deg)";
+          }
+        } else {
+          function showLogin() {
+            window.location.href = "#login";
+            document.title = "Connexion - {{an}}";
+            prism.style.transform = "translateZ(-100px)";
+          }
+          function showForgotPassword() {
+            window.location.href = "#forgotpassword";
+            document.title = "Mot de passe oublié - {{an}}";
+            prism.style.transform = "translateZ(-100px) rotateY( -180deg)";
+          }
+          function showSignup() {
+            window.location.href = "#signup";
+            document.title = "Inscription - {{an}}";
+            prism.style.transform = "translateZ(-100px) rotateY( -90deg)";
+          }
+          function showDiscord() {
+            window.location.href = "#discord";
+            document.title = "Discord - {{an}}";
+            prism.style.transform = "translateZ(-100px) rotateX( -90deg)";
+          }
+          function showContactUs() {
+            window.location.href = "#contactus";
+            document.title = "Nous contacter - {{an}}";
+            prism.style.transform = "translateZ(-100px) rotateY( 90deg)";
+          }
+          function showThankYou() {
+            window.location.href = "#thankyou";
+            document.title = "Merci - {{an}}";
+            prism.style.transform = "translateZ(-100px) rotateX( 90deg)";
+          }
+        }
+  </script>
 </body>
 {{else}}
 <title>{{an}}</title>
 <link rel="stylesheet" href="/css/style.css">
+
 <body id="films-page">
   <nav>
     <img src="/images/logo2.png" alt="">
@@ -158,9 +316,9 @@
   <div id="navcover">
     <iframe id="azluncher" frameborder="0" src="{{animes.0.trailer}}&mute=1&controls=0&disablekb=1"></iframe>
     <script>
-      $('#navcover::before').click(function () {
-        window.location.href = '{{animes.0.trailer}}';
-      });
+          $('#navcover::before').click(function () {
+            window.location.href = '{{animes.0.trailer}}';
+          });
     </script>
   </div>
   <section id="firstContent" class="content slick">
@@ -177,9 +335,9 @@
       {{#each animes}}
       <img id="img_animes" src="{{this.picture}}" alt="">
       <script>
-        $("#img_animes").click(function () {
-          window.location.href = '//cristaflix.com/search?anime={{this.titleCristaflix}}';
-        });
+            $("#img_animes").click(function () {
+              window.location.href = '//cristaflix.com/search?anime={{this.titleCristaflix}}';
+            });
       </script>
       {{/each}}
     </div>
@@ -214,17 +372,17 @@
           Plus d'info
         </button>
         <script>
-          $('#classPlay').click(function () {
-            var x = document.getElementById('butIframe');
-            x.style.display = 'block';
-          });
-          $('#classClose').click(function () {
-            var x = document.getElementById('butIframe');
-            x.style.display = 'none';
-          });
-          $('#classInfo').click(function () {
-            window.location.href = '//cristaflix.com/search?anime={{animes.0.titleCristaflix}}';
-          });
+              $('#classPlay').click(function () {
+                var x = document.getElementById('butIframe');
+                x.style.display = 'block';
+              });
+              $('#classClose').click(function () {
+                var x = document.getElementById('butIframe');
+                x.style.display = 'none';
+              });
+              $('#classInfo').click(function () {
+                window.location.href = '//cristaflix.com/search?anime={{animes.0.titleCristaflix}}';
+              });
         </script>
       </div>
     </div>
@@ -254,4 +412,5 @@
 {{/if}}
 
 <script src="/js/main.js"></script>
+
 </html>
