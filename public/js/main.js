@@ -183,8 +183,8 @@ if (window.location.toString().includes("#signup")) {
     document.title = "Merci - {{an}}";
     prism.style.transform = "translateZ(-100px) rotateX( 90deg)";
   }
-}
-  /*function showLogin() {
+} else {
+  function showLogin() {
     window.location.href = "#login";
     document.title = "Connexion - {{an}}";
     prism.style.transform = "translateZ(-100px)";
@@ -213,8 +213,8 @@ if (window.location.toString().includes("#signup")) {
     window.location.href = "#thankyou";
     document.title = "Merci - {{an}}";
     prism.style.transform = "translateZ(-100px) rotateX( 90deg)";
-  }*/
-
+  }
+}
 function redirectDiscord() {
   window.open("https://discord.gg/C8C7RFRswf");
 }
