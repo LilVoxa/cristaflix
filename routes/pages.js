@@ -158,7 +158,10 @@ router.get('/', authController.isLoggedIn, (req, res) => {
             }
         });
     } else {
-        res.redirect('/auth#login');
+        res.render('index', {
+            an: settings.appInfo.name,
+            onlyLogin: true
+        });
     }
 });
 

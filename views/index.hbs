@@ -2,15 +2,147 @@
 <html lang="en">
 <head>
   <meta charset="UTF-8">
+  <meta http-equiv="X-UA-Compatible" content="ie=edge">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>{{an}}</title>
   <link rel="stylesheet" href="/css/style.css">
-  <link href="https://fonts.googleapis.com/css2?family=Open+Sans:wght@300;400;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Open+Sans:wght@300;400;500;700&display=swap" rel="stylesheet">
   <link rel="icon" href="/images/logo.png" type="image/x-icon">
   <script src="https://kit.fontawesome.com/ae624f39e5.js" crossorigin="anonymous"></script>
   <script src="https://cdnjs.cloudflare.com/ajax/libs/jquery/3.3.1/jquery.min.js"></script>
-  <script src="/js/main.js"></script>
 </head>
+{{#if onlyLogin}}
+<body id="login-page">
+  <div id="alertbar" style="display: none;"></div>
+  <script>
+    var alertbar = document.getElementById("alertbar");
+    alertbar.style.display = "block";
+    {{#if messageType}}
+    alertbar.className = "show {{messageType}}";
+    setTimeout(() => { 
+      alertbar.className = "show"; 
+    }, 3000);
+    {{/if}}
+    {{#if message}}
+    alertbar.innerHTML = `{{message}}`;
+    {{else if message1}}
+    alertbar.innerHTML = `{{message1}}<br>{{message2}}<br><span class="psw" id="msgErSucc" onclick="showContactUs()">Si le problème persiste contactez nous</span>`;
+    {{/if}}
+  </script>
+
+  <ul class="nav">
+    <li onclick="showLogin()">Connexion</li>
+    <li onclick="showSignup()">Inscription</li>
+    <li onclick="showForgotPassword()">Mot de passe oublié</li>
+    <li onclick="redirectDiscord()">Discord</li>
+    <li onclick="showContactUs()">Nous contacter</li>
+  </ul>
+
+  <div class="wrapper">
+    <div class="rec-prism">
+      <div class="face face-top" id="dscrdface">
+        <div class="content">
+          <h2>Discord</h2>
+          <small>Rejoignez dès maintenant notre discord !</small>
+          <span class="signup" onclick="redirectDiscord()">cliquez ici</span>
+        </div>
+      </div>
+      <div class="face face-front" id="logface">
+        <div class="content">
+          <h2>Connexion</h2>
+          <form action="/auth/login" method="post">
+            <div class="field-wrapper">
+              <input type="email" name="email" placeholder="Adresse e-mail" required>
+              <label>Adresse e-mail</label>
+            </div>
+            <div class="field-wrapper">
+              <input type="password" name="password" placeholder="Mot de passe" autocomplete="new-password" required>
+              <label>Mot de passe</label>
+              <i class="far fa-eye" onclick="showPassword()" id="showpassword"></i>
+            </div>
+            <div class="field-wrapper">
+              <input type="submit">
+            </div>
+            <span class="psw" onclick="showForgotPassword()">Mot de passe oublié ?</span>
+            <span class="signup" onclick="showSignup()">Pas encore de compte ? Inscrivez vous</span>
+          </form>
+        </div>
+      </div>
+      <div class="face face-back" id="fpwface">
+        <div class="content">
+          <h2>Mot de passe oublié ?</h2>
+          <small>Entrez votre email afin que nous puissions vous envoyer un lien de réinitialisation de votre mot de passe</small>
+          <form action="/auth/forgotpassword" method="post">
+            <div class="field-wrapper">
+              <input type="email" name="email" placeholder="email" required>
+              <label>Adresse e-mail</label>
+            </div>
+            <div class="field-wrapper">
+              <input type="submit">
+            </div>
+          </form>
+        </div>
+      </div>
+      <div class="face face-right" id="signupface">
+        <div class="content">
+          <h2>Inscription</h2>
+          <form action="/auth/register" method="post">
+            <div class="field-wrapper">
+              <input type="text" name="pseudo" placeholder="Nom d'utilisateur" required>
+              <label>Nom d'utilisateur</label>
+            </div>
+            <div class="field-wrapper">
+              <input type="email" name="email" placeholder="Adresse e-mail" required>
+              <label>Adresse e-mail</label>
+            </div>
+            <div class="field-wrapper">
+              <input type="password" name="password" placeholder="Mot de passe" autocomplete="new-password" required>
+              <label>Mot de passe</label>
+            </div>
+            <div class="field-wrapper">
+              <input type="password" name="passwordConfirm" placeholder="Mot de passe" autocomplete="new-password" required>
+              <label>Confirmation du mot de passe</label>
+            </div>
+            <div class="field-wrapper">
+              <input type="submit">
+            </div>
+            <span class="signin" onclick="showLogin()">Déjà un compte ? Connectez vous</span>
+          </form>
+        </div>
+      </div>
+      <div class="face face-left" id="contactusface">
+        <div class="content">
+          <h2>Contactez nous</h2>
+          <form onsubmit="sendMail(); return false">
+            <div class="field-wrapper">
+              <input type="text" name="name" placeholder="name" required>
+              <label>Prénom</label>
+            </div>
+            <div class="field-wrapper">
+              <input type="email" name="email" placeholder="email" required>
+              <label>Adresse e-mail</label>
+            </div>
+            <div class="field-wrapper">
+              <textarea id="contentMsg" placeholder="Votre message" required></textarea>
+              <label>Votre message</label>
+            </div>
+            <div class="field-wrapper">
+              <input type="submit">
+            </div>
+          </form>
+        </div>
+      </div>
+      <div class="face face-bottom">
+        <div class="content">
+          <div class="thank-you-msg">
+            Merci !
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</body>
+{{else}}
 <body id="films-page">
   <nav>
     <img src="/images/logo2.png" alt="">
@@ -117,4 +249,7 @@
   </section>
   <!--<video src="https://cristaflix.com/video?path=animes/vostfr/kimetsu_no_yaiba/saison_1/épisode_001_cruauté.m4v" controls></video>-->
 </body>
+{{/if}}
+
+<script src="/js/main.js"></script>
 </html>
