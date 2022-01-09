@@ -4,13 +4,13 @@
   <meta charset="UTF-8">
   <meta http-equiv="X-UA-Compatible" content="ie=edge">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>{{an}}</title>
   <link href="https://fonts.googleapis.com/css2?family=Open+Sans:wght@300;400;500;700&display=swap" rel="stylesheet">
   <link rel="icon" href="/images/logo.png" type="image/x-icon">
   <script src="https://kit.fontawesome.com/ae624f39e5.js" crossorigin="anonymous"></script>
   <script src="https://cdnjs.cloudflare.com/ajax/libs/jquery/3.3.1/jquery.min.js"></script>
 </head>
 {{#if onlyLogin}}
+<title>Connexion - {{an}}</title>
 <link rel="stylesheet" href="/css/login.css">
 <body id="login-page">
   <div id="alertbar" style="display: none;"></div>
@@ -143,6 +143,7 @@
   </div>
 </body>
 {{else}}
+<title>{{an}}</title>
 <link rel="stylesheet" href="/css/style.css">
 <body id="films-page">
   <nav>
