@@ -10,7 +10,6 @@ const fs = require('fs');
 const path = require('path');
 const util = require('util');
 const translate = require('translate-google');
-const io = require("socket.io");
 
 functions.handleDisconnect();
 
@@ -129,18 +128,6 @@ router.get('/', authController.isLoggedIn, (req, res) => {
             onlyLogin: true
         });
     }
-});
-
-io.on("connection", function(socket){
-    socket.on("newuser",function(username){
-        socket.broadcast.emit("update", username + " a rejoint la conversation");
-    });
-    socket.on("exituser",function(username){
-        socket.broadcast.emit("update", username + " a quitté la conversation");
-    });
-    socket.on("chat",function(message){
-        socket.broadcast.emit("chat", message);
-    });
 });
 
 router.get('/chat', authController.isLoggedIn, (req, res) => {
