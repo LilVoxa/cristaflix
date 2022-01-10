@@ -12,13 +12,13 @@ const publicDirectory = path.join(__dirname, './public');
 
 io.on("connection", function(socket){
     socket.on("newuser",function(username){
-        socket.broadcast.emit("update", username + " a rejoint la conversation");
+        socket.broadcast.emit("update",username + " a rejoint la conversation");
     });
     socket.on("exituser",function(username){
-        socket.broadcast.emit("update", username + " a quitté la conversation");
+        socket.broadcast.emit("update",username + " a quitté la conversation");
     });
     socket.on("chat",function(message){
-        socket.broadcast.emit("chat", message);
+        socket.broadcast.emit("chat",message);
     });
 });
 
