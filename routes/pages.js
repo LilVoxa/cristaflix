@@ -35,39 +35,6 @@ router.get(`/search`, authController.isLoggedIn, (req, res) => {
     } else {
         res.redirect('/');
     }
-
-    /*var directoryPath;
-    if (req.user.type !== 0) {
-        directoryPath = path.resolve(__dirname, `../video/premium/animes/vostfr`);
-    } else {
-        directoryPath = path.resolve(__dirname, `../video/free/animes/vostfr`) ;
-    }
-    
-    if (!fs.existsSync(directoryPath)) {
-        res.send('Page introuvable, vous allez être redirigé !');
-    } else {
-        var folders = fs.readdirSync(directoryPath);
-        folders.forEach(folder => {
-            var newDirectoryPath = `${directoryPath}/${folder}`;
-            var files = fs.readdirSync(newDirectoryPath);
-            
-            if (!fs.existsSync(`${newDirectoryPath}`)) {
-                res.send('Page introuvable, vous allez être redirigé !');
-            }
-            
-            files.forEach(file => {
-                if (fs.lstatSync(`${newDirectoryPath}/${file}`).isDirectory()) {
-                    newDirectoryPath = `${directoryPath}/${folder}/${file}`;
-                    var seasonFiles = fs.readdirSync(newDirectoryPath);
-                    seasonFiles.forEach(seasonFile => {
-                        res.send(`${folder.replace(/_/ig, ' ')} Saison : ${file.replace(/_/ig, ' ')} Épisodes : ${seasonFile.split('_')[0]} ${seasonFile.split('_')[1]} ${seasonFile.split('_')[2].replace('.m4v', '')}`);
-                    });
-                } else {
-                    res.send(folder+" Épisode : "+file.join(', '));
-                }
-            });
-        });
-    }*/
 });
 
 router.get('/video', authController.isLoggedIn, (req, res) => {
@@ -116,6 +83,7 @@ router.get('/video', authController.isLoggedIn, (req, res) => {
         };
         res.writeHead(206, head);
         console.log('yes range');
+
         return file.pipe(res);
     }
 });
@@ -141,23 +109,35 @@ router.get('/', authController.isLoggedIn, (req, res) => {
         db.query('SELECT * FROM animes', (error, results) => {
             if (error) {
                 console.log(error);
-                res.send('Une erreur est survenue');
+                return res.send('Une erreur est survenue');
             } else if (results.length > 0) {
                 req.animes = results;
 
-                res.render('index', {
+                return res.render('index', {
                     user: req.user,
                     an: settings.appInfo.name,
                     //animes: req.animes
                 });
             } else {
-                res.send('Temporary maintenance - Maintenance Temporaire');
+                return res.send('Temporary maintenance - Maintenance Temporaire');
             }
         });
     } else {
-        res.render('index', {
+        return res.render('index', {
             an: settings.appInfo.name,
             onlyLogin: true
+        });
+    }
+});
+
+router.get('/chat', authController.isLoggedIn, (req, res) => {
+    if (req.user) {
+        return res.render('chat', {
+            an: settings.appInfo.name
+        });
+    } else {
+        return res.render('chat', {
+            an: settings.appInfo.name
         });
     }
 });
@@ -168,8 +148,7 @@ router.get('/auth/forgotpassword', authController.isLoggedIn, (req, res) => {
     if (code) {
         db.query("SELECT * FROM users WHERE verification_code = ?", [code], async (error, results) => {
             if (error || results.length <= 0) {
-                req.
-                res.render('login', {
+                return res.render('login', {
                     an: settings.appInfo.name,
                     message: 'Le code est invalide ou a expiré routes/pages.js',
                     messageType: 'danger',
@@ -177,7 +156,7 @@ router.get('/auth/forgotpassword', authController.isLoggedIn, (req, res) => {
                 });
             } else {
                 req.user = results[0];
-                res.render('updatepassword', {
+                return res.render('updatepassword', {
                     an: settings.appInfo.name,
                     user: req.user
                 });
@@ -186,7 +165,7 @@ router.get('/auth/forgotpassword', authController.isLoggedIn, (req, res) => {
     } else if (req.url.includes('/auth/updatepassword')) {
         return;
     } else {
-        res.redirect('/');
+        return res.redirect('/');
     }
 });
 
