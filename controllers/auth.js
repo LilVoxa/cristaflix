@@ -104,7 +104,7 @@ exports.login = async (req, res) => {
     }
 }
 exports.register = (req, res) => {
-    var { pseudo, email, password, passwordConfirm } = req.body;
+    var { username, email, password, passwordConfirm } = req.body;
     var ip = req.headers['x-forwarded-for'] || req.connection.remoteAddress;
     var geo = geoip.lookup(ip);
     var typePlat = req.headers['sec-ch-ua-mobile'];
@@ -174,7 +174,7 @@ exports.register = (req, res) => {
                                     an: settings.appInfo.name
                                 });
                             } else {
-                                db.query('SELECT * FROM users WHERE pseudo = ?', [pseudo], async (error, results) => {
+                                db.query('SELECT * FROM users WHERE username = ?', [username], async (error, results) => {
                                     if (error) {
                                         res.render('login', {
                                             message: 'Une erreur est survenue',
@@ -212,7 +212,7 @@ exports.register = (req, res) => {
                                                     });
                                                 } else {
                                                     let hashedPassword = await bcrypt.hash(password, 8);
-                                                    db.query('INSERT INTO users SET ?', { pseudo: pseudo, email: email, password: hashedPassword, headers: JSON.stringify(req.headers), navigatorlangage: req.headers["accept-language"], geoip: JSON.stringify(geo), ip: ip, country: geo.country, city: geo.city, pictureprofile: "/avatar.png", vanityurl: pseudo, createdAt: new Date() }, (error, results) => {
+                                                    db.query('INSERT INTO users SET ?', { username: username, email: email, password: hashedPassword, headers: JSON.stringify(req.headers), navigatorlangage: req.headers["accept-language"], geoip: JSON.stringify(geo), ip: ip, country: geo.country, city: geo.city, pictureprofile: "/avatar.png", vanityurl: username.toLowerCase().replace(/\s/g, "_"), createdAt: new Date() }, (error, results) => {
                                                         if (error) {
                                                             res.render('login', {
                                                                 message: 'Une erreur est survenue',
