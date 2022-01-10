@@ -13,289 +13,91 @@
 {{#if onlyLogin}}
 <title>Connexion - {{an}}</title>
 <link rel="stylesheet" href="/css/login.css">
-
-<body id="login-page">
-  <div id="alertbar" style="display: none;"></div>
-  <script>
-    var alertbar = document.getElementById("alertbar");
-    alertbar.style.display = "block";
-    { { #if messageType } }
-    alertbar.className = "show {{messageType}}";
-    setTimeout(() => {
-      alertbar.className = "show";
-    }, 3000);
-    {
-      {
-        /if}}
-        { { #if message } }
-        alertbar.innerHTML = `{{message}}`;
-        { {else if message1} }
-        alertbar.innerHTML = `{{message1}}<br>{{message2}}<br><span class="psw" id="msgErSucc" onclick="showContactUs()">Si le problème persiste contactez nous</span>`;
-        {
-          {
-            /if}}
-  </script>
-
-  <ul class="nav">
-    <li onclick="showLogin()">Connexion</li>
-    <li onclick="showSignup()">Inscription</li>
-    <li onclick="showForgotPassword()">Mot de passe oublié</li>
-    <li onclick="redirectDiscord()">Discord</li>
-  </ul>
-
+<body>
   <div class="wrapper">
-    <div class="rec-prism">
-      <div class="face face-top" id="dscrdface">
-        <div class="content">
-          <h2>Discord</h2>
-          <small>Rejoignez dès maintenant notre discord !</small>
-          <span class="signup" onclick="redirectDiscord()">cliquez ici</span>
-        </div>
+    <div class="title-text">
+      <div class="title login">
+        Connexion
       </div>
-      <div class="face face-front" id="logface">
-        <div class="content">
-          <h2>Connexion</h2>
-          <form action="/auth/login" method="post">
-            <div class="field-wrapper">
-              <input type="email" name="email" placeholder="Adresse e-mail" required>
-              <label>Adresse e-mail</label>
-            </div>
-            <div class="field-wrapper">
-              <input type="password" name="password" placeholder="Mot de passe" autocomplete="new-password" required>
-              <label>Mot de passe</label>
-              <i class="far fa-eye" onclick="showPassword()" id="showpassword"></i>
-            </div>
-            <div class="field-wrapper">
-              <input type="submit">
-            </div>
-            <span class="psw" onclick="showForgotPassword()">Mot de passe oublié ?</span>
-            <span class="signup" onclick="showSignup()">Pas encore de compte ? Inscrivez vous</span>
-          </form>
-        </div>
+      <div class="title signup">
+        Inscription
       </div>
-      <div class="face face-back" id="fpwface">
-        <div class="content">
-          <h2>Mot de passe oublié ?</h2>
-          <small>Entrez votre email afin que nous puissions vous envoyer un lien de réinitialisation de votre mot de
-            passe</small>
-          <form action="/auth/forgotpassword" method="post">
-            <div class="field-wrapper">
-              <input type="email" name="email" placeholder="email" required>
-              <label>Adresse e-mail</label>
-            </div>
-            <div class="field-wrapper">
-              <input type="submit">
-            </div>
-          </form>
-        </div>
+    </div>
+    <div class="form-container">
+      <div class="slide-controls">
+        <input type="radio" name="slide" id="login" checked>
+        <input type="radio" name="slide" id="signup">
+        <label for="login" class="slide login">Login</label>
+        <label for="signup" class="slide signup">Signup</label>
+        <div class="slider-tab"></div>
       </div>
-      <div class="face face-right" id="signupface">
-        <div class="content">
-          <h2>Inscription</h2>
-          <form action="/auth/register" method="post">
-            <div class="field-wrapper">
-              <input type="text" name="username" placeholder="Nom d'utilisateur" required>
-              <label>Nom d'utilisateur</label>
-            </div>
-            <div class="field-wrapper">
-              <input type="email" name="email" placeholder="Adresse e-mail" required>
-              <label>Adresse e-mail</label>
-            </div>
-            <div class="field-wrapper">
-              <input type="password" name="password" placeholder="Mot de passe" autocomplete="new-password" required>
-              <label>Mot de passe</label>
-            </div>
-            <div class="field-wrapper">
-              <input type="password" name="passwordConfirm" placeholder="Mot de passe" autocomplete="new-password"
-                required>
-              <label>Confirmation du mot de passe</label>
-            </div>
-            <div class="field-wrapper">
-              <input type="submit">
-            </div>
-            <span class="signin" onclick="showLogin()">Déjà un compte ? Connectez vous</span>
-          </form>
-        </div>
-      </div>
-      <div class="face face-left" id="contactusface">
-        <div class="content">
-          <h2>Contactez nous</h2>
-          <form onsubmit="sendMail(); return false">
-            <div class="field-wrapper">
-              <input type="text" name="name" placeholder="name" required>
-              <label>Prénom</label>
-            </div>
-            <div class="field-wrapper">
-              <input type="email" name="email" placeholder="email" required>
-              <label>Adresse e-mail</label>
-            </div>
-            <div class="field-wrapper">
-              <textarea id="contentMsg" placeholder="Votre message" required></textarea>
-              <label>Votre message</label>
-            </div>
-            <div class="field-wrapper">
-              <input type="submit">
-            </div>
-          </form>
-        </div>
-      </div>
-      <div class="face face-bottom">
-        <div class="content">
-          <div class="thank-you-msg">
-            Merci !
+      <div class="form-inner">
+        <form action="#" class="login">
+          <div class="field">
+            <input type="text" placeholder="Email Address" required>
           </div>
-        </div>
+          <div class="field">
+            <input type="password" placeholder="Password" maxlength="24" required>
+          </div>
+          <div class="pass-link">
+            <a href="#">Forgot password?</a>
+          </div>
+          <div class="field btn">
+            <div class="btn-layer"></div>
+            <input type="submit" value="Login">
+          </div>
+          <div class="signup-link">
+            Not a member? <a href="">Signup now</a>
+          </div>
+        </form>
+        <form action="#" class="signup">
+          <div class="field">
+            <input type="text" placeholder="Email Address" required>
+          </div>
+          <div class="field">
+            <input type="password" placeholder="Password" required>
+          </div>
+          <div class="field">
+            <input type="password" placeholder="Confirm password" required>
+          </div>
+          <div class="field btn">
+            <div class="btn-layer"></div>
+            <input type="submit" value="Signup">
+          </div>
+        </form>
       </div>
     </div>
   </div>
   <script>
-        let prism = document.querySelector(".rec-prism");
-        let y = document.getElementById("logface");
-        var x;
+    const loginText = document.querySelector(".title-text .login");
+    const loginForm = document.querySelector("form.login");
+    const loginBtn = document.querySelector("label.login");
+    const signupBtn = document.querySelector("label.signup");
+    const signupLink = document.querySelector("form .signup-link a");
 
-        if (window.location.toString().includes("#signup")) {
-          x = document.getElementById("signupface");
-          x.className = "face face-front";
-          y.className = "face face-right";
+    if (window.location.toString().includes("#signin")) {
 
-          document.title = "Inscription - {{an}}";
+    } else (window.location.toString().includes("#signup")) {
 
-          function showLogin() {
-            window.location.href = "#login";
-            document.title = "Connexion - {{an}}";
-            prism.style.transform = "translateZ(-100px) rotateY(-90deg)";
-          }
-          function showForgotPassword() {
-            window.location.href = "#forgotpassword";
-            document.title = "Mot de passe oublié - {{an}}";
-            prism.style.transform = "translateZ(-100px) rotateY(-180deg)";
-          }
-          function showSignup() {
-            window.location.href = "#signup";
-            document.title = "Inscription - {{an}}";
-            prism.style.transform = "translateZ(-100px)";
-          }
-          function showDiscord() {
-            window.location.href = "#discord";
-            document.title = "Discord - {{an}}";
-            prism.style.transform = "translateZ(-100px) rotateX(-90deg)";
-          }
-          function showContactUs() {
-            window.location.href = "#contactus";
-            document.title = "Nous contacter - {{an}}";
-            prism.style.transform = "translateZ(-100px) rotateY(90deg)";
-          }
-          function showThankYou() {
-            window.location.href = "#tankyou";
-            document.title = "Merci - {{an}}";
-            prism.style.transform = "translateZ(-100px) rotateX(90deg)";
-          }
-        } else if (window.location.toString().includes("#forgotpassword")) {
-          x = document.getElementById("fpwface");
-          x.className = "face face-front";
-          y.className = "face face-back";
+    } else {
+      signupBtn.onclick = (() => {
+        window.location.href = "#signup";
+        document.title = "Inscription - {{an}}";
+        loginForm.style.marginLeft = "-50%";
+        loginText.style.marginLeft = "-50%";
+      });
+      loginBtn.onclick = (() => {
+        window.location.href = "#signin";
+        document.title = "Connexion - {{an}}";
+        loginForm.style.marginLeft = "0%";
+        loginText.style.marginLeft = "0%";
+      });
+    }
 
-          document.title = "Mot de passe oublié - {{an}}";
-
-          function showLogin() {
-            window.location.href = "#login";
-            document.title = "Connexion - {{an}}";
-            prism.style.transform = "translateZ(-100px) rotateY(-180deg)";
-          }
-          function showForgotPassword() {
-            window.location.href = "#forgotpassword";
-            document.title = "Mot de passe oublié - {{an}}";
-            prism.style.transform = "translateZ(-100px)";
-          }
-          function showSignup() {
-            window.location.href = "#signup";
-            document.title = "Inscription - {{an}}";
-            prism.style.transform = "translateZ(-100px) rotateY(-90deg)";
-          }
-          function showDiscord() {
-            window.location.href = "#discord";
-            document.title = "Discord - {{an}}";
-            prism.style.transform = "translateZ(-100px) rotateX(-90deg)";
-          }
-          function showContactUs() {
-            window.location.href = "#contactus";
-            document.title = "Nous contacter - {{an}}";
-            prism.style.transform = "translateZ(-100px) rotateY(90deg)";
-          }
-          function showThankYou() {
-            window.location.href = "#thankyou";
-            document.title = "Merci - {{an}}";
-            prism.style.transform = "translateZ(-100px) rotateX(90deg)";
-          }
-        } else if (window.location.toString().includes("#contactus")) {
-          x = document.getElementById("contactusface");
-          x.className = "face face-front";
-          y.className = "face face-left";
-
-          document.title = "Mot de passe oublié - {{an}}";
-
-          function showLogin() {
-            window.location.href = "#login";
-            document.title = "Connexion - {{an}}";
-            prism.style.transform = "translateZ(-100px) rotateY(90deg)";
-          }
-          function showForgotPassword() {
-            window.location.href = "#forgotpassword";
-            document.title = "Mot de passe oublié - {{an}}";
-            prism.style.transform = "translateZ(-100px) rotateY(-180deg)";
-          }
-          function showSignup() {
-            window.location.href = "#signup";
-            document.title = "Inscription - {{an}}";
-            prism.style.transform = "translateZ(-100px) rotateY(-90deg)";
-          }
-          function showDiscord() {
-            window.location.href = "#discord";
-            document.title = "Discord - {{an}}";
-            prism.style.transform = "translateZ(-100px) rotateX(-90deg)";
-          }
-          function showContactUs() {
-            window.location.href = "#contactus";
-            document.title = "Nous contacter - {{an}}";
-            prism.style.transform = "translateZ(-100px)";
-          }
-          function showThankYou() {
-            window.location.href = "#thankyou";
-            document.title = "Merci - {{an}}";
-            prism.style.transform = "translateZ(-100px) rotateX(90deg)";
-          }
-        } else {
-          function showLogin() {
-            window.location.href = "#login";
-            document.title = "Connexion - {{an}}";
-            prism.style.transform = "translateZ(-100px)";
-          }
-          function showForgotPassword() {
-            window.location.href = "#forgotpassword";
-            document.title = "Mot de passe oublié - {{an}}";
-            prism.style.transform = "translateZ(-100px) rotateY(-180deg)";
-          }
-          function showSignup() {
-            window.location.href = "#signup";
-            document.title = "Inscription - {{an}}";
-            prism.style.transform = "translateZ(-100px) rotateY(-90deg)";
-          }
-          function showDiscord() {
-            window.location.href = "#discord";
-            document.title = "Discord - {{an}}";
-            prism.style.transform = "translateZ(-100px) rotateX(-90deg)";
-          }
-          function showContactUs() {
-            window.location.href = "#contactus";
-            document.title = "Nous contacter - {{an}}";
-            prism.style.transform = "translateZ(-100px) rotateY(90deg)";
-          }
-          function showThankYou() {
-            window.location.href = "#thankyou";
-            document.title = "Merci - {{an}}";
-            prism.style.transform = "translateZ(-100px) rotateX(90deg)";
-          }
-        }
+    signupLink.onclick = (() => {
+      signupBtn.click();
+      return false;
+    });
   </script>
 </body>
 {{else}}
