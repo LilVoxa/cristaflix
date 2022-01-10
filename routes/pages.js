@@ -141,36 +141,23 @@ router.get('/', authController.isLoggedIn, (req, res) => {
         db.query('SELECT * FROM animes', (error, results) => {
             if (error) {
                 console.log(error);
-                res.send('Error de merde');
-            } else if (!results.length > 0) {
-                res.send('Temporary maintenance - Maintenance Temporaire');
-            } else {
+                res.send('Une erreur est survenue');
+            } else if (results.length > 0) {
                 req.animes = results;
+
                 res.render('index', {
                     user: req.user,
                     an: settings.appInfo.name,
-                    mode: modeAdjust,
-                    m2: fr,
-                    csC: cC,
-                    bg: back,
-                    animes: req.animes
+                    //animes: req.animes
                 });
+            } else {
+                res.send('Temporary maintenance - Maintenance Temporaire');
             }
         });
     } else {
         res.render('index', {
             an: settings.appInfo.name,
             onlyLogin: true
-        });
-    }
-});
-
-router.get('/auth', authController.isLoggedIn, (req, res) => {
-    if (req.user) {
-        res.redirect('/');
-    } else {
-        res.render('login', {
-            an: settings.appInfo.name
         });
     }
 });
