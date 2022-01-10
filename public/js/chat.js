@@ -40,7 +40,7 @@
     socket.on("update",function(update){
         renderMessage("update",update)
     });
-    
+
     socket.on("chat",function(message){
         renderMessage("other",message)
     });
@@ -62,7 +62,7 @@
             el.setAttribute("class","message other-message");
             el.innerHTML = `
             <div>
-                <div class="name">You</div>
+                <div class="name">${message.username}</div>
                 <div class="text">${message.text}</div>
             </div>
             `;
