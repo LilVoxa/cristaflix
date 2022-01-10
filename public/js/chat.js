@@ -57,7 +57,7 @@
             </div>
             `;
             messageContainer.appendChild(el);
-        } else if(type = "other"){
+        } else if(type == "other"){
             let el = document.createElement("div");
             el.setAttribute("class","message other-message");
             el.innerHTML = `
@@ -67,7 +67,7 @@
             </div>
             `;
             messageContainer.appendChild(el);
-        } else if(type = "update"){
+        } else if(type == "update"){
             let el = document.createElement("div");
             el.setAttribute("class","update");
             el.innerText = message;
