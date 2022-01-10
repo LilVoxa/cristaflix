@@ -52,7 +52,7 @@
             el.setAttribute("class","message my-message");
             el.innerHTML = `
             <div>
-                <div class="name">You</div>
+                <div class="name">Vous</div>
                 <div class="text">${message.text}</div>
             </div>
             `;
