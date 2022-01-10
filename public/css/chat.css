@@ -133,6 +133,11 @@ body {
     height: 50px;
     display: flex;
 }
+.chat-screen .typebox input {
+    flex: 1;
+    height: 50px;
+    font-size: 18px;
+}
 .chat-screen .typebox button {
     width: 80px;
     height: 100%;
