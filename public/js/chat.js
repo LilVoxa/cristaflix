@@ -1,4 +1,5 @@
 (function(){
+
     const app = document.querySelector(".app");
     const socket = io();
 
@@ -15,7 +16,7 @@
         app.querySelector(".chat-screen").classList.add("active");
     });
 
-    app.querySelector(".chat-screen #send-message").addEventListener("click", function(){
+    app.querySelector(".chat-screen #send-message").addEventListener("click",function(){
         let message = app.querySelector(".chat-screen #message-input").value;
         if(message.length == 0){
             return;
@@ -29,6 +30,11 @@
             text:message
         });
         app.querySelector(".chat-screen #message-input").value = "";
+    });
+
+    app.querySelector(".chat-screen #exit-chat").addEventListener("click",function(){
+        socket.emit("exituser",uname);
+        window.location.href = window.location.href
     });
 
     function renderMessage(type,message){
