@@ -27,8 +27,8 @@
       <div class="slide-controls">
         <input type="radio" name="slide" id="login" checked>
         <input type="radio" name="slide" id="signup">
-        <label for="login" class="slide login">Login</label>
-        <label for="signup" class="slide signup">Signup</label>
+        <label for="login" class="slide login">Connexion</label>
+        <label for="signup" class="slide signup">Inscription</label>
         <div class="slider-tab"></div>
       </div>
       <div class="form-inner">
@@ -40,14 +40,14 @@
             <input type="password" placeholder="Password" maxlength="24" required>
           </div>
           <div class="pass-link">
-            <a href="#">Forgot password?</a>
+            <a href="#" id="fpwdlink">Mot de passe oublié ?</a>
           </div>
           <div class="field btn">
             <div class="btn-layer"></div>
             <input type="submit" value="Login">
           </div>
           <div class="signup-link">
-            Not a member? <a href="">Signup now</a>
+            Pas encore de compte ? <a href="">Inscrivez vous</a>
           </div>
         </form>
         <form action="#" class="signup">
@@ -76,18 +76,42 @@
     const signupLink = document.querySelector("form .signup-link a");
 
     if (window.location.toString().includes("#signin")) {
-
-    } else (window.location.toString().includes("#signup")) {
-
-    } else {
       signupBtn.onclick = (() => {
-        window.location.href = "#signup";
+        window.location.href = "#register";
         document.title = "Inscription - {{an}}";
         loginForm.style.marginLeft = "-50%";
         loginText.style.marginLeft = "-50%";
       });
       loginBtn.onclick = (() => {
-        window.location.href = "#signin";
+        window.location.href = "#login";
+        document.title = "Connexion - {{an}}";
+        loginForm.style.marginLeft = "0%";
+        loginText.style.marginLeft = "0%";
+      });
+    } else (window.location.toString().includes("#signup")) {
+
+
+      loginBtn.onclick = (() => {
+        window.location.href = "#register";
+        document.title = "Inscription - {{an}}";
+        loginForm.style.marginLeft = "-50%";
+        loginText.style.marginLeft = "-50%";
+      });
+      signupBtn.onclick = (() => {
+        window.location.href = "#login";
+        document.title = "Connexion - {{an}}";
+        loginForm.style.marginLeft = "0%";
+        loginText.style.marginLeft = "0%";
+      });
+    } else {
+      signupBtn.onclick = (() => {
+        window.location.href = "#register";
+        document.title = "Inscription - {{an}}";
+        loginForm.style.marginLeft = "-50%";
+        loginText.style.marginLeft = "-50%";
+      });
+      loginBtn.onclick = (() => {
+        window.location.href = "#login";
         document.title = "Connexion - {{an}}";
         loginForm.style.marginLeft = "0%";
         loginText.style.marginLeft = "0%";
