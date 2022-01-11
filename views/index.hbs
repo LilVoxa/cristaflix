@@ -10,12 +10,13 @@
   <script src="https://kit.fontawesome.com/ae624f39e5.js" crossorigin="anonymous"></script>
   <script src="https://cdnjs.cloudflare.com/ajax/libs/jquery/3.3.1/jquery.min.js"></script>
 </head>
-
 {{#if onlyLogin}}
 <title>Connexion - {{an}}</title>
 <link rel="stylesheet" href="/css/login.css">
 <body>
-  <div class="wrapper">
+  <canvas id="bgCanvas" style="z-index: 1;"></canvas>
+  <script src="/js/anime.js"></script>
+  <div class="wrapper" style="z-index: 9;">
     <div class="title-text">
       <div class="title login">
         Connexion

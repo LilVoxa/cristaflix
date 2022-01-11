@@ -10,9 +10,12 @@ html,body{
   height: 100%;
   width: 100%;
   place-items: center;
-  background-image: linear-gradient(315deg, skyblue);
-  background-image: linear-gradient(-315deg, royalblue);
-  background-image: linear-gradient(90deg, blue);
+  background-color: #000;
+}
+canvas {
+  position:absolute;
+  top:0;
+  left:0
 }
 ::selection{
   background: red;
