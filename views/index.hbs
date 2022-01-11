@@ -73,6 +73,12 @@
     const loginBtn = document.querySelector("label.login");
     const signupBtn = document.querySelector("label.signup");
     const signupLink = document.querySelector("form .signup-link a");
+    const forgotpasswordLink = document.querySelector("form .pass-link a")
+
+    forgotpasswordLink.onclick = (() => {
+      document.title = "Mot de passe oublié - {{an}}";
+      window.location.href = "#forgotpassword";
+    });
     signupBtn.onclick = (() => {
       document.title = "Inscription - {{an}}";
       window.location.href = "#signup";
