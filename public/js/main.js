@@ -41,7 +41,7 @@
     direction = '';
     clearInterval(scrollInterval);
   });
-})(jQuery);
+})(JQuery);
 function showPassword() {
   const password = document.getElementsByName("password");
   const confirmPassword = document.getElementsByName("passwordConfirm");

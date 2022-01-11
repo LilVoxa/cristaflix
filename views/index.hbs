@@ -8,6 +8,7 @@
   <link href="https://fonts.googleapis.com/css2?family=Open+Sans:wght@300;400;500;700&display=swap" rel="stylesheet">
   <link rel="icon" href="/images/logo.png" type="image/x-icon">
   <script src="https://kit.fontawesome.com/ae624f39e5.js" crossorigin="anonymous"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/jquery/3.3.1/jquery.min.js"></script>
 </head>
 {{#if onlyLogin}}
 <title>Connexion - {{an}}</title>
@@ -24,8 +25,8 @@
     </div>
     <div class="form-container">
       <div class="slide-controls">
-        <input type="radio" name="slide" id="login">
-        <input type="radio" name="slide" id="signup" checked>
+        <input type="radio" name="slide" id="login" checked>
+        <input type="radio" name="slide" id="signup">
         <label for="login" class="slide login">Connexion</label>
         <label for="signup" class="slide signup">Inscription</label>
         <div class="slider-tab"></div>
@@ -80,80 +81,37 @@
 
     if (window.location.toString().includes("#forgotpassword")) {
       document.title = "Mot de passe oublié - {{an}}";
+    } else if (window.location.toString().includes("#signup")) {
+      document.title = "Inscription - {{an}}";
+      loginForm.style.marginLeft = "-50%";
+      loginText.style.marginLeft = "-50%";
+    } else {
+      signupBtn.onclick = (() => {
+        document.title = "Inscription - {{an}}";
+        window.location.href = "#signup";
+        loginForm.style.marginLeft = "-50%";
+        loginText.style.marginLeft = "-50%";
+      });
+      loginBtn.onclick = (() => {
+        document.title = "Connexion - {{an}}";
+        window.location.href = "#login";
+        loginForm.style.marginLeft = "0%";
+        loginText.style.marginLeft = "0%";
+      });
+      signupLink.onclick = (() => {
+        signupBtn.click();
+        return false;
+      });
     }
-
     forgotpasswordLink.onclick = (() => {
       document.title = "Mot de passe oublié - {{an}}";
       window.location.href = "#forgotpassword";
     });
-
-    signupBtn.onclick = (() => {
-      document.title = "Inscription - {{an}}";
-      window.location.href = "#signup";
-      loginForm.style.marginLeft = "-50%";
-      loginText.style.marginLeft = "-50%";
-    });
-    loginBtn.onclick = (() => {
-      document.title = "Connexion - {{an}}";
-      window.location.href = "#login";
-      loginForm.style.marginLeft = "0%";
-      loginText.style.marginLeft = "0%";
-    });
-    signupLink.onclick = (() => {
-      signupBtn.click();
-      return false;
-    });
-
-    /*if (window.location.toString().includes("#login")) {
-      document.title = "Connexion - {{an}}";
-
-      signupBtn.onclick = (() => {
-        window.location.href = "#signup";
-        document.title = "Inscription - {{an}}";
-        loginForm.style.marginLeft = "-50%";
-        loginText.style.marginLeft = "-50%";
-      });
-      loginBtn.onclick = (() => {
-        window.location.href = "#login";
-        document.title = "Connexion - {{an}}";
-        loginForm.style.marginLeft = "0%";
-        loginText.style.marginLeft = "0%";
-      });
-    } else (window.location.toString().includes("#signup")) {
-      document.title = "Inscription - {{an}}";
-
-      loginBtn.onclick = (() => {
-        window.location.href = "#signup";
-        document.title = "Inscription - {{an}}";
-        loginForm.style.marginLeft = "-50%";
-        loginText.style.marginLeft = "-50%";
-      });
-      signupBtn.onclick = (() => {
-        window.location.href = "#login";
-        document.title = "Connexion - {{an}}";
-        loginForm.style.marginLeft = "0%";
-        loginText.style.marginLeft = "0%";
-      });
-    } else {
-      signupBtn.onclick = (() => {
-        window.location.href = "#signup";
-        document.title = "Inscription - {{an}}";
-        loginForm.style.marginLeft = "-50%";
-        loginText.style.marginLeft = "-50%";
-      });
-      loginBtn.onclick = (() => {
-        window.location.href = "#login";
-        document.title = "Connexion - {{an}}";
-        loginForm.style.marginLeft = "0%";
-        loginText.style.marginLeft = "0%";
-      });
-    }*/
   </script>
 </body>
 {{else}}
 <title>{{an}}</title>
 <link rel="stylesheet" href="/css/style.css">
-<script src="https://cdnjs.cloudflare.com/ajax/libs/jquery/3.3.1/jquery.min.js"></script>
 <body id="films-page">
   <nav>
     <img src="/images/logo2.png" alt="">
