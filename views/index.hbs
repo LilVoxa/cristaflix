@@ -39,7 +39,7 @@
             <input type="password" placeholder="Password" maxlength="24" required>
           </div>
           <div class="pass-link">
-            <a href="#" id="fpwdlink">Mot de passe oublié ?</a>
+            <a href="#forgotpassword" id="fpwdlink">Mot de passe oublié ?</a>
           </div>
           <div class="field btn">
             <div class="btn-layer"></div>
@@ -75,10 +75,9 @@
     const signupLink = document.querySelector("form .signup-link a");
     const forgotpasswordLink = document.querySelector("form .pass-link a")
 
-    forgotpasswordLink.onclick = (() => {
+    if (window.location.toString().includes("#forgotpassword")) {
       document.title = "Mot de passe oublié - {{an}}";
-      window.location.href = "#forgotpassword";
-    });
+    }
     signupBtn.onclick = (() => {
       document.title = "Inscription - {{an}}";
       window.location.href = "#signup";
