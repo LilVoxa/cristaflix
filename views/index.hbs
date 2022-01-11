@@ -10,6 +10,7 @@
   <script src="https://kit.fontawesome.com/ae624f39e5.js" crossorigin="anonymous"></script>
   <script src="https://cdnjs.cloudflare.com/ajax/libs/jquery/3.3.1/jquery.min.js"></script>
 </head>
+
 {{#if onlyLogin}}
 <title>Connexion - {{an}}</title>
 <link rel="stylesheet" href="/css/login.css">
@@ -77,7 +78,9 @@
     const loginBtn = document.querySelector("label.login");
     const signupBtn = document.querySelector("label.signup");
     const signupLink = document.querySelector("form .signup-link a");
-    const forgotpasswordLink = document.querySelector("form .pass-link a")
+    const forgotpasswordLink = document.querySelector("form .pass-link a");
+    const checkSignup = document.querySelector("input#signup");
+    const checkLogin= document.querySelector("input#login");
 
     if (window.location.toString().includes("#forgotpassword")) {
       document.title = "Mot de passe oublié - {{an}}";
@@ -85,7 +88,7 @@
       document.title = "Inscription - {{an}}";
       loginForm.style.marginLeft = "-50%";
       loginText.style.marginLeft = "-50%";
-      signupBtn.checked = true;
+      checkSignup.checked = true;
     }
     forgotpasswordLink.onclick = (() => {
       document.title = "Mot de passe oublié - {{an}}";
@@ -221,5 +224,4 @@
 {{/if}}
 
 <script src="/js/main.js"></script>
-
 </html>
