@@ -10,8 +10,7 @@ html,body{
   height: 100%;
   width: 100%;
   place-items: center;
-  background-color: #ee8e6b;
-  background-image: linear-gradient(315deg, #ee8e6b 0%, #ef6da0 74%);
+  background-image: linear-gradient(315deg, skyblue, royalblue, blue);
 }
 ::selection{
   background: red;
