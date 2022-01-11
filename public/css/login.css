@@ -9,13 +9,14 @@ html,body{
   display: grid;
   height: 100%;
   width: 100%;
+  margin: 0;
+  padding: 0;
   place-items: center;
-  background-color: #000;
 }
 canvas {
-  position:absolute;
-  top:0;
-  left:0
+  display: block;
+  width: 100vw;
+  height: 100vh;
 }
 ::selection{
   background: red;
