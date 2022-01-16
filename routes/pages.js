@@ -147,7 +147,7 @@ router.get('/', authController.isLoggedIn, (req, res) => {
             back = "#f8f9fa";
             cC = "black";
         }
-        
+
         return res.render('index', {
             user: req.user,
             an: settings.appInfo.name,
@@ -159,29 +159,29 @@ router.get('/', authController.isLoggedIn, (req, res) => {
         });
     }
 });
-
-router.get('/chat', authController.isLoggedIn, (req, res) => {
+router.get('/settings', authController.isLoggedIn, (req, res) => {
     if (req.user) {
-        return res.render('chat', {
-            an: settings.appInfo.name
+        return res.render('index', {
+            an: settings.appInfo.name,
+            onlySettings: true
         });
     } else {
-        return res.render('chat', {
-            an: settings.appInfo.name
+        return res.render('index', {
+            an: settings.appInfo.name,
+            onlyLogin: true
         });
     }
 });
 
+router.get('/chat', authController.isLoggedIn, (req, res) => {
+    return res.render('chat', {
+        an: settings.appInfo.name
+    });
+});
 router.get('/chatte', authController.isLoggedIn, (req, res) => {
-    if (req.user) {
-        return res.render('chat', {
-            an: settings.appInfo.name
-        });
-    } else {
-        return res.render('chat', {
-            an: settings.appInfo.name
-        });
-    }
+    return res.render('chat', {
+        an: settings.appInfo.name
+    });
 });
 
 router.get('/auth/forgotpassword', authController.isLoggedIn, (req, res) => {

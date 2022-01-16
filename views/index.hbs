@@ -117,30 +117,90 @@
   </script>
 </body>
 {{else}}
-<title>{{an}}</title>
-<link rel="stylesheet" href="/css/style.css">
-<body id="films-page">
-  <nav>
-    <img src="/images/logo2.png" alt="">
-    <div class="nav-bar">
-      <a href="/">Accueil</a>
-      <a href="#">Séries</a>
-      <a href="#">Films</a>
-      <a href="/auth/logout">Déconnexion</a>
+
+  {{#if onlySettings}}
+
+  <title>Paramètre - {{an}}</title>
+  <link rel="stylesheet" href="/css/style.css">
+  <body id="settings-page">
+    <nav>
+      <img src="/images/logo2.png" alt="">
+      <div class="nav-bar">
+        <a href="/">Accueil</a>
+        <a href="#settings">Paramètre</a>
+        <a href="#">Séries</a>
+        <a href="#">Films</a>
+        <a href="/auth/logout">Déconnexion</a>
+      </div>
+    </nav>
+
+    <div class="container">
+      <form class="userinfo">
+        <div class="field">
+          <input type="email" name="email" id="usermail" placeholder="{{user.email}}" readonly>
+        </div>
+        <div class="field">
+          <input type="text" name="username" id="username" placeholder="{{user.username}}" readonly>
+        </div>
+        <div class="field" style="display: none;">
+          <input type="password" name="newpassword" id="newpassword" placeholder="Nouveau mot de passe">
+        </div>
+        <div class="field btn" id="btn-edit">
+          <div class="btn-layer"></div>
+          <input type="submit" value="Éditer">
+        </div>
+        <div class="field btn" id="btn-save" style="display: none;">
+          <div class="btn-layer"></div>
+          <input type="submit" value="Sauvegarder">
+        </div>
+      </form>
+
+      <script>
+        let editButton = document.getElementById("btn-edit");
+        let saveButton = document.getElementById("btn-save");
+        let newPassword = document.getElementById("newpassword");
+        let usermail = document.getElementById("usermail");
+        let username = document.getElementById("username");
+
+        editButton.onclick = (() => {
+          editButton.style.display = "none";
+          saveButton.style.display = "block";
+          newPassword.style.display = "block";
+          usermail.readonly = false;
+          username.readonly = false;
+        });
+      </script>
     </div>
-  </nav>
-  <div id="navcover">
+  </body>
+  {{else}}
+  
+  <title>{{an}}</title>
+  <link rel="stylesheet" href="/css/style.css">
+  <body id="films-page">
+    <nav>
+      <img src="/images/logo2.png" alt="">
+      <div class="nav-bar">
+        <a href="/">Accueil</a>
+        <a href="#settings">Paramètre</a>
+        <a href="#">Séries</a>
+        <a href="#">Films</a>
+        <a href="/auth/logout">Déconnexion</a>
+      </div>
+    </nav>
+    <div id="navcover">
     <iframe id="azluncher" frameborder="0" src="{{animes.0.trailer}}&mute=1&controls=0&disablekb=1"></iframe>
     <script>
-          $('#navcover::before').click(function () {
-            window.location.href = '{{animes.0.trailer}}';
-          });
+      $('#navcover::before').click(function () {
+        window.location.href = '{{animes.0.trailer}}';
+      });
     </script>
   </div>
   <section id="firstContent" class="content slick">
     <h2>Série</h2>
     <div class="row" id="scroll-with-buttons">
-      <img id="img_series" src="y" alt="">
+      <img id="first" src="/images/thumbnails/thumb-1.jpg" alt="">
+      <img src="/images/thumbnails/thumb-2.jpg" alt="">
+      <img id="last" src="/images/thumbnails/thumb-8.jpg" alt="">
     </div>
     <button id="left-scroll"><i class="fas fa-angle-left"></i></button>
     <button id="right-scroll"><i class="fas fa-angle-right"></i></button>
@@ -148,24 +208,27 @@
   <section class="content slick">
     <h2>Anime</h2>
     <div class="row" id="scroll-with-buttons">
-
+      <img id="first" src="/images/thumbnails/thumb-1.jpg" alt="">
+      <img src="/images/thumbnails/thumb-2.jpg" alt="">
+      <img id="last" src="/images/thumbnails/thumb-8.jpg" alt="">
     </div>
     <button id="left-scroll"><i class="fas fa-angle-left"></i></button>
     <button id="right-scroll"><i class="fas fa-angle-right"></i></button>
   </section>
   <!--{{animes.0.picture}}-->
-
+  
   <section class="content split" id="classTop">
     <div class="row">
       <div class="classIframe" id="butIframe">
-        <iframe id="idIframe" frameborder="0" src="https://www.youtube.com/embed/4rCZImPLzHg&controls=1&disablekb=0&mute=1" allowfullscreen></iframe>
+        <iframe id="idIframe" frameborder="0"
+          src="https://www.youtube.com/embed/4rCZImPLzHg&controls=1&disablekb=0&mute=1" allowfullscreen></iframe>
       </div>
       <div class="desc p-2">
         <h2 id="title">
           <br>#1 Dans animes Cristaflix
         </h2>
         <p>
-          
+  
         </p>
         <button id="classClose">
           <i class="fas fa-times-circle"></i>
@@ -180,17 +243,17 @@
           Plus d'info
         </button>
         <script>
-              $('#classPlay').click(function () {
-                var x = document.getElementById('butIframe');
-                x.style.display = 'block';
-              });
-              $('#classClose').click(function () {
-                var x = document.getElementById('butIframe');
-                x.style.display = 'none';
-              });
-              $('#classInfo').click(function () {
-                window.location.href = '//cristaflix.com/search?anime={{animes.0.titleCristaflix}}';
-              });
+          $('#classPlay').click(function () {
+            var x = document.getElementById('butIframe');
+            x.style.display = 'block';
+          });
+          $('#classClose').click(function () {
+            var x = document.getElementById('butIframe');
+            x.style.display = 'none';
+          });
+          $('#classInfo').click(function () {
+            window.location.href = '//cristaflix.com/search?anime={{animes.0.titleCristaflix}}';
+          });
         </script>
       </div>
     </div>
@@ -216,7 +279,9 @@
     <button id="right-scroll"><i class="fas fa-angle-right"></i></button>
   </section>
   <!--<video src="https://cristaflix.com/video?path=animes/vostfr/kimetsu_no_yaiba/saison_1/épisode_001_cruauté.m4v" controls></video>-->
-</body>
+  </body>
+  {{/if}}
+
 {{/if}}
 <script src="https://kit.fontawesome.com/ae624f39e5.js" crossorigin="anonymous"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/jquery/3.3.1/jquery.min.js"></script>
