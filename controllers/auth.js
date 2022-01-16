@@ -122,10 +122,11 @@ exports.login = async (req, res) => {
             });
         }
     } catch (error) {
-        res.status(500).render('login', {
+        res.status(500).render('index', {
             message: 'Une erreur est survenue',
             messageType: 'danger',
-            an: settings.appInfo.name
+            an: settings.appInfo.name,
+            onlyLogin: true
         });
         console.log(error);
     }
