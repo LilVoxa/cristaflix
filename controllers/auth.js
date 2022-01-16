@@ -71,10 +71,11 @@ exports.login = async (req, res) => {
             if (functions.contains(email, "@"+acceptTypeEmail)) {
                 db.query('SELECT * FROM users WHERE email = ?', [email], async (error, results) => {
                     if (!results.length > 0 || !(await bcrypt.compare(password, results[0].password))) {
-                        return res.status(401).render('login', {
+                        return res.status(401).render('index', {
                             message: 'Adresse e-mail ou mot de passe incorrect',
                             messageType: 'danger',
-                            an: settings.appInfo.name
+                            an: settings.appInfo.name,
+                            onlyLogin: true
                         });
                     } else {
                         const id = results[0].id;
@@ -92,10 +93,11 @@ exports.login = async (req, res) => {
             } else {
                 db.query('SELECT * FROM users WHERE username = ?', [email], async (error, results) => {
                     if (!results.length > 0 || !(await bcrypt.compare(password, results[0].password))) {
-                        return res.status(401).render('login', {
+                        return res.status(401).render('index', {
                             message: 'Nom d\'utilisateur ou mot de passe incorrect',
                             messageType: 'danger',
-                            an: settings.appInfo.name
+                            an: settings.appInfo.name,
+                            onlyLogin: true
                         });
                     } else {
                         const id = results[0].id;
@@ -112,10 +114,11 @@ exports.login = async (req, res) => {
                 });
             }
         } else {
-            return res.status(400).render('login', {
+            return res.status(400).render('index', {
                 message: 'Veuillez fournir une adresse e-mail et un mot de passe',
                 messageType: 'danger',
-                an: settings.appInfo.name
+                an: settings.appInfo.name,
+                onlyLogin: true
             });
         }
     } catch (error) {
