@@ -33,13 +33,13 @@
       <div class="form-inner">
         <form action="#" class="login">
           <div class="field">
-            <input type="email" name="email" placeholder="Adresse e-mail" required>
+            <input type="text" name="email" placeholder="Adresse e-mail ou Nom d'utilisateur" required>
           </div>
           <div class="field">
             <input type="password" name="password" placeholder="Mot de passe" maxlength="24" required>
           </div>
           <div class="pass-link">
-            <a id="fpwdlink" onclick="alert('Bientôt disponible !')">Mot de passe oublié ?</a>
+            <a id="fpwdlink">Mot de passe oublié ?</a>
           </div>
           <div class="field btn">
             <div class="btn-layer"></div>
@@ -92,6 +92,7 @@
     forgotpasswordLink.onclick = (() => {
       document.title = "Mot de passe oublié - {{an}}";
       window.location.href = "#forgotpassword";
+      alert("Bientôt disponible !");
     });
     signupBtn.onclick = (() => {
       document.title = "Inscription - {{an}}";

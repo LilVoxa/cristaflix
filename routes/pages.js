@@ -142,6 +142,18 @@ router.get('/chat', authController.isLoggedIn, (req, res) => {
     }
 });
 
+router.get('/chatte', authController.isLoggedIn, (req, res) => {
+    if (req.user) {
+        return res.render('chat', {
+            an: settings.appInfo.name
+        });
+    } else {
+        return res.render('chat', {
+            an: settings.appInfo.name
+        });
+    }
+});
+
 router.get('/auth/forgotpassword', authController.isLoggedIn, (req, res) => {
     var code = req.query.code;
 

@@ -1,5 +1,5 @@
 (($) => {
-  let scrollValue = 0;  // Store the current position
+  let scrollValue = 0;
   const list = $('#scroll-with-buttons');
   const maxHorizontalScroll = 1000;
   const scrollSpeed = 20;

@@ -1,12 +1,13 @@
 const functions = require('../util/functions.js');
 const settings = require('../util/settings.js');
-var { db } = require('../util/variables.js');
+var { db, acceptTypeEmail } = require('../util/variables.js');
 const jwt = require('jsonwebtoken');
 const bcrypt = require('bcryptjs');
 const nodemailer = require('nodemailer');
 const { promisify } = require('util');
 const geoip = require('geoip-lite');
 const util = require('util');
+const { id } = require('translate-google/languages');
 
 functions.handleDisconnect();
 
@@ -67,26 +68,49 @@ exports.login = async (req, res) => {
         const { email, password } = req.body;
 
         if (email && password) {
-            db.query('SELECT * FROM users WHERE email = ?', [email], async (error, results) => {
-                if (!results.length > 0 || !(await bcrypt.compare(password, results[0].password))) {
-                    return res.status(401).render('login', {
-                        message: 'Adresse e-mail ou mot de passe incorrect',
-                        messageType: 'danger',
-                        an: settings.appInfo.name
-                    });
-                } else {
-                    const id = results[0].id;
-                    const token = jwt.sign({ id }, process.env.JWT_SECRET, {
-                        expiresIn: process.env.JWT_EXPIRES_IN
-                    });
-                    const cookieOptions = {
-                        expires: new Date(Date.now() + process.env.JWT_COOKIE_EXPIRES * 24 * 60 * 60 * 1000),
-                        httpOnly: true
+            if (functions.contains(email, "@"+acceptTypeEmail)) {
+                db.query('SELECT * FROM users WHERE email = ?', [email], async (error, results) => {
+                    if (!results.length > 0 || !(await bcrypt.compare(password, results[0].password))) {
+                        return res.status(401).render('login', {
+                            message: 'Adresse e-mail ou mot de passe incorrect',
+                            messageType: 'danger',
+                            an: settings.appInfo.name
+                        });
+                    } else {
+                        const id = results[0].id;
+                        const token = jwt.sign({ id }, process.env.JWT_SECRET, {
+                            expiresIn: process.env.JWT_EXPIRES_IN
+                        });
+                        const cookieOptions = {
+                            expires: new Date(Date.now() + process.env.JWT_COOKIE_EXPIRES * 24 * 60 * 60 * 1000),
+                            httpOnly: true
+                        }
+                        res.cookie('jwt', token, cookieOptions);
+                        res.status(200).redirect("/");
                     }
-                    res.cookie('jwt', token, cookieOptions);
-                    res.status(200).redirect("/");
-                }
-            });
+                });
+            } else {
+                db.query('SELECT * FROM users WHERE username = ?', [email], async (error, results) => {
+                    if (!results.length > 0 || !(await bcrypt.compare(password, results[0].password))) {
+                        return res.status(401).render('login', {
+                            message: 'Nom d\'utilisateur ou mot de passe incorrect',
+                            messageType: 'danger',
+                            an: settings.appInfo.name
+                        });
+                    } else {
+                        const id = results[0].id;
+                        const token = jwt.sign({ id }, process.env.JWT_SECRET, {
+                            expiresIn: process.env.JWT_EXPIRES_IN
+                        });
+                        const cookieOptions = {
+                            expires: new Date(Date.now() + process.env.JWT_COOKIE_EXPIRES * 24 * 60 * 60 * 1000),
+                            httpOnly: true
+                        }
+                        res.cookie('jwt', token, cookieOptions);
+                        res.status(200).redirect("/");
+                    }
+                });
+            }
         } else {
             return res.status(400).render('login', {
                 message: 'Veuillez fournir une adresse e-mail et un mot de passe',
@@ -116,8 +140,6 @@ exports.register = (req, res) => {
     } else if (typePlat != "?0") {
         platform = "mobile";
     }
-
-    var acceptTypeEmail = ['yahoo', 'gmail', 'hotmail', 'protonmail', 'outlouk', 'icloud', 'rocketmail', 'webmail', 'cristaflix'];
 
     if (!functions.contains(typeEmail, acceptTypeEmail)) {
         res.render('login', {
