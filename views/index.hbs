@@ -148,14 +148,7 @@
   <section class="content slick">
     <h2>Anime</h2>
     <div class="row" id="scroll-with-buttons">
-      {{#each animes}}
-      <img id="img_animes" src="{{this.picture}}" alt="">
-      <script>
-            $("#img_animes").click(function () {
-              window.location.href = '//cristaflix.com/search?anime={{this.titleCristaflix}}';
-            });
-      </script>
-      {{/each}}
+
     </div>
     <button id="left-scroll"><i class="fas fa-angle-left"></i></button>
     <button id="right-scroll"><i class="fas fa-angle-right"></i></button>
@@ -170,10 +163,10 @@
       </div>
       <div class="desc p-2">
         <h2 id="title">
-          {{animes.0.englishTitle}}<br>#1 Dans animes Cristaflix
+          <br>#1 Dans animes Cristaflix
         </h2>
         <p>
-          {{animes.0.synopsis}}
+          
         </p>
         <button id="classClose">
           <i class="fas fa-times-circle"></i>

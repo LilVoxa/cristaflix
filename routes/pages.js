@@ -88,7 +88,7 @@ router.get('/video', authController.isLoggedIn, (req, res) => {
     }
 });
 
-router.get('/', authController.isLoggedIn, (req, res) => {
+/*router.get('/', authController.isLoggedIn, (req, res) => {
     if (req.user) {
         var modeAdjust;
         var fr;
@@ -121,6 +121,36 @@ router.get('/', authController.isLoggedIn, (req, res) => {
             } else {
                 return res.send('Temporary maintenance - Maintenance Temporaire');
             }
+        });
+    } else {
+        return res.render('index', {
+            an: settings.appInfo.name,
+            onlyLogin: true
+        });
+    }
+});*/
+
+router.get('/', authController.isLoggedIn, (req, res) => {
+    if (req.user) {
+        var modeAdjust;
+        var fr;
+        var cC;
+        var back;
+        if (req.user.adjust_dlm === 0) {
+            modeAdjust = "dark";
+            fr = "Sombre";
+            back = "#212529";
+            cC = "white";
+        } else if (req.user.adjust_dlm === 1) {
+            modeAdjust = "light";
+            fr = "Clair";
+            back = "#f8f9fa";
+            cC = "black";
+        }
+        
+        return res.render('index', {
+            user: req.user,
+            an: settings.appInfo.name,
         });
     } else {
         return res.render('index', {
