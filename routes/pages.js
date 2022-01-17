@@ -148,23 +148,20 @@ router.get('/', authController.isLoggedIn, (req, res) => {
             cC = "black";
         }
 
-        return res.render('index', {
-            user: req.user,
-            an: settings.appInfo.name,
-        });
-    } else {
-        return res.render('index', {
-            an: settings.appInfo.name,
-            onlyLogin: true
-        });
-    }
-});
-router.get('/settings', authController.isLoggedIn, (req, res) => {
-    if (req.user) {
-        return res.render('index', {
-            an: settings.appInfo.name,
-            onlySettings: true
-        });
+        if (req.url.includes("settings")) {
+            return res.render('index', {
+                user: req.user,
+                an: settings.appInfo.name,
+                onlySettings: true
+            });
+        } else {
+            return res.render('index', {
+                user: req.user,
+                an: settings.appInfo.name,
+            });
+        }
+
+
     } else {
         return res.render('index', {
             an: settings.appInfo.name,
