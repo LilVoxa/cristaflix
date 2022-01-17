@@ -13,6 +13,7 @@
 {{#if onlyLogin}}
 <title>Connexion - {{an}}</title>
 <link rel="stylesheet" href="/css/login.css">
+
 <body>
   <div class="wrapper">
     <div class="title-text">
@@ -51,7 +52,6 @@
           </div>
         </form>
         <script>
-          console.log("{{an}}");
           $('#loginform').submit(function (e) {
             e.preventDefault();
             $.ajax({
@@ -62,12 +62,12 @@
                 window.location.reload()
               },
               error: function () {
-                alert("{{message}} test");
+                alert("{{an}}{{message}} test");
               },
             });
           });
         </script>
-       <form action="#" class="signup">
+        <form action="#" class="signup">
           <div class="field">
             <input type="text" name="username" placeholder="Nom d'utilisateur" required>
           </div>
@@ -97,7 +97,7 @@
     const signupLink = document.querySelector("form .signup-link a");
     const forgotpasswordLink = document.querySelector("form .pass-link a");
     const checkSignup = document.querySelector("input#signup");
-    const checkLogin= document.querySelector("input#login");
+    const checkLogin = document.querySelector("input#login");
 
     if (window.location.toString().includes("#forgotpassword")) {
       document.title = "Mot de passe oublié - {{an}}";
@@ -300,5 +300,4 @@
 {{/if}}
 <script src="https://kit.fontawesome.com/ae624f39e5.js" crossorigin="anonymous"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/jquery/3.3.1/jquery.min.js"></script>
-
 </html>
