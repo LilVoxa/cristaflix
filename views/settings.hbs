@@ -25,10 +25,10 @@
     <div class="container" id="firstContent">
         <form class="userinfo">
             <div class="field">
-                <input type="email" name="email" id="usermail" placeholder="{{user.email}}" aria-readonly="true">
+                <input type="email" name="email" id="usermail" placeholder="{{user.email}}" readonly>
             </div>
             <div class="field">
-                <input type="text" name="username" id="username" placeholder="{{user.username}}" aria-readonly="true">
+                <input type="text" name="username" id="username" placeholder="{{user.username}}" readonly>
             </div>
             <div class="field" id="newpassword" style="display: none;">
                 <input type="password" name="newpassword" placeholder="Nouveau mot de passe">
@@ -53,8 +53,8 @@
                 editButton.style.display = "none";
                 saveButton.style.display = "block";
                 newPassword.style.display = "block";
-                usermail.ariaReadOnly = false;
-                username.ariaReadOnly = false;
+                usermail.removeAttribute('readonly');
+                username.removeAttribute('readonly');
             });
         </script>
     </div>
