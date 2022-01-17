@@ -11,6 +11,7 @@
 </head>
 
 {{#if message}}
+<link rel="stylesheet" href="/css/alert.css">
 <p class="alert {{messageType}}">{{message}}</p>
 {{/if}}
 
@@ -54,18 +55,21 @@
             Pas encore de compte ? <a>Inscrivez vous</a>
           </div>
         </form>
-<script type="text/javascript">
-	$(document).ready( function () {
-		$('#loginform').submit( function () {
-			var formdata = $(this).serialize();
-			$.ajax({
-			    type: "POST",
-			    url: "/auth/login",
-			    data: formdata,
-			 });
-			return false;
-		});
-	});
+<script>
+$('#loginform').submit(function(e){
+    e.preventDefault();
+    $.ajax({
+        url: '/auth/login',
+        type: 'post',
+        data:$('#loginform').serialize(),
+        success:function(){
+          alert("Askip t login, success");
+        },
+        error:function(){
+          alert("y a un soucis negro, error")
+        }
+    });
+});
 </script>
         <form action="#" class="signup">
           <div class="field">
