@@ -34,7 +34,8 @@
         <div class="slider-tab"></div>
       </div>
       <div class="form-inner">
-        <form id="loginform" action="/auth/login" method="post" class="login">
+        <iframe name="hiddenFrame" width="0" height="0" border="0" style="display: none;"></iframe>
+        <form action="/auth/login" method="post" class="login" id="login-form" target="hiddenFrame">
           <div class="field">
             <input type="email" name="email" placeholder="Adresse e-mail" required>
           </div>
@@ -52,13 +53,13 @@
             Pas encore de compte ? <a>Inscrivez vous</a>
           </div>
         </form>
-        <script>
-          $('#loginform').submit(function (e) {
+        <!--<script>
+          $('#login-form').submit(function (e) {
             e.preventDefault();
             $.ajax({
               url: '/auth/login',
               type: 'post',
-              data: $('#loginform').serialize(),
+              data: $('#login-form').serialize(),
               success: function () {
                 window.location.reload();
               },
@@ -67,7 +68,7 @@
               }
             });
           });
-        </script>
+        </script>-->
         <form action="#" class="signup">
           <div class="field">
             <input type="text" name="username" placeholder="Nom d'utilisateur" required>
