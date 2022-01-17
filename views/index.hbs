@@ -56,7 +56,7 @@
           $('#loginform').submit(function (e) {
             e.preventDefault();
             $.ajax({
-              url: '/Car/Edit/17/',
+              url: '/auth/login',
               type: 'post',
               data: $('#loginform').serialize(),
               success: function () {
