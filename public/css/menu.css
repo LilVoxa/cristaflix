@@ -73,6 +73,9 @@ nav{
     #navcover::before {
         display:none;
     }
+    #firstContent {
+        margin-top: 0;
+    }
 }
 .nav-bar a:hover{
     color: darkgray;
@@ -80,4 +83,7 @@ nav{
 .nav-bar a{
     color: #fff;
     text-decoration: none;
+}
+#firstContent {
+    margin-top: 100px;
 }
