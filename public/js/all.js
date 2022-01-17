@@ -2,32 +2,29 @@ function showPassword() {
     const password = document.getElementsByName("password");
     const confirmPassword = document.getElementsByName("passwordConfirm");
     const showpassword = document.getElementsByName("showpassword");
-    if (!showpassword.className.includes("show")) {
-        if (confirmPassword) {
-            confirmPassword.forEach(confPwd => {
-                confPwd.type = "text";
+    showpassword.forEach(showPwd => {
+        if (!showPwd.className.includes("show")) {
+            if (confirmPassword) {
+                confirmPassword.forEach(confPwd => {
+                    confPwd.type = "text";
+                });
+            }
+            password.forEach(pwd => {
+                pwd.type = "text";
             });
-        }
-        password.forEach(pwd => {
-            pwd.type = "text";
-        });
-        showpassword.forEach(showPwd => {
             showPwd.className = "far fa-eye-show";
-        });
-    } else {
-        if (confirmPassword) {
-            confirmPassword.forEach(confPwd => {
-                confPwd.type = "password";
+        } else {
+            if (confirmPassword) {
+                confirmPassword.forEach(confPwd => {
+                    confPwd.type = "password";
+                });
+            }
+            password.forEach(pwd => {
+                pwd.type = "password";
             });
-        }
-        password.forEach(pwd => {
-            pwd.type = "password";
-        });
-        showpassword.forEach(showPwd => {
             showPwd.className = "far fa-eye";
-        });
-    }
-
+        }
+    });
 }
 function redirectDiscord() {
     window.open("https://discord.gg/C8C7RFRswf");
