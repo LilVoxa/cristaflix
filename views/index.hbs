@@ -34,6 +34,9 @@
         <div class="slider-tab"></div>
       </div>
       <div class="form-inner">
+        {{#if message}}
+        <p>{{message}}</p>
+        {{/if}}
         <iframe name="hiddenFrame" width="0" height="0" border="0" style="display: none;"></iframe>
         <form action="/auth/login" method="post" class="login" id="login-form" target="hiddenFrame">
           <div class="field">
