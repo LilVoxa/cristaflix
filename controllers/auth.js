@@ -31,7 +31,7 @@ exports.updatesettings = async (req, res) => {
         } else {
             req.user = results[0];
 
-            if (email && !newPassword) {
+            if (email) {
                 db.query('UPDATE users SET email = ? WHERE username = ?', [email,req.user.username], async (error, results) => {
                     if (error) {
                         console.log(error);
@@ -44,7 +44,7 @@ exports.updatesettings = async (req, res) => {
                         res.redirect(req.headers.host + req.url);
                     }
                 });
-            } else if (newPassword && !email) {
+            } else if (newPassword) {
                 let hashedNewPassword = await bcrypt.hash(newPassword, 8);
                 db.query('UPDATE users SET password = ? WHERE username = ?', [hashedNewPassword,req.user.username], async (error, results) => {
                     if (error) {
@@ -72,6 +72,12 @@ exports.updatesettings = async (req, res) => {
                         res.redirect(req.headers.host + req.url);
                     }
                 }); 
+            } else {
+                return res.status(401).render('settings', {
+                    message: 'Rien a été changé',
+                    messageType: 'danger',
+                    an: settings.appInfo.name,
+                });
             }
         }
     });
