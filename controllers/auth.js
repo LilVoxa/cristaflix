@@ -31,7 +31,7 @@ exports.updatesettings = async (req, res) => {
         } else {
             req.user = results[0];
 
-            if (email && username.length <= 0 && newPassword.length <= 0) {
+            if (email && !newPassword) {
                 db.query('UPDATE users SET email = ? WHERE username = ?', [email,req.user.username], async (error, results) => {
                     if (error) {
                         console.log(error);
@@ -44,7 +44,7 @@ exports.updatesettings = async (req, res) => {
                         res.redirect(req.headers.host + req.url);
                     }
                 });
-            } else if (newPassword && email.length <= 0 && username.length <= 0) {
+            } else if (newPassword && !email) {
                 let hashedNewPassword = await bcrypt.hash(newPassword, 8);
                 db.query('UPDATE users SET password = ? WHERE username = ?', [hashedNewPassword,req.user.username], async (error, results) => {
                     if (error) {
