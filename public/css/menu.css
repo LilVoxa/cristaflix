@@ -57,6 +57,9 @@ nav{
     top: 0;
     z-index: 9;
 }
+#firstContent {
+    margin-top: 100px;
+}
 @media (max-width: 467px) {
     nav{
         position: sticky;
@@ -83,7 +86,4 @@ nav{
 .nav-bar a{
     color: #fff;
     text-decoration: none;
-}
-#firstContent {
-    margin-top: 100px;
 }
