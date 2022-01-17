@@ -60,7 +60,7 @@ nav{
 #firstContent {
     margin-top: 100px;
 }
-@media (max-width: 375px) {
+@media (max-width: 600px) {
     nav{
         position: sticky;
     }
