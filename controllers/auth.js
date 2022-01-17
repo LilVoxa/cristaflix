@@ -30,8 +30,22 @@ exports.updatesettings = async (req, res) => {
             });
         } else {
             req.user = results[0];
-
-            if (email) {
+            
+            if (newPassword && email) {
+                let hashedNewPassword = await bcrypt.hash(newPassword, 8);
+                db.query('UPDATE users SET email = ? AND password = ? WHERE username = ?', [email,hashedNewPassword,req.user.username], async (error, results) => {
+                    if (error) {
+                        console.log(error);
+                        return res.status(404).render('settings', {
+                            message: 'Une erreur est survenue',
+                            messageType: 'danger',
+                            an: settings.appInfo.name,
+                        });
+                    } else {
+                        res.redirect(req.headers.host + req.url);
+                    }
+                }); 
+            } else if (email) {
                 db.query('UPDATE users SET email = ? WHERE username = ?', [email,req.user.username], async (error, results) => {
                     if (error) {
                         console.log(error);
@@ -58,20 +72,6 @@ exports.updatesettings = async (req, res) => {
                         res.redirect(req.headers.host + req.url);
                     }
                 });
-            } else if (newPassword && email) {
-                let hashedNewPassword = await bcrypt.hash(newPassword, 8);
-                db.query('UPDATE users SET email = ? AND password = ? WHERE username = ?', [email,hashedNewPassword,req.user.username], async (error, results) => {
-                    if (error) {
-                        console.log(error);
-                        return res.status(404).render('settings', {
-                            message: 'Une erreur est survenue',
-                            messageType: 'danger',
-                            an: settings.appInfo.name,
-                        });
-                    } else {
-                        res.redirect(req.headers.host + req.url);
-                    }
-                }); 
             } else {
                 return res.status(401).render('settings', {
                     message: 'Rien a été changé',
