@@ -139,16 +139,8 @@
     });
   </script>
 </body>
-{{else}}
-
-{{#if onlySettings}}
-<script>window.location.href = "#settings";</script>
-{{else}}
-<title>{{an}}</title>
-<link rel="stylesheet" href="/css/style.css">
-{{/if}}
-
-<body id="settings-page" style="display: none;">
+{{else if onlySettings}}
+<body id="settings-page">
   <nav>
     <img src="/images/logo2.png" alt="">
     <div class="nav-bar">
@@ -198,7 +190,9 @@
     </script>
   </div>
 </body>
-
+{{else}}
+<title>{{an}}</title>
+<link rel="stylesheet" href="/css/style.css">
 <body id="films-page">
   <nav>
     <img src="/images/logo2.png" alt="">
@@ -310,7 +304,8 @@
 <script>
 if (window.location.toString().includes("#settings")) {
   document.title = "Paramètre - {{an}}"
-  document.getElementById("settings-page").style.display = "block";
+  document.getElementById("films-page").style.display = "none";
+  document.getElementById("settings-page").style.display = "none";
 }  
 </script>
 <script src="/js/all.js"></script>
