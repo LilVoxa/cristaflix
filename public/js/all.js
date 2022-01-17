@@ -2,7 +2,7 @@ function showPassword() {
     const password = document.getElementsByName("password");
     const confirmPassword = document.getElementsByName("passwordConfirm");
     const showpassword = document.getElementsByName("showpassword");
-    if (!showPwd.className.includes("show")) {
+    if (!showpassword.className.includes("show")) {
         if (confirmPassword) {
             confirmPassword.forEach(confPwd => {
                 confPwd.type = "text";
