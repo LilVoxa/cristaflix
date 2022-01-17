@@ -145,7 +145,7 @@
     <img src="/images/logo2.png" alt="">
     <div class="nav-bar">
       <a href="/">Accueil</a>
-      <a href="#settings">Paramètre</a>
+      <a href="#settings" id="redirectSettings">Paramètre</a>
       <a href="#">Séries</a>
       <a href="#">Films</a>
       <a href="/auth/logout">Déconnexion</a>
@@ -198,7 +198,7 @@
     <img src="/images/logo2.png" alt="">
     <div class="nav-bar">
       <a href="/">Accueil</a>
-      <a href="#settings">Paramètre</a>
+      <a href="#settings" id="redirectSettings">Paramètre</a>
       <a href="#">Séries</a>
       <a href="#">Films</a>
       <a href="/auth/logout">Déconnexion</a>
@@ -302,6 +302,15 @@
 {{/if}}
 
 <script>
+var redSettings = document.getElementById("redirectSettings");
+
+$(redSettings).click(function() {
+  document.title = "Paramètre - {{an}}";
+  window.location.href = "#settings";
+  document.getElementById("films-page").style.display = "none";
+  document.getElementById("settings-page").style.display = "block";
+});
+
 if (window.location.toString().includes("#settings")) {
   document.title = "Paramètre - {{an}}"
   document.getElementById("films-page").style.display = "none";
