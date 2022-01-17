@@ -11,8 +11,11 @@ const { id } = require('translate-google/languages');
 
 functions.handleDisconnect();
 
+exports.updatesettings = async (req, res) => {
+    let { email, username, password }
+}
 exports.updatepassword = async (req, res) => {
-    var { email, password, passwordConfirm } = req.body;
+    let { email, password, passwordConfirm } = req.body;
 
     db.query("SELECT * FROM users WHERE email = ?", [email], async (error, results) => {
         if (error || results.length <= 0) {

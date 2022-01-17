@@ -23,12 +23,15 @@
         </div>
     </nav>
     <div class="container" id="firstContent">
-        <form class="userinfo">
+        <form action="/auth/updatesettings" method="post" class="userinfo">
             <div class="field">
                 <input type="email" name="email" id="usermail" placeholder="{{user.email}}" readonly>
             </div>
             <div class="field">
                 <input type="text" name="username" id="username" placeholder="{{user.username}}" readonly>
+            </div>
+            <div class="field" id="password" style="display: none;">
+                <input type="password" name="password" placeholder="Ancien mot de passe">
             </div>
             <div class="field" id="newpassword" style="display: none;">
                 <input type="password" name="newpassword" placeholder="Nouveau mot de passe">
@@ -45,6 +48,7 @@
         <script>            
             let editButton = document.getElementById("btn-edit");
             let saveButton = document.getElementById("btn-save");
+            let oldPassword = document.getElementById("password");
             let newPassword = document.getElementById("newpassword");
             let usermail = document.getElementById("usermail");
             let username = document.getElementById("username");
@@ -53,6 +57,7 @@
                 editButton.style.display = "none";
                 saveButton.style.display = "block";
                 newPassword.style.display = "block";
+                oldPassword.style.display = "block";
                 usermail.removeAttribute('readonly');
                 username.removeAttribute('readonly');
                 usermail.setAttribute('placeholder', 'Nouvelle e-mail');
