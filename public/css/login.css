@@ -183,7 +183,7 @@ form .btn input[type="submit"]{
   font-weight: 500;
   cursor: pointer;
 }
-#showpassword{
+i[name="showpassword"]{
   position: relative;
   top: -35px;
   right: -90%;
