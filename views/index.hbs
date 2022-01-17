@@ -300,22 +300,5 @@
 </body>
 
 {{/if}}
-
-<script>
-var redSettings = document.getElementById("redirectSettings");
-
-$(redSettings).click(function() {
-  document.title = "Paramètre - {{an}}";
-  window.location.href = "#settings";
-  document.getElementById("films-page").style.display = "none";
-  document.getElementById("settings-page").style.display = "block";
-});
-
-if (window.location.toString().includes("#settings")) {
-  document.title = "Paramètre - {{an}}"
-  document.getElementById("films-page").style.display = "none";
-  document.getElementById("settings-page").style.display = "block";
-}  
-</script>
 <script src="/js/all.js"></script>
 </html>
