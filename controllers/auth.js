@@ -13,9 +13,8 @@ functions.handleDisconnect();
 
 exports.updatesettings = async (req, res) => {
     let { email, username, password, newPassword } = req.body;
-    let hashedPassword = await bcrypt.hash(password, 8);
 
-    db.query('SELECT * FROM users WHERE password = ?', [hashedPassword], async (error, results) => {
+    db.query('SELECT * FROM users WHERE username = ?', [username], async (error, results) => {
         if (error) {
             console.log(error);
             return res.status(404).render('settings', {
@@ -23,7 +22,7 @@ exports.updatesettings = async (req, res) => {
                 messageType: 'danger',
                 an: settings.appInfo.name,
             });
-        } else if (!results.length > 0) {
+        } else if (!results.length > 0 || !(await bcrypt.compare(password, results[0].password))) {
             return res.status(401).render('settings', {
                 message: 'Mot de passe actuel incorrect',
                 messageType: 'danger',
@@ -33,20 +32,7 @@ exports.updatesettings = async (req, res) => {
             req.user = results[0];
 
             if (email && username.length <= 0 && newPassword.length <= 0) {
-                db.query('UPDATE users SET email = ? WHERE password = ?', [email,hashedPassword], async (error, results) => {
-                    if (error) {
-                        console.log(error);
-                        return res.status(404).render('settings', {
-                            message: 'Une erreur est survenue',
-                            messageType: 'danger',
-                            an: settings.appInfo.name,
-                        });
-                    } else {
-                        res.redirect(req.headers.host + req.url);
-                    }
-                });
-            } else if (username && email.length <= 0 && newPassword.length <= 0) {
-                db.query('UPDATE users SET username = ? WHERE password = ?', [username,hashedPassword], async (error, results) => {
+                db.query('UPDATE users SET email = ? WHERE username = ?', [email,req.user.username], async (error, results) => {
                     if (error) {
                         console.log(error);
                         return res.status(404).render('settings', {
@@ -60,7 +46,7 @@ exports.updatesettings = async (req, res) => {
                 });
             } else if (newPassword && email.length <= 0 && username.length <= 0) {
                 let hashedNewPassword = await bcrypt.hash(newPassword, 8);
-                db.query('UPDATE users SET password = ? WHERE password = ?', [hashedNewPassword,hashedPassword], async (error, results) => {
+                db.query('UPDATE users SET password = ? WHERE username = ?', [hashedNewPassword,req.user.username], async (error, results) => {
                     if (error) {
                         console.log(error);
                         return res.status(404).render('settings', {
@@ -72,9 +58,9 @@ exports.updatesettings = async (req, res) => {
                         res.redirect(req.headers.host + req.url);
                     }
                 });
-            } else if (newPassword && email && username) {
+            } else if (newPassword && email) {
                 let hashedNewPassword = await bcrypt.hash(newPassword, 8);
-                db.query('UPDATE users SET email = ? AND username = ? AND password = ? WHERE password = ?', [email,username,hashedNewPassword,hashedPassword], async (error, results) => {
+                db.query('UPDATE users SET email = ? AND password = ? WHERE username = ?', [email,hashedNewPassword,req.user.username], async (error, results) => {
                     if (error) {
                         console.log(error);
                         return res.status(404).render('settings', {
