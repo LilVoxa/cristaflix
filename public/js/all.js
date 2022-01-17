@@ -12,7 +12,7 @@ function showPassword() {
             password.forEach(pwd => {
                 pwd.type = "text";
             });
-            showPwd.className = "far fa-eye-show";
+            showPwd.className = "far fa-eye-slash";
         } else {
             if (confirmPassword) {
                 confirmPassword.forEach(confPwd => {
