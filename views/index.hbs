@@ -140,19 +140,20 @@
   </script>
 </body>
 {{else if onlySettings}}
+<link rel="stylesheet" href="/css/settings.css">
 <body id="settings-page">
   <nav>
     <img src="/images/logo2.png" alt="">
     <div class="nav-bar">
       <a href="/">Accueil</a>
-      <a href="#settings" id="redirectSettings">Paramètre</a>
+      <a href="?settings" id="redirectSettings">Paramètre</a>
       <a href="#">Séries</a>
       <a href="#">Films</a>
       <a href="/auth/logout">Déconnexion</a>
     </div>
   </nav>
 
-  <div class="container">
+  <div class="container" id="firstContent">
     <form class="userinfo">
       <div class="field">
         <input type="email" name="email" id="usermail" placeholder="{{user.email}}" readonly>
@@ -198,7 +199,7 @@
     <img src="/images/logo2.png" alt="">
     <div class="nav-bar">
       <a href="/">Accueil</a>
-      <a href="#settings" id="redirectSettings">Paramètre</a>
+      <a href="?settings" id="redirectSettings">Paramètre</a>
       <a href="#">Séries</a>
       <a href="#">Films</a>
       <a href="/auth/logout">Déconnexion</a>

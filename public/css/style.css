@@ -67,6 +67,7 @@ p{
 }
 a{
     color: #fff;
+    text-decoration: none;
 }
 h1{
     color: #fff;
@@ -89,9 +90,6 @@ h1{
 }
 .profil:hover p{
     color: #fff;
-}
-a{
-    text-decoration: none;
 }
 .btn{
     text-transform: uppercase;

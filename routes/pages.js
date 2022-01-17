@@ -148,10 +148,9 @@ router.get('/', authController.isLoggedIn, (req, res) => {
             cC = "black";
         }
 
-        var fullURL = req.headers.host + req.url;
-        console.log(fullURL);
+        //var fullURL = req.headers.host + req.url;
 
-        if (fullURL.includes("settings")) {
+        if (req.query.settings) {
             return res.render('index', {
                 user: req.user,
                 an: settings.appInfo.name,
