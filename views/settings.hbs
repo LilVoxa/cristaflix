@@ -65,7 +65,8 @@
                 newPassword.style.display = "block";
                 oldPassword.style.display = "block";
                 usermail.removeAttribute('readonly');
-                usermail.setAttribute('value', 'Nouvelle adresse e-mail');
+                usermail.removeAttribute('value');
+                usermail.setAttribute('placeholder', 'Nouvelle adresse e-mail');
             });
         </script>
     </div>
