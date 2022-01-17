@@ -29,12 +29,12 @@
     <script>alert("{{message1}}\n{{message2}}\n{{message3}}");</script>
     {{/if}}
     <div class="container" id="firstContent">
-        <form action="/auth/updatesettings" method="post" class="userinfo">
+        <form action="/auth/updatesettings" method="post" class="userinfo" target="hiddenFrame">
             <div class="field">
-                <input type="email" name="email" id="usermail" placeholder="{{user.email}}" value="{{user.email}}" readonly>
+                <input type="email" name="email" id="usermail" placeholder="{{user.email}}" readonly>
             </div>
             <div class="field">
-                <input type="text" name="username" id="username" placeholder="{{user.username}}" value="{{user.username}}" readonly>
+                <input type="text" name="username" id="username" placeholder="{{user.username}}" readonly>
             </div>
             <div class="field" id="password" style="display: none;">
                 <input type="password" name="password" maxlength="24" placeholder="Mot de passe actuel" required>

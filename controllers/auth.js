@@ -16,22 +16,79 @@ exports.updatesettings = async (req, res) => {
     let hashedPassword = await bcrypt.hash(password, 8);
 
     db.query('SELECT * FROM users WHERE password = ?', [hashedPassword], async (error, results) => {
-        if (!results.length > 0 || !(await bcrypt.compare(password, results[0].password))) {
+        if (error) {
+            console.log(error);
+            return res.status(404).render('settings', {
+                message: 'Une erreur est survenue',
+                messageType: 'danger',
+                an: settings.appInfo.name,
+            });
+        } else if (!results.length > 0) {
             return res.status(401).render('settings', {
                 message: 'Mot de passe actuel incorrect',
                 messageType: 'danger',
                 an: settings.appInfo.name,
             });
-        } 
+        } else {
+            req.user = results[0];
+
+            if (email && username.length <= 0 && newPassword.length <= 0) {
+                db.query('UPDATE users SET email = ? WHERE password = ?', [email,hashedPassword], async (error, results) => {
+                    if (error) {
+                        console.log(error);
+                        return res.status(404).render('settings', {
+                            message: 'Une erreur est survenue',
+                            messageType: 'danger',
+                            an: settings.appInfo.name,
+                        });
+                    } else {
+                        res.redirect(req.headers.host + req.url);
+                    }
+                });
+            } else if (username && email.length <= 0 && newPassword.length <= 0) {
+                db.query('UPDATE users SET username = ? WHERE password = ?', [username,hashedPassword], async (error, results) => {
+                    if (error) {
+                        console.log(error);
+                        return res.status(404).render('settings', {
+                            message: 'Une erreur est survenue',
+                            messageType: 'danger',
+                            an: settings.appInfo.name,
+                        });
+                    } else {
+                        res.redirect(req.headers.host + req.url);
+                    }
+                });
+            } else if (newPassword && email.length <= 0 && username.length <= 0) {
+                let hashedNewPassword = await bcrypt.hash(newPassword, 8);
+                db.query('UPDATE users SET password = ? WHERE password = ?', [hashedNewPassword,hashedPassword], async (error, results) => {
+                    if (error) {
+                        console.log(error);
+                        return res.status(404).render('settings', {
+                            message: 'Une erreur est survenue',
+                            messageType: 'danger',
+                            an: settings.appInfo.name,
+                        });
+                    } else {
+                        res.redirect(req.headers.host + req.url);
+                    }
+                });
+            } else if (newPassword && email && username) {
+                let hashedNewPassword = await bcrypt.hash(newPassword, 8);
+                db.query('UPDATE users SET email = ? AND username = ? AND password = ? WHERE password = ?', [email,username,hashedNewPassword,hashedPassword], async (error, results) => {
+                    if (error) {
+                        console.log(error);
+                        return res.status(404).render('settings', {
+                            message: 'Une erreur est survenue',
+                            messageType: 'danger',
+                            an: settings.appInfo.name,
+                        });
+                    } else {
+                        res.redirect(req.headers.host + req.url);
+                    }
+                }); 
+            }
+        }
     });
-
-    if (email) {
-
-    } else if (username) {
-
-    } else if (newPassword) {
-
-    }
 }
 exports.updatepassword = async (req, res) => {
     let { email, password, passwordConfirm } = req.body;
