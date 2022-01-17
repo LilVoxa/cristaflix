@@ -1,5 +1,10 @@
+body {
+    align-items: center;
+    text-align: center;
+}
 .container {
-    padding: 20px 10px;
+    width: 25%;
+    padding: 15px;
     background-color: white;
     border-radius: 4px;
     -webkit-border-radius: 4px;
