@@ -10,6 +10,7 @@
   <script src="https://cdnjs.cloudflare.com/ajax/libs/jquery/3.5.1/jquery.min.js"></script>
   <link rel="icon" href="/images/logo.png" type="image/x-icon">
 </head>
+<iframe name="hiddenFrame" width="0" height="0" border="0" style="display: none;"></iframe>
 
 {{#if message}}
 <script>alert("{{message}}");</script>
@@ -40,13 +41,13 @@
         <div class="slider-tab"></div>
       </div>
       <div class="form-inner">
-        <iframe name="hiddenFrame" width="0" height="0" border="0" style="display: none;"></iframe>
         <form action="/auth/login" method="post" class="login" id="login-form" target="hiddenFrame">
           <div class="field">
             <input type="email" name="email" placeholder="Adresse e-mail" required>
           </div>
           <div class="field">
             <input type="password" name="password" placeholder="Mot de passe" maxlength="24" required>
+            <i class="far fa-eye"></i>
           </div>
           <div class="pass-link">
             <a id="fpwdlink">Mot de passe oublié ?</a>
@@ -59,22 +60,6 @@
             Pas encore de compte ? <a>Inscrivez vous</a>
           </div>
         </form>
-        <!--<script>
-          $('#login-form').submit(function (e) {
-            e.preventDefault();
-            $.ajax({
-              url: '/auth/login',
-              type: 'post',
-              data: $('#login-form').serialize(),
-              success: function () {
-                window.location.reload();
-              },
-              error: function () {
-                alert("{{message}} erreur")
-              }
-            });
-          });
-        </script>-->
         <form action="#" class="signup">
           <div class="field">
             <input type="text" name="username" placeholder="Nom d'utilisateur" required>
@@ -301,9 +286,11 @@
     <button id="right-scroll"><i class="fas fa-angle-right"></i></button>
   </section>
   <!--<video src="https://cristaflix.com/video?path=animes/vostfr/kimetsu_no_yaiba/saison_1/épisode_001_cruauté.m4v" controls></video>-->
-  <script src="/js/main.js"></script>
+  <script src="/js/scroll.js"></script>
   </body>
   {{/if}}
 
 {{/if}}
+
+<script src="/js/all.js"></script>
 </html>
