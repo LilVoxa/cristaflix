@@ -12,7 +12,7 @@ const { id } = require('translate-google/languages');
 functions.handleDisconnect();
 
 exports.updatesettings = async (req, res) => {
-    let { email, username, password, newPassword } = req.body;
+    let { email, username, password, newpassword } = req.body;
 
     db.query('SELECT * FROM users WHERE username = ?', [username], async (error, results) => {
         if (error) {
@@ -30,9 +30,9 @@ exports.updatesettings = async (req, res) => {
             });
         } else {
             req.user = results[0];
-            
-            if (newPassword && email) {
-                let hashedNewPassword = await bcrypt.hash(newPassword, 8);
+
+            if (newpassword && email) {
+                let hashedNewPassword = await bcrypt.hash(newpassword, 8);
                 db.query('UPDATE users SET email = ? AND password = ? WHERE username = ?', [email,hashedNewPassword,req.user.username], async (error, results) => {
                     if (error) {
                         console.log(error);
@@ -58,8 +58,8 @@ exports.updatesettings = async (req, res) => {
                         res.redirect(req.headers.host + req.url);
                     }
                 });
-            } else if (newPassword) {
-                let hashedNewPassword = await bcrypt.hash(newPassword, 8);
+            } else if (newpassword) {
+                let hashedNewPassword = await bcrypt.hash(newpassword, 8);
                 db.query('UPDATE users SET password = ? WHERE username = ?', [hashedNewPassword,req.user.username], async (error, results) => {
                     if (error) {
                         console.log(error);
