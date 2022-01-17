@@ -50,23 +50,24 @@
             Pas encore de compte ? <a>Inscrivez vous</a>
           </div>
         </form>
-<script>
-$('#loginform').submit(function(e){
-    e.preventDefault();
-    $.ajax({
-        url: '/auth/login',
-        type: 'post',
-        data:$('#loginform').serialize(),
-        success:function(){
-          window.location.reload()
-        },
-        error:function(){
-          alert("{{message}} test");
-        },
-    });
-});
-</script>
-        <form action="#" class="signup">
+        <script>
+          console.log("{{an}}");
+          $('#loginform').submit(function (e) {
+            e.preventDefault();
+            $.ajax({
+              url: '/auth/login',
+              type: 'post',
+              data: $('#loginform').serialize(),
+              success: function () {
+                window.location.reload()
+              },
+              error: function () {
+                alert("{{message}} test");
+              },
+            });
+          });
+        </script>
+       <form action="#" class="signup">
           <div class="field">
             <input type="text" name="username" placeholder="Nom d'utilisateur" required>
           </div>
