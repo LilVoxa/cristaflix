@@ -1,7 +1,7 @@
 function showPassword() {
     const password = document.getElementsByName("password");
     const confirmPassword = document.getElementsByName("passwordConfirm");
-    const showpassword = document.getElementById("showpassword");
+    const showpassword = document.getElementsByName("showpassword");
     if (!showpassword.className.includes("show")) {
         if (confirmPassword) {
             confirmPassword.forEach(confPwd => {
@@ -21,7 +21,9 @@ function showPassword() {
         password.forEach(pwd => {
             pwd.type = "password";
         });
-        showpassword.className = "far fa-eye";
+        showpassword.forEach(showPwd => {
+            showPwd.className = "far fa-eye";
+        });
     }
 }
 function redirectDiscord() {
