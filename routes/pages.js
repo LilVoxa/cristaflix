@@ -149,6 +149,8 @@ router.get('/', authController.isLoggedIn, (req, res) => {
         }
 
         var fullURL = req.headers.host + req.url;
+        console.log(fullURL);
+
         if (fullURL.includes("settings")) {
             return res.render('index', {
                 user: req.user,
