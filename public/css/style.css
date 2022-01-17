@@ -2,10 +2,6 @@
     box-sizing: border-box;
     z-index: 1;
 }
-body{
-    font-family: 'Open Sans', sans-serif;
-    background-color: #141414;
-}
 #firstContent {
     margin-top: 100px;
 }
