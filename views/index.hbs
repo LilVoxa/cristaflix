@@ -53,20 +53,19 @@
           </div>
         </form>
         <script>
-          $('#loginform').submit(function (e) {
-            e.preventDefault();
+          function SubForm(){
             $.ajax({
-              url: '/auth/login',
+              url: '/auth/login/',
               type: 'post',
               data: $('#loginform').serialize(),
-              success: function () {
-                window.location.reload()
+              success: function(){
+                window.location.reload();
               },
-              error: function () {
-                alert("{{an}}{{message}} test");
-              },
+              error: function(){
+                alert("{{an}}{{message}} error");
+              }
             });
-          });
+          }
         </script>
         <form action="#" class="signup">
           <div class="field">
