@@ -12,7 +12,7 @@ function showPassword() {
             password.forEach(pwd => {
                 pwd.type = "text";
             });
-            showPwd.className = "far fa-eye-slash";
+            showPwd.className = "far fa-eye-slash show";
         } else {
             if (confirmPassword) {
                 confirmPassword.forEach(confPwd => {
@@ -22,7 +22,7 @@ function showPassword() {
             password.forEach(pwd => {
                 pwd.type = "password";
             });
-            showPwd.className = "far fa-eye show";
+            showPwd.className = "far fa-eye";
         }
     });
 }
