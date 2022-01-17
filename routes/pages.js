@@ -148,7 +148,8 @@ router.get('/', authController.isLoggedIn, (req, res) => {
             cC = "black";
         }
 
-        if (req.url.includes("settings")) {
+        var fullURL = req.headers.host + req.url;
+        if (fullURL.includes("settings")) {
             return res.render('index', {
                 user: req.user,
                 an: settings.appInfo.name,
@@ -160,8 +161,6 @@ router.get('/', authController.isLoggedIn, (req, res) => {
                 an: settings.appInfo.name,
             });
         }
-
-
     } else {
         return res.render('index', {
             an: settings.appInfo.name,
