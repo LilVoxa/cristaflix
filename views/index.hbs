@@ -63,8 +63,11 @@ $('#loginform').submit(function(e){
         type: 'post',
         data:$('#loginform').serialize(),
         success:function(){
-          alert("Askip t login, success");
-        }
+          window.location.reload()
+        },
+        error:function(){
+          alert("Adresse e-mail ou mot de passe incorrect !");
+        },
     });
 });
 </script>
