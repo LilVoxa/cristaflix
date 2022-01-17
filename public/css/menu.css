@@ -65,10 +65,11 @@ nav{
         position: sticky;
     }
     nav img{
-        width: 110px;
+        width: 115px;
     }
     .nav-bar a{
-        font-size: 12px;
+        font-size: 11px;
+        margin-left: 6px;
     }
     #navcover{
         display: none;
