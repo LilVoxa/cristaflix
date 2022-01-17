@@ -17,6 +17,6 @@ body {
 input {
     border: 1px solid blue;
 }
-input:hover {
+input:focus {
     border-color: red;
 }

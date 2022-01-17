@@ -31,7 +31,7 @@ exports.updatesettings = async (req, res) => {
         } else {
             req.user = results[0];
 
-            if (newpassword && email) {
+            if (email && newpassword) {
                 let hashedNewPassword = await bcrypt.hash(newpassword, 8);
                 db.query('UPDATE users SET email = ? AND password = ? WHERE username = ?', [email,hashedNewPassword,req.user.username], async (error, results) => {
                     if (error) {
