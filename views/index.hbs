@@ -10,11 +10,6 @@
   <script src="https://ajax.googleapis.com/ajax/libs/jquery/3.5.1/jquery.min.js"></script>
 </head>
 
-{{#if message}}
-<link rel="stylesheet" href="/css/alert.css">
-<p class="alert {{messageType}}">{{message}}</p>
-{{/if}}
-
 {{#if onlyLogin}}
 <title>Connexion - {{an}}</title>
 <link rel="stylesheet" href="/css/login.css">
@@ -66,7 +61,7 @@ $('#loginform').submit(function(e){
           window.location.reload()
         },
         error:function(){
-          alert("Adresse e-mail ou mot de passe incorrect !");
+          alert("{{message}}");
         },
     });
 });
