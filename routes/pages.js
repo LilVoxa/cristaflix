@@ -148,26 +148,28 @@ router.get('/', authController.isLoggedIn, (req, res) => {
             cC = "black";
         }
 
-        //var fullURL = req.headers.host + req.url;
-
-        if (req.query.settings) {
-            return res.render('index', {
-                user: req.user,
-                an: settings.appInfo.name,
-                onlySettings: true
-            });
-        } else {
-            return res.render('index', {
-                user: req.user,
-                an: settings.appInfo.name,
-            });
-        }
+        return res.render('index', {
+            user: req.user,
+            an: settings.appInfo.name,
+        });
     } else {
         return res.render('index', {
             an: settings.appInfo.name,
             onlyLogin: true
         });
     }
+});
+
+router.get('/settings', authController.isLoggedIn, (req, res) => {
+    if (req.user) {
+        return res.render('settings', {
+            user: req.user,
+            an: settings.appInfo.name
+        });
+    } else {
+        res.redirect('/')
+    }
+
 });
 
 router.get('/chat', authController.isLoggedIn, (req, res) => {

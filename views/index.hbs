@@ -139,58 +139,6 @@
     });
   </script>
 </body>
-{{else if onlySettings}}
-<link rel="stylesheet" href="/css/settings.css">
-<body id="settings-page">
-  <nav>
-    <img src="/images/logo2.png" alt="">
-    <div class="nav-bar">
-      <a href="/">Accueil</a>
-      <a href="?settings" id="redirectSettings">Paramètre</a>
-      <a href="#">Séries</a>
-      <a href="#">Films</a>
-      <a href="/auth/logout">Déconnexion</a>
-    </div>
-  </nav>
-
-  <div class="container" id="firstContent">
-    <form class="userinfo">
-      <div class="field">
-        <input type="email" name="email" id="usermail" placeholder="{{user.email}}" readonly>
-      </div>
-      <div class="field">
-        <input type="text" name="username" id="username" placeholder="{{user.username}}" readonly>
-      </div>
-      <div class="field" style="display: none;">
-        <input type="password" name="newpassword" id="newpassword" placeholder="Nouveau mot de passe">
-      </div>
-      <div class="field btn" id="btn-edit">
-        <div class="btn-layer"></div>
-        <input type="submit" value="Éditer">
-      </div>
-      <div class="field btn" id="btn-save" style="display: none;">
-        <div class="btn-layer"></div>
-        <input type="submit" value="Sauvegarder">
-      </div>
-    </form>
-
-    <script>
-      let editButton = document.getElementById("btn-edit");
-      let saveButton = document.getElementById("btn-save");
-      let newPassword = document.getElementById("newpassword");
-      let usermail = document.getElementById("usermail");
-      let username = document.getElementById("username");
-
-      editButton.onclick = (() => {
-        editButton.style.display = "none";
-        saveButton.style.display = "block";
-        newPassword.style.display = "block";
-        usermail.readonly = false;
-        username.readonly = false;
-      });
-    </script>
-  </div>
-</body>
 {{else}}
 <title>{{an}}</title>
 <link rel="stylesheet" href="/css/style.css">
@@ -199,7 +147,7 @@
     <img src="/images/logo2.png" alt="">
     <div class="nav-bar">
       <a href="/">Accueil</a>
-      <a href="?settings" id="redirectSettings">Paramètre</a>
+      <a href="/settings" id="redirectSettings">Paramètre</a>
       <a href="#">Séries</a>
       <a href="#">Films</a>
       <a href="/auth/logout">Déconnexion</a>
