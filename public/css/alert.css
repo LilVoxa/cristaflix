@@ -1,0 +1,13 @@
+.alert {
+    display: block;
+    position: absolute;
+    bottom: 0;
+    width: 100px;
+    height: 50px;
+}
+.danger {
+    background-color: red;
+}
+.success {
+    background-color: limegreen;
+}

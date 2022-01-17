@@ -47,7 +47,7 @@
           </div>
           <div class="field">
             <input type="password" name="password" placeholder="Mot de passe" maxlength="24" required>
-            <i class="far fa-eye"></i>
+            <i class="far fa-eye" id="showpassword" onclick="showPassword()"></i>
           </div>
           <div class="pass-link">
             <a id="fpwdlink">Mot de passe oublié ?</a>
@@ -91,6 +91,9 @@
     const forgotpasswordLink = document.querySelector("form .pass-link a");
     const checkSignup = document.querySelector("input#signup");
     const checkLogin = document.querySelector("input#login");
+    const password = document.getElementsByName("password");
+    const confirmPassword = document.getElementsByName("passwordConfirm");
+    const showpassword = document.getElementById("showpassword");
 
     if (window.location.toString().includes("#forgotpassword")) {
       document.title = "Mot de passe oublié - {{an}}";
@@ -110,6 +113,9 @@
       window.location.href = "#signup";
       loginForm.style.marginLeft = "-50%";
       loginText.style.marginLeft = "-50%";
+      pwd.type = "password";
+      confPwd.type = "password";
+      showpassword.className = "far fa-eye";
     });
     loginBtn.onclick = (() => {
       document.title = "Connexion - {{an}}";

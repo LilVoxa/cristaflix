@@ -183,3 +183,9 @@ form .btn input[type="submit"]{
   font-weight: 500;
   cursor: pointer;
 }
+#showpassword{
+  position: relative;
+  top: -35px;
+  right: -90%;
+  z-index: 9;
+}
