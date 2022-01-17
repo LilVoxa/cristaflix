@@ -12,7 +12,26 @@ const { id } = require('translate-google/languages');
 functions.handleDisconnect();
 
 exports.updatesettings = async (req, res) => {
-    let { email, username, password }
+    let { email, username, password, newPassword } = req.body;
+    let hashedPassword = await bcrypt.hash(password, 8);
+
+    db.query('SELECT * FROM users WHERE password = ?', [hashedPassword], async (error, results) => {
+        if (!results.length > 0 || !(await bcrypt.compare(password, results[0].password))) {
+            return res.status(401).render('settings', {
+                message: 'Mot de passe actuel incorrect',
+                messageType: 'danger',
+                an: settings.appInfo.name,
+            });
+        } 
+    });
+
+    if (email) {
+
+    } else if (username) {
+
+    } else if (newPassword) {
+
+    }
 }
 exports.updatepassword = async (req, res) => {
     let { email, password, passwordConfirm } = req.body;

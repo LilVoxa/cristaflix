@@ -22,19 +22,25 @@
             <a href="/auth/logout">Déconnexion</a>
         </div>
     </nav>
+    <iframe name="hiddenFrame" width="0" height="0" border="0" style="display: none;"></iframe>
+    {{#if message}}
+    <script>alert("{{message}}");</script>
+    {{else if message1}}
+    <script>alert("{{message1}}\n{{message2}}\n{{message3}}");</script>
+    {{/if}}
     <div class="container" id="firstContent">
         <form action="/auth/updatesettings" method="post" class="userinfo">
             <div class="field">
-                <input type="email" name="email" id="usermail" placeholder="{{user.email}}" readonly>
+                <input type="email" name="email" id="usermail" placeholder="{{user.email}}" value="{{user.email}}" readonly>
             </div>
             <div class="field">
-                <input type="text" name="username" id="username" placeholder="{{user.username}}" readonly>
+                <input type="text" name="username" id="username" placeholder="{{user.username}}" value="{{user.username}}" readonly>
             </div>
             <div class="field" id="password" style="display: none;">
-                <input type="password" name="password" placeholder="Ancien mot de passe">
+                <input type="password" name="password" maxlength="24" placeholder="Mot de passe actuel" required>
             </div>
             <div class="field" id="newpassword" style="display: none;">
-                <input type="password" name="newpassword" placeholder="Nouveau mot de passe">
+                <input type="password" name="newpassword" maxlength="24" placeholder="Nouveau mot de passe">
             </div>
             <div class="field btn" id="btn-edit">
                 <div class="btn-layer"></div>
