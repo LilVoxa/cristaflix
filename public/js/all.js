@@ -22,7 +22,7 @@ function showPassword() {
             password.forEach(pwd => {
                 pwd.type = "password";
             });
-            showPwd.className = "far fa-eye";
+            showPwd.className = "far fa-eye show";
         }
     });
 }
