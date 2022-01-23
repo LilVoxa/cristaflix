@@ -3,6 +3,6 @@ dotenv.config({path: './.env'});
 
 module.exports = {
     appInfo: {
-        name: 'Cristaflix'
+        name: 'Baboushop'
     }
 };

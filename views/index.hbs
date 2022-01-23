@@ -141,7 +141,7 @@
 </body>
 {{else}}
 <title>{{an}}</title>
-<link rel="stylesheet" href="/css/style.css">
+<link rel="stylesheet" href="/css/menu.css">
 <body id="films-page">
   <nav>
     <img src="/images/logo2.png" alt="">
@@ -153,101 +153,9 @@
       <a href="/auth/logout">Déconnexion</a>
     </div>
   </nav>
-  <div id="navcover">
-    <iframe id="azluncher" frameborder="0" src="{{animes.0.trailer}}&mute=1&controls=0&disablekb=1"></iframe>
-    <script>
-      $('#navcover::before').click(function () {
-        window.location.href = '{{animes.0.trailer}}';
-      });
-    </script>
-  </div>
-  <section id="firstContent" class="content slick">
-    <h2>Série</h2>
-    <div class="row" id="scroll-with-buttons">
-      <img id="first" src="/images/thumbnails/thumb-1.jpg" alt="">
-      <img src="/images/thumbnails/thumb-2.jpg" alt="">
-      <img id="last" src="/images/thumbnails/thumb-8.jpg" alt="">
-    </div>
-    <button id="left-scroll"><i class="fas fa-angle-left"></i></button>
-    <button id="right-scroll"><i class="fas fa-angle-right"></i></button>
-  </section>
-  <section class="content slick">
-    <h2>Anime</h2>
-    <div class="row" id="scroll-with-buttons">
-      <img id="first" src="/images/thumbnails/thumb-1.jpg" alt="">
-      <img src="/images/thumbnails/thumb-2.jpg" alt="">
-      <img id="last" src="/images/thumbnails/thumb-8.jpg" alt="">
-    </div>
-    <button id="left-scroll"><i class="fas fa-angle-left"></i></button>
-    <button id="right-scroll"><i class="fas fa-angle-right"></i></button>
-  </section>
-  <!--{{animes.0.picture}}-->
 
-  <section class="content split" id="classTop">
-    <div class="row">
-      <div class="classIframe" id="butIframe">
-        <iframe id="idIframe" frameborder="0"
-          src="https://www.youtube.com/embed/4rCZImPLzHg&controls=1&disablekb=0&mute=1" allowfullscreen></iframe>
-      </div>
-      <div class="desc p-2">
-        <h2 id="title">
-          <br>#1 Dans animes Cristaflix
-        </h2>
-        <p>
-
-        </p>
-        <button id="classClose">
-          <i class="fas fa-times-circle"></i>
-          Close
-        </button>
-        <button id="classPlay">
-          <i class="fas fa-play"></i>
-          Lecture
-        </button>
-        <button id="classInfo">
-          <i class="fas fa-info-circle"></i>
-          Plus d'info
-        </button>
-        <script>
-          $('#classPlay').click(function () {
-            var x = document.getElementById('butIframe');
-            x.style.display = 'block';
-          });
-          $('#classClose').click(function () {
-            var x = document.getElementById('butIframe');
-            x.style.display = 'none';
-          });
-          $('#classInfo').click(function () {
-            window.location.href = '//cristaflix.com/search?anime={{animes.0.titleCristaflix}}';
-          });
-        </script>
-      </div>
-    </div>
-  </section>
-  <section class="content slick">
-    <h2>Film</h2>
-    <div class="row" id="scroll-with-buttons">
-      <img id="first" src="/images/thumbnails/thumb-1.jpg" alt="">
-      <img src="/images/thumbnails/thumb-2.jpg" alt="">
-      <img id="last" src="/images/thumbnails/thumb-8.jpg" alt="">
-    </div>
-    <button id="left-scroll"><i class="fas fa-angle-left"></i></button>
-    <button id="right-scroll"><i class="fas fa-angle-right"></i></button>
-  </section>
-  <section class="content slick">
-    <h2>Les plus populaires</h2>
-    <div class="row" id="scroll-with-buttons">
-      <img id="first" src="/images/thumbnails/thumb-1.jpg" alt="">
-      <img src="/images/thumbnails/thumb-2.jpg" alt="">
-      <img id="last" src="/images/thumbnails/thumb-8.jpg" alt="">
-    </div>
-    <button id="left-scroll"><i class="fas fa-angle-left"></i></button>
-    <button id="right-scroll"><i class="fas fa-angle-right"></i></button>
-  </section>
-  <!--<video src="https://cristaflix.com/video?path=animes/vostfr/kimetsu_no_yaiba/saison_1/épisode_001_cruauté.m4v" controls></video>-->
-  <script src="/js/scroll.js"></script>
+  
 </body>
-
 {{/if}}
 <script src="/js/all.js"></script>
 </html>
