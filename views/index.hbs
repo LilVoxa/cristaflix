@@ -15,15 +15,11 @@
 
 {{#if message}}
 <script>
-  alert("{{message}}").then(() => {
-    window.location.reload();
-  });
+  alert("{{message}}");
 </script>
 {{else if message1}}
 <script>
-  alert("{{message1}}\n{{message2}}\n{{message3}}").then(() => {
-    window.location.reload();
-  });
+  alert("{{message1}}\n{{message2}}\n{{message3}}");
 </script>
 {{/if}}
 
