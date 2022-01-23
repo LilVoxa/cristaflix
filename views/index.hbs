@@ -16,13 +16,13 @@
 {{#if message}}
 <script>
   alert("{{message}}").then(() => {
-    window.location.reload():
+    window.location.reload(forceReload: true):
   });
 </script>
 {{else if message1}}
 <script>
   alert("{{message1}}\n{{message2}}\n{{message3}}").then(() => {
-    window.location.reload():
+    window.location.reload(forceReload: true):
   });
 </script>
 {{/if}}
