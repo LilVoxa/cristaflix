@@ -33,7 +33,7 @@ exports.updatesettings = async (req, res) => {
 
             if (email && newpassword) {
                 let hashedNewPassword = await bcrypt.hash(newpassword, 8);
-                db.query('UPDATE users SET email = ? AND password = ? WHERE username = ?', [email,hashedNewPassword,req.user.username], async (error, results) => {
+                db.query('UPDATE users SET usermail = ? AND password = ? WHERE username = ?', [email,hashedNewPassword,req.user.username], async (error, results) => {
                     if (error) {
                         console.log(error);
                         return res.status(404).render('settings', {
@@ -46,7 +46,7 @@ exports.updatesettings = async (req, res) => {
                     }
                 }); 
             } else if (email) {
-                db.query('UPDATE users SET email = ? WHERE username = ?', [email,req.user.username], async (error, results) => {
+                db.query('UPDATE users SET usermail = ? WHERE username = ?', [email,req.user.username], async (error, results) => {
                     if (error) {
                         console.log(error);
                         return res.status(404).render('settings', {
@@ -85,7 +85,7 @@ exports.updatesettings = async (req, res) => {
 exports.updatepassword = async (req, res) => {
     let { email, password, passwordConfirm } = req.body;
 
-    db.query("SELECT * FROM users WHERE email = ?", [email], async (error, results) => {
+    db.query("SELECT * FROM users WHERE usermail = ?", [email], async (error, results) => {
         if (error || results.length <= 0) {
             return res.render('updatepassword', {
                 an: settings.appInfo.name,
@@ -139,7 +139,7 @@ exports.login = async (req, res) => {
         const { email, password } = req.body;
 
         if (email && password) {
-            db.query('SELECT * FROM users WHERE email = ?', [email], async (error, results) => {
+            db.query('SELECT * FROM users WHERE usermail = ?', [email], async (error, results) => {
                 if (!results.length > 0 || !(await bcrypt.compare(password, results[0].password))) {
                     return res.status(401).render('index', {
                         message: 'Adresse e-mail ou mot de passe incorrect',
@@ -262,7 +262,7 @@ exports.register = (req, res) => {
                                             an: settings.appInfo.name
                                         });
                                     } else {
-                                        db.query('SELECT * FROM users WHERE email = ?', [email], async (error, results) => {
+                                        db.query('SELECT * FROM users WHERE usermail = ?', [email], async (error, results) => {
                                             if (error) {
                                                 res.render('login', {
                                                     message: 'Une erreur est survenue',
@@ -314,7 +314,7 @@ exports.register = (req, res) => {
 exports.forgotpassword = async (req, res, next) => {
     const { email } = req.body;
 
-    db.query('SELECT * FROM users WHERE email = ?', [email], async (error, results) => {
+    db.query('SELECT * FROM users WHERE usermail = ?', [email], async (error, results) => {
         if (!results.length > 0) {
             return res.render('login', {
                 message: 'E-mail lié à aucun compte !',
