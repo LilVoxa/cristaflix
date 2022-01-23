@@ -1,0 +1,252 @@
+<!DOCTYPE html>
+<html lang="fr">
+
+<head>
+  <meta charset="UTF-8">
+  <meta http-equiv="X-UA-Compatible" content="ie=edge">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link href="https://fonts.googleapis.com/css2?family=Open+Sans:wght@300;400;500;700&display=swap" rel="stylesheet">
+  <script src="https://kit.fontawesome.com/ae624f39e5.js" crossorigin="anonymous"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/jquery/3.5.1/jquery.min.js"></script>
+  <link rel="icon" href="/images/logo.png" type="image/x-icon">
+  <link rel="stylesheet" href="/css/menu.css">
+</head>
+<iframe name="hiddenFrame" width="0" height="0" border="0" style="display: none;"></iframe>
+
+{{#if message}}
+<script>alert("{{message}}");</script>
+{{else if message1}}
+<script>alert("{{message1}}\n{{message2}}\n{{message3}}");</script>
+{{/if}}
+
+{{#if onlyLogin}}
+<title>Connexion - {{an}}</title>
+<link rel="stylesheet" href="/css/login.css">
+
+<body>
+  <div class="wrapper">
+    <div class="title-text">
+      <div class="title login">
+        Connexion
+      </div>
+      <div class="title signup">
+        Inscription
+      </div>
+    </div>
+    <div class="form-container">
+      <div class="slide-controls">
+        <input type="radio" name="slide" id="login" checked>
+        <input type="radio" name="slide" id="signup">
+        <label for="login" class="slide login">Connexion</label>
+        <label for="signup" class="slide signup">Inscription</label>
+        <div class="slider-tab"></div>
+      </div>
+      <div class="form-inner">
+        <form action="/auth/login" method="post" class="login" id="login-form" target="hiddenFrame">
+          <div class="field">
+            <input type="email" name="email" placeholder="Adresse e-mail" required>
+          </div>
+          <div class="field">
+            <input type="password" name="password" placeholder="Mot de passe" maxlength="24" required>
+            <i class="far fa-eye" name="showpassword" onclick="showPassword()"></i>
+          </div>
+          <div class="pass-link">
+            <a id="fpwdlink">Mot de passe oublié ?</a>
+          </div>
+          <div class="field btn">
+            <div class="btn-layer"></div>
+            <input type="submit" value="Se connecter">
+          </div>
+          <div class="signup-link">
+            Pas encore de compte ? <a>Inscrivez vous</a>
+          </div>
+        </form>
+        <form action="#" class="signup">
+          <div class="field">
+            <input type="text" name="username" placeholder="Nom d'utilisateur" required>
+          </div>
+          <div class="field">
+            <input type="email" name="email" placeholder="Adresse e-mail" required>
+          </div>
+          <div class="field">
+            <input type="password" name="password" placeholder="Mot de passe" required>
+            <i class="far fa-eye" name="showpassword" onclick="showPassword()"></i>
+          </div>
+          <div class="field">
+            <input type="password" name="passwordConfirm" placeholder="Confirmation du mot de passe" required>
+          </div>
+          <div class="field btn">
+            <div class="btn-layer"></div>
+            <input type="submit" value="S'inscrire">
+          </div>
+        </form>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const loginText = document.querySelector(".title-text .login");
+    const loginForm = document.querySelector("form.login");
+    const loginBtn = document.querySelector("label.login");
+    const signupBtn = document.querySelector("label.signup");
+    const signupLink = document.querySelector("form .signup-link a");
+    const forgotpasswordLink = document.querySelector("form .pass-link a");
+    const checkSignup = document.querySelector("input#signup");
+    const checkLogin = document.querySelector("input#login");
+    const password = document.getElementsByName("password");
+    const confirmPassword = document.getElementsByName("passwordConfirm");
+    const showpassword = document.getElementsByName("showpassword");
+
+    if (window.location.toString().includes("#forgotpassword")) {
+      document.title = "Mot de passe oublié - {{an}}";
+    } else if (window.location.toString().includes("#signup")) {
+      document.title = "Inscription - {{an}}";
+      loginForm.style.marginLeft = "-50%";
+      loginText.style.marginLeft = "-50%";
+      checkSignup.checked = true;
+    }
+    forgotpasswordLink.onclick = (() => {
+      document.title = "Mot de passe oublié - {{an}}";
+      window.location.href = "#forgotpassword";
+      alert("Bientôt disponible !");
+    });
+    signupBtn.onclick = (() => {
+      document.title = "Inscription - {{an}}";
+      window.location.href = "#signup";
+      loginForm.style.marginLeft = "-50%";
+      loginText.style.marginLeft = "-50%";
+      if (confirmPassword) {
+          confirmPassword.forEach(confPwd => {
+              confPwd.type = "password";
+          });
+      }
+      password.forEach(pwd => {
+          pwd.type = "password";
+      });
+      showpassword.forEach(showPwd => {
+        showPwd.className = "far fa-eye";
+      });
+    });
+    loginBtn.onclick = (() => {
+      document.title = "Connexion - {{an}}";
+      window.location.href = "#login";
+      loginForm.style.marginLeft = "0%";
+      loginText.style.marginLeft = "0%";
+    });
+    signupLink.onclick = (() => {
+      signupBtn.click();
+      return false;
+    });
+  </script>
+</body>
+{{else}}
+<title>{{an}}</title>
+<link rel="stylesheet" href="/css/style.css">
+<body id="films-page">
+  <nav>
+    <img src="/images/logo2.png" alt="">
+    <div class="nav-bar">
+      <a href="/">Accueil</a>
+      <a href="/settings" id="redirectSettings">Paramètre</a>
+      <a href="#">Séries</a>
+      <a href="#">Films</a>
+      <a href="/auth/logout">Déconnexion</a>
+    </div>
+  </nav>
+  <div id="navcover">
+    <iframe id="azluncher" frameborder="0" src="{{animes.0.trailer}}&mute=1&controls=0&disablekb=1"></iframe>
+    <script>
+      $('#navcover::before').click(function () {
+        window.location.href = '{{animes.0.trailer}}';
+      });
+    </script>
+  </div>
+  <section id="firstContent" class="content slick">
+    <h2>Série</h2>
+    <div class="row" id="scroll-with-buttons">
+      <img id="first" src="/images/thumbnails/thumb-1.jpg" alt="">
+      <img src="/images/thumbnails/thumb-2.jpg" alt="">
+      <img id="last" src="/images/thumbnails/thumb-8.jpg" alt="">
+    </div>
+    <button id="left-scroll"><i class="fas fa-angle-left"></i></button>
+    <button id="right-scroll"><i class="fas fa-angle-right"></i></button>
+  </section>
+  <section class="content slick">
+    <h2>Anime</h2>
+    <div class="row" id="scroll-with-buttons">
+      <img id="first" src="/images/thumbnails/thumb-1.jpg" alt="">
+      <img src="/images/thumbnails/thumb-2.jpg" alt="">
+      <img id="last" src="/images/thumbnails/thumb-8.jpg" alt="">
+    </div>
+    <button id="left-scroll"><i class="fas fa-angle-left"></i></button>
+    <button id="right-scroll"><i class="fas fa-angle-right"></i></button>
+  </section>
+  <!--{{animes.0.picture}}-->
+
+  <section class="content split" id="classTop">
+    <div class="row">
+      <div class="classIframe" id="butIframe">
+        <iframe id="idIframe" frameborder="0"
+          src="https://www.youtube.com/embed/4rCZImPLzHg&controls=1&disablekb=0&mute=1" allowfullscreen></iframe>
+      </div>
+      <div class="desc p-2">
+        <h2 id="title">
+          <br>#1 Dans animes Cristaflix
+        </h2>
+        <p>
+
+        </p>
+        <button id="classClose">
+          <i class="fas fa-times-circle"></i>
+          Close
+        </button>
+        <button id="classPlay">
+          <i class="fas fa-play"></i>
+          Lecture
+        </button>
+        <button id="classInfo">
+          <i class="fas fa-info-circle"></i>
+          Plus d'info
+        </button>
+        <script>
+          $('#classPlay').click(function () {
+            var x = document.getElementById('butIframe');
+            x.style.display = 'block';
+          });
+          $('#classClose').click(function () {
+            var x = document.getElementById('butIframe');
+            x.style.display = 'none';
+          });
+          $('#classInfo').click(function () {
+            window.location.href = '//cristaflix.com/search?anime={{animes.0.titleCristaflix}}';
+          });
+        </script>
+      </div>
+    </div>
+  </section>
+  <section class="content slick">
+    <h2>Film</h2>
+    <div class="row" id="scroll-with-buttons">
+      <img id="first" src="/images/thumbnails/thumb-1.jpg" alt="">
+      <img src="/images/thumbnails/thumb-2.jpg" alt="">
+      <img id="last" src="/images/thumbnails/thumb-8.jpg" alt="">
+    </div>
+    <button id="left-scroll"><i class="fas fa-angle-left"></i></button>
+    <button id="right-scroll"><i class="fas fa-angle-right"></i></button>
+  </section>
+  <section class="content slick">
+    <h2>Les plus populaires</h2>
+    <div class="row" id="scroll-with-buttons">
+      <img id="first" src="/images/thumbnails/thumb-1.jpg" alt="">
+      <img src="/images/thumbnails/thumb-2.jpg" alt="">
+      <img id="last" src="/images/thumbnails/thumb-8.jpg" alt="">
+    </div>
+    <button id="left-scroll"><i class="fas fa-angle-left"></i></button>
+    <button id="right-scroll"><i class="fas fa-angle-right"></i></button>
+  </section>
+  <!--<video src="https://cristaflix.com/video?path=animes/vostfr/kimetsu_no_yaiba/saison_1/épisode_001_cruauté.m4v" controls></video>-->
+  <script src="/js/scroll.js"></script>
+</body>
+{{/if}}
+<script src="/js/all.js"></script>
+</html>
